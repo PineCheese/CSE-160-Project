@@ -30,4 +30,8 @@ implementation {
 
     components CommandHandlerC;
     Node.CommandHandler -> CommandHandlerC;
+
+    components NDiscoveryC;
+    Node.NDiscovery -> NDiscoveryP;
+    
 }
