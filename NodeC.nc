@@ -32,6 +32,5 @@ implementation {
     Node.CommandHandler -> CommandHandlerC;
 
     components NDiscoveryC;
-    Node.NDiscovery -> NDiscoveryP;
-    
+    Node.NDiscovery -> NDiscoveryC;
 }

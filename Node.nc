@@ -36,16 +36,19 @@ implementation{
       call AMControl.start();
 
       dbg(GENERAL_CHANNEL, "Booted\n");
+
+      
    }
 
    event void AMControl.startDone(error_t err){
       if(err == SUCCESS){
          dbg(GENERAL_CHANNEL, "Radio On\n");
-         call NDiscovery
+         call NDiscovery.start();
       }else{
          //Retry until successful
          call AMControl.start();
       }
+
    }
 
    event void AMControl.stopDone(error_t err){}
