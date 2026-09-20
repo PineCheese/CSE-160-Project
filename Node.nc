@@ -24,6 +24,7 @@ module Node{
    uses interface CommandHandler;
 
    uses interface NDiscovery;
+   uses interface Flood;
 }
 
 implementation{

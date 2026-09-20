@@ -16,6 +16,7 @@ configuration NodeC{
 implementation {
     components MainC;
     components Node;
+    components Flood;
     components new AMReceiverC(AM_PACK) as GeneralReceive;
 
     Node -> MainC.Boot;
@@ -33,4 +34,7 @@ implementation {
 
     components NDiscoveryC;
     Node.NDiscovery -> NDiscoveryC;
+
+    components FloodC;
+    Node.Flood -> FloodC;
 }
