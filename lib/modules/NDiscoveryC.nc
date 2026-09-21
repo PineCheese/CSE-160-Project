@@ -1,14 +1,16 @@
-configuration NDiscovery {
+configuration NDiscoveryC {
     provides interface NDiscovery;
 }
 
 implementation {
-    components NDiscovery;
-    NDiscovery = NDiscoveryP;
+    components NDiscoveryP;
+    NDiscovery = NDiscoveryP.NDiscovery;
 
-    components new TimerMilli() as neighborTimer();
+
+    components new TimerMilliC() as neighborTimer;
     components RandomC as Random;
 
-    NDiscoveryP.neighborTimer -> neighborTImer;
+    NDiscoveryP.neighborTimer -> neighborTimer;
     NDiscoveryP.Random -> Random;
+
 }

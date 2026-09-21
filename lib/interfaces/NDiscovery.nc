@@ -1,4 +1,4 @@
 interface NDiscovery {
     command void start();
-    command void printNei;
+    command void printNeighbors();
 }
