@@ -1,0 +1,21 @@
+1. Describe the pros and cons of using event-driven programming.
+
+
+2. Flooding includes a mechanism to prevent packets from circulating indefinitely, and the
+TTL field provides another mechanism. What is the benefit of having both? What would
+happen if we only had flooding checks? What would happen if we had only TTL checks?
+
+
+3. When using the flooding protocol, what would be the total number of packets
+sent/received by all the nodes in the best-case situation? Worse case situation? Explain
+the topology and the reasoning behind each case.
+
+
+4. Using the information gathered from neighbor discovery, what would be a better
+way of accomplishing multi-hop communication?
+
+
+5. Describe a design decision you could have made differently given that you can
+change the provided skeleton code and the pros and cons compared to the decision
+you made.
+
