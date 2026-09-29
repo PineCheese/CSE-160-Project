@@ -96,6 +96,23 @@ implementation{
       }
    }
 
+   event void NDiscovery.receive(pack *myMsg){
+      switch(myMsg->protocol){
+         case PROTOCOL_PING:
+            dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            call Flood.send(myMsg->src, PROTOCOL_PINGREPLY, myMsg -> payload);
+            break;
+
+         case PROTOCOL_PINGREPLY:
+            dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            call NDiscovery.updateNeighbor(myMsg -> src)
+            break;
+
+         default:
+            dbg(GENERAL_CHANNEL, "Unknown protocol %hhu from %hhu\n", myMsg -> protocol, myMsg -> src);
+      }
+   }
+
    event void CommandHandler.printNeighbors(){}
 
    event void CommandHandler.printRouteTable(){}
