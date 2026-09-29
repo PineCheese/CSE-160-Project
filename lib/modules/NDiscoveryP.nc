@@ -11,7 +11,7 @@ module NDiscoveryP {
 
 implementation {
     uint16_t sequenceNumber = 0;
-    uint16_t possibleNeigbors = 64; // Value to account for TinyOS' non dynamic memory allocation feature
+    #define NEIGHBORS 64 // Value to account for TinyOS' non dynamic memory allocation feature
     uint16_t numberOfCurrentNeighbors = 0;
     typedef struct {
         uint16_t address;
@@ -22,7 +22,7 @@ implementation {
         bool active; // Based on prior two variables
     } neighborArray;
 
-    neighborArray listOfNeighbors[possibleNeighbors];
+    neighborArray listOfNeighbors[NEIGHBORS];
 
     command void NDiscovery.start() {
         
@@ -35,11 +35,12 @@ implementation {
 
     //Should print neighbors based on the arrays which are filled
     command void NDiscovery.printNeighbors() {
-        for(uint8_t i = 0; i < possibleNeighbors; i++){
-            uint16_t addressCurrent = listOfNeighbors[i];
+        uint8_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++){
+            uint16_t addressCurrent = listOfNeighbors[i].address;
             //All neighbors printed
             if(addressCurrent == 0){
-                i = possibleNeighbors;
+                i = NEIGHBORS;
                 
             } else {
                 dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor \n", addressCurrent);
@@ -67,31 +68,32 @@ implementation {
         return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
     }
 
-    command void NDiscovery.updateNeighbor(uint16_t neighbor, uint16_t sequenceNumber){
-        uint16_t key = possibleNeighbors + 1;// Out of bounds intentionally since unsigned int and cant do -1 instead as key
-        for(uint16_t i = 0; i < possibleNeighbors; i++){
+    command void NDiscovery.updateNeighbor(uint16_t neighbor, uint16_t numberInSequence){
+        uint16_t key = NEIGHBORS + 1;// Out of bounds intentionally since unsigned int and cant do -1 instead as key
+        uint16_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++){
             if(listOfNeighbors[i].address == neighbor){
                 key = listOfNeighbors[i].address;
-                i = possibleNeighbors;
+                i = NEIGHBORS;
             }
         }
         //New neighbor
-        if(key == possibleNeighbors + 1){
+        if(key == NEIGHBORS + 1){
             listOfNeighbors[numberOfCurrentNeighbors].address = neighbor;
             listOfNeighbors[numberOfCurrentNeighbors].successfulReturn = 1;
             listOfNeighbors[numberOfCurrentNeighbors].totalAttemptReturn = 1;
             listOfNeighbors[numberOfCurrentNeighbors].successRate = 100;
             listOfNeighbors[numberOfCurrentNeighbors].lastSeen = 0;
-            listOfNeighbors[numberOfCurrentNeighbors].active = true;
+            listOfNeighbors[numberOfCurrentNeighbors].active = TRUE;
 
             numberOfCurrentNeighbors++;
         } else {
             //Existing neighbor
             listOfNeighbors[key].successfulReturn = 1 + listOfNeighbors[key].successfulReturn;
-            listOfNeighbors[key].totalAttemptReturn = sequenceNumber + 1; //Sequence Number is initialized to 0 so need to do this to make total Attempts correct
+            listOfNeighbors[key].totalAttemptReturn = numberInSequence + 1;
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
             listOfNeighbors[key].lastSeen = 0;
-            listOfNeighbors[key].active = true;
+            listOfNeighbors[key].active = TRUE;
         }
     }
 
