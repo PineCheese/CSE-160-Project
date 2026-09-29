@@ -60,7 +60,7 @@ implementation {
         return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
     }
 
-    command void NDiscovery.updateNeighbor(uint16_t neighbor){
+    command void NDiscovery.updateNeighbor(uint16_t neighbor, uint16_t sequenceNumber){
         uint32_t key = possibleNeighbors + 1;// Out of bounds intentionally
         for(uint16_t i = 0; i < possibleNeighbors; i++){
             if(listOfNeighbors[i].address == neighbor){
@@ -78,9 +78,8 @@ implementation {
 
             numberOfCurrentNeighbors++;
         } else {
-            //Note: Need to increment totalAttemptReturn somehow independently of successfulReturn
             listOfNeighbors[key].successfulReturn = 1 + listOfNeighbors[key].successfulReturn;
-            listOfNeighbors[key].totalAttemptReturn = 1 + listOfNeighbors[key].totalAttemptReturn;
+            listOfNeighbors[key].totalAttemptReturn = sequenceNumber + 1; //Sequence Number is initialized to 0 so need to do this to make total Attempts correct
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
             listOfNeighbors[key].lastSeen = 0;
             listOfNeighbors[key].active = true;

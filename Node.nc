@@ -100,7 +100,7 @@ implementation{
       switch(myMsg->protocol){
          case PROTOCOL_PING:
             dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
-            call Flood.send(myMsg->src, PROTOCOL_PINGREPLY, myMsg -> payload);
+            call NDiscovery.send(myMsg->src, PROTOCOL_PINGREPLY, myMsg -> payload);
             break;
 
          case PROTOCOL_PINGREPLY:
