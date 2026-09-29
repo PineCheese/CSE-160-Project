@@ -105,7 +105,7 @@ implementation{
 
          case PROTOCOL_PINGREPLY:
             dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
-            call NDiscovery.updateNeighbor(myMsg -> src)
+            call NDiscovery.updateNeighbor(myMsg -> src, )
             break;
 
          default:

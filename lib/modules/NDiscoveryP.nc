@@ -33,14 +33,21 @@ implementation {
         dbg(NEIGHBOR_CHANNEL, "neighbor discovery started!!\n");
     }
 
+    //Should print neighbors based on the arrays which are filled
     command void NDiscovery.printNeighbors() {
-        dbg(NEIGHBOR_CHANNEL, "print neighbor tables\n");
+        for(uint8_t i = 0; i < possibleNeighbors; i++){
+            uint16_t addressCurrent = listOfNeighbors[i];
+            //All neighbors printed
+            if(addressCurrent == 0){
+                i = possibleNeighbors;
+                
+            } else {
+                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor \n", addressCurrent);
+            }
+        }
 
     }
 
-    command void NDiscovery.loadTopology(){
-        
-    }
 
     //Reused from the Flood Module with a couple small changes/deletions
     command error_t NDiscovery.send(uint16_t dest, uint8_t protocol, uint8_t *payload) {
@@ -61,13 +68,14 @@ implementation {
     }
 
     command void NDiscovery.updateNeighbor(uint16_t neighbor, uint16_t sequenceNumber){
-        uint32_t key = possibleNeighbors + 1;// Out of bounds intentionally
+        uint16_t key = possibleNeighbors + 1;// Out of bounds intentionally since unsigned int and cant do -1 instead as key
         for(uint16_t i = 0; i < possibleNeighbors; i++){
             if(listOfNeighbors[i].address == neighbor){
                 key = listOfNeighbors[i].address;
                 i = possibleNeighbors;
             }
         }
+        //New neighbor
         if(key == possibleNeighbors + 1){
             listOfNeighbors[numberOfCurrentNeighbors].address = neighbor;
             listOfNeighbors[numberOfCurrentNeighbors].successfulReturn = 1;
@@ -78,6 +86,7 @@ implementation {
 
             numberOfCurrentNeighbors++;
         } else {
+            //Existing neighbor
             listOfNeighbors[key].successfulReturn = 1 + listOfNeighbors[key].successfulReturn;
             listOfNeighbors[key].totalAttemptReturn = sequenceNumber + 1; //Sequence Number is initialized to 0 so need to do this to make total Attempts correct
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
@@ -89,20 +98,10 @@ implementation {
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
         pack* myMsg;
 
-        // if (len != sizeof(pack)) {
-        //     dbg(GENERAL_CHANNEL, "Unknown Packet Type %d\n", len);
-        //     return msg;
-        // }
-
         myMsg = (pack*) payload;
 
         if (myMsg -> protocol == PROTOCOL_PING || myMsg -> protocol == PROTOCOL_PINGREPLY) {
-            // uint32_t key = makeSeenKey(myMsg -> src, myMsg -> seq);
-            // if (call SeenPackets.contains(key)) {
-            //     dbg(FLOODING_CHANNEL, "Flooding: dropping duplicate seq %hhu from %hhu\n", myMsg -> seq, myMsg -> src);
-            //     return msg;
-            // }
-            // call SeenPackets.insert(key, 1);
+
 
             dbg(NEIGHBOR_CHANNEL, "Neighbor: received seq %hhu from %hhu at %hhu (TTL %hhu)\n", myMsg -> seq, myMsg -> src, TOS_NODE_ID, myMsg -> TTL);
 
@@ -112,17 +111,6 @@ implementation {
             // }
             signal NDiscovery.receive(myMsg);
 
-            // if (myMsg -> dest != TOS_NODE_ID && myMsg -> dest != AM_BROADCAST_ADDR) {
-            //     if (myMsg -> TTL > 0) {
-            //         pack forwardPackage = *myMsg;
-            //         forwardPackage.TTL = myMsg -> TTL - 1;
-            //         dbg(FLOODING_CHANNEL, "Flooding: forwarding seq %hhu from %hhu, new TTL %hhu\n", myMsg -> seq, myMsg -> src, forwardPackage.TTL);
-            //         call Sender.send(forwardPackage, AM_BROADCAST_ADDR);
-            //     } 
-            //     else {
-            //         dbg(FLOODING_CHANNEL, "Flooding: TTL expired for seq %hhu from %hhu, dropping\n", myMsg -> seq, myMsg -> src);
-            //     }
-            // }
         return msg;
         }
     }
