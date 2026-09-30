@@ -72,8 +72,21 @@ implementation {
     //Reused from the Flood Module with a couple small changes/deletions
     command error_t NDiscovery.send(uint16_t dest, uint8_t protocol, uint8_t *payload) {
         pack sendPackage;
-        uint32_t key;
-        
+        uint16_t key = NEIGHBORS + 1;// Out of bounds intentionally since unsigned int and cant do -1 instead as key
+        uint16_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++){
+            if(listOfNeighbors[i].address == dest){
+                key = listOfNeighbors[i].address;
+                i = NEIGHBORS;
+            }
+        }
+        //Only execute if the neighbor has already been discovered
+        if(key != NEIGHBORS + 1){
+            // dbg(NEIGHBOR_CHANNEL, "Success: %hhu Attempt: %hhu\n", listOfNeighbors[key].successfulReturn, listOfNeighbors[key].totalAttemptReturn);
+            listOfNeighbors[key].lastSeen = listOfNeighbors[key].lastSeen + 1;
+            listOfNeighbors[key].totalAttemptReturn = listOfNeighbors[key].totalAttemptReturn + 1;
+            listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
+        }
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
         sendPackage.TTL = 0;
@@ -124,7 +137,15 @@ implementation {
         } else {
             //Existing neighbor
             listOfNeighbors[key].successfulReturn = 1 + listOfNeighbors[key].successfulReturn;
-            listOfNeighbors[key].totalAttemptReturn = numberInSequence + 1;
+            // if(listOfNeighbors[key].totalAttemptReturn == 0){
+
+            //     listOfNeighbors[key].totalAttemptReturn = numberInSequence + 1;
+            //     listOfNeighbors[key].successRate = 0;
+            // } else {
+
+            //     listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
+            // }
+            listOfNeighbors[key].totalAttemptReturn = listOfNeighbors[key].totalAttemptReturn + 1;
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
             listOfNeighbors[key].lastSeen = 0;
             listOfNeighbors[key].active = TRUE;
