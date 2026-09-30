@@ -77,7 +77,8 @@ implementation {
                     dbg(FLOODING_CHANNEL, "Flooding: TTL expired for seq %hhu from %hhu, dropping\n", myMsg -> seq, myMsg -> src);
                 }
             }
-        return msg;
+        //return msg;
         }
+    return msg;
     }
 }

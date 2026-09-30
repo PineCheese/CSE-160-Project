@@ -83,12 +83,12 @@ implementation{
    event void Flood.receive(pack *myMsg){
       switch(myMsg->protocol){
          case PROTOCOL_PING:
-            dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            dbg(FLOODING_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             call Flood.send(myMsg->src, PROTOCOL_PINGREPLY, myMsg -> payload);
             break;
 
          case PROTOCOL_PINGREPLY:
-            dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            dbg(FLOODING_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             break;
 
          default:
@@ -99,12 +99,12 @@ implementation{
    event void NDiscovery.receive(pack *myMsg){
       switch(myMsg->protocol){
          case PROTOCOL_NEIGHPING:
-            dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            dbg(NEIGHBOR_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             call NDiscovery.send(myMsg->src, PROTOCOL_NEIGHPINGREPLY, myMsg -> payload);
             break;
 
          case PROTOCOL_NEIGHPINGREPLY:
-            dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            dbg(NEIGHBOR_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             call NDiscovery.updateNeighbor(myMsg -> src, myMsg -> seq);
             call NDiscovery.printNeighbors();
             break;

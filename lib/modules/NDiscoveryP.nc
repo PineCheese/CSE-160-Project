@@ -66,7 +66,7 @@ implementation {
                 i = NEIGHBORS;
                 
             } else {
-                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu and status: %hhu\n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].successfulReturn, listOfNeighbors[addressCurrent].totalAttemptReturn, listOfNeighbors[addressCurrent].lastSeen, listOfNeighbors[addressCurrent].active);
+                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu and status: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn, listOfNeighbors[i].lastSeen, listOfNeighbors[i].active);
             }
         }
 
@@ -81,7 +81,8 @@ implementation {
         uint16_t i = 0;
         for(i = 0; i < NEIGHBORS; i++){
             if(listOfNeighbors[i].address == dest){
-                key = listOfNeighbors[i].address;
+                //key = listOfNeighbors[i].address;
+                key = i;
                 i = NEIGHBORS;
             }
         }
@@ -116,7 +117,8 @@ implementation {
         uint16_t i = 0;
         for(i = 0; i < NEIGHBORS; i++){
             if(listOfNeighbors[i].address == neighbor){
-                key = listOfNeighbors[i].address;
+                //key = listOfNeighbors[i].address;
+                key = i;
                 i = NEIGHBORS;
             }
         }
@@ -131,7 +133,8 @@ implementation {
         uint16_t i = 0;
         for(i = 0; i < NEIGHBORS; i++){
             if(listOfNeighbors[i].address == neighbor){
-                key = listOfNeighbors[i].address;
+                //key = listOfNeighbors[i].address;
+                key = i;
                 i = NEIGHBORS;
             }
         }
@@ -170,6 +173,8 @@ implementation {
     }
 
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
+
+        
         pack* myMsg;
 
         myMsg = (pack*) payload;
@@ -185,8 +190,9 @@ implementation {
             // }
             signal NDiscovery.receive(myMsg);
 
-        return msg;
+        //return msg;
         }
+    return msg;
     }
 
 }
