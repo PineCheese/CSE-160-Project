@@ -1,10 +1,12 @@
 1. Describe the pros and cons of using event-driven programming.
+
 The pros of event driven programming is that the program remains constantly active and is able to respond and execute tasks as on a case by case basis, unlike other forms of programming commonly employed in prior lower division courses where the program ran, completed its set of tasks, and ended.
 The cons of event driven programming is that due to the program constantly remaining active, it does use a bit of unnecessary computing power and memory it otherwise would not have had it turned off
 
 2. Flooding includes a mechanism to prevent packets from circulating indefinitely, and the
 TTL field provides another mechanism. What is the benefit of having both? What would
 happen if we only had flooding checks? What would happen if we had only TTL checks?
+
 One benefit of having both TTL and flooding checks is that we are able to have nodes that are somewhat close together know the nodes close to them, without requiring them to know the entire network, if it was too large, for example a network handling all communication for a country.
 If we only had flooding checks, the packets would travel to all nodes on the network, which will cause packets to be sent to nodes that are extremely far from each other.
 If we only had TTL checks, it is possible for a node to send a packet multiple times, as the nodes would not know whether a packet is unique or not, and will forward the packet to the same neighbors, regardless if it contained the same information
@@ -12,15 +14,18 @@ If we only had TTL checks, it is possible for a node to send a packet multiple t
 3. When using the flooding protocol, what would be the total number of packets
 sent/received by all the nodes in the best-case situation? Worse case situation? Explain
 the topology and the reasoning behind each case.
+
 Best case scenario: Best case is when all nodes have at most 2 neighbors, with the exception of two nodes, which have only one neighbor. IN addition, all nodes are able to communicate with all other nodes. Each node will receive and send a package a maximum of 1 time, with the exception of the starting node, which might have to send a package to 2 different nodes, resulting in a O(n) algorithm for amount of packets sent
 Worst case scenario: Worst case is if all nodes are connected to each other. This means nodes will receive packets an unnecessary extra amount of times. The amount of links in this network follows a pattern of (n)(n+1)/2 as to how cost increases per node added, simplifying down to (n^2+n)/2 so this is O(n^2) cost
 
 4. Using the information gathered from neighbor discovery, what would be a better
 way of accomplishing multi-hop communication?
+
 A better way to accomplish multi-hop communication using the information from neighbor discovery would be by using Routing. We can use the Djikstra algorithm to determine the lowest cost for a packet to travel in order to reach a specific domain.
 
 5. Describe a design decision you could have made differently given that you can
 change the provided skeleton code and the pros and cons compared to the decision
 you made.
 
+Maybe could've used PROTOCOL_PING and PROTOCOL_PINGREPLY for neighbor discovery first than using it for flooding as we did flooding first.
 

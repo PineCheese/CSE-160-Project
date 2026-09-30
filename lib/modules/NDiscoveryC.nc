@@ -1,3 +1,5 @@
+#include "../../includes/packets.h"
+
 configuration NDiscoveryC {
     provides interface NDiscovery;
 }
