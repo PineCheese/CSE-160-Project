@@ -43,8 +43,9 @@ implementation {
                 
             } else {
                 // dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].lastSeen);
-                uint8_t *payload;
-                call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_PING, payload);
+
+                // uint8_t *payload;
+                call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_NEIGHPING, payload);
                 dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
             }
         }
