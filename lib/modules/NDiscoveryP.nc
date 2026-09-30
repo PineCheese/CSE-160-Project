@@ -31,6 +31,9 @@ implementation {
 
     event void neighborTimer.fired() {
         uint8_t i = 0;
+        uint8_t payload[PACKET_MAX_PAYLOAD_SIZE];
+        memset(payload, 0, PACKET_MAX_PAYLOAD_SIZE);
+        
         for(i = 0; i < NEIGHBORS; i++){
             uint16_t addressCurrent = listOfNeighbors[i].address;
             //All neighbors printed
@@ -45,6 +48,8 @@ implementation {
                 dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
             }
         }
+        call NDiscovery.send(AM_BROADCAST_ADDR, PROTOCOL_NEIGHPING, payload);
+
         call NDiscovery.printNeighbors();
         // dbg(NEIGHBOR_CHANNEL, "neighbor discovery started!!\n");
     }
