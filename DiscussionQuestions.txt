@@ -27,5 +27,7 @@ A better way to accomplish multi-hop communication using the information from ne
 change the provided skeleton code and the pros and cons compared to the decision
 you made.
 
-Maybe could've used PROTOCOL_PING and PROTOCOL_PINGREPLY for neighbor discovery first than using it for flooding as we did flooding first.
+One design decision which could be made had we been able to change the skeleton code is in regards to the Node Discovery Module, which we could have the Node Discovery module read from the topology files all the links between nodes, rather than having to use Node.nc to discover them.
+A benefit of this is that we will have all the links at the start of the program in the Node Discovery Module to start off, thus allowing us to help fill in the arrays much easier.
+A downside of this implementation is that this will not be dynamic, as in it will not account for nodes that are added to the network after the program has started running. 
 
