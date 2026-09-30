@@ -61,7 +61,7 @@ implementation {
                 i = NEIGHBORS;
                 
             } else {
-                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].lastSeen);
+                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].successfulReturn, listOfNeighbors[addressCurrent].totalAttemptReturn, listOfNeighbors[addressCurrent].lastSeen);
             }
         }
 
