@@ -41,7 +41,7 @@ implementation {
             } else {
                 // dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].lastSeen);
                 uint8_t *payload;
-                call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_PING, payload);
+                call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_NEIGHPING, payload);
                 dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
             }
         }
@@ -61,7 +61,7 @@ implementation {
                 i = NEIGHBORS;
                 
             } else {
-                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].successfulReturn, listOfNeighbors[addressCurrent].totalAttemptReturn, listOfNeighbors[addressCurrent].lastSeen);
+                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu and status: %hhu\n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].successfulReturn, listOfNeighbors[addressCurrent].totalAttemptReturn, listOfNeighbors[addressCurrent].lastSeen, listOfNeighbors[addressCurrent].active);
             }
         }
 
@@ -86,6 +86,12 @@ implementation {
             listOfNeighbors[key].lastSeen = listOfNeighbors[key].lastSeen + 1;
             listOfNeighbors[key].totalAttemptReturn = listOfNeighbors[key].totalAttemptReturn + 1;
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
+            //Last Seen being 1 is a temp only
+            if(listOfNeighbors[key].successRate < 50 || listOfNeighbors[key].lastSeen > 1){
+                listOfNeighbors[key].active = FALSE;
+            } else {
+                listOfNeighbors[key].active = TRUE;
+            }
         }
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
@@ -148,7 +154,13 @@ implementation {
             listOfNeighbors[key].totalAttemptReturn = listOfNeighbors[key].totalAttemptReturn + 1;
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
             listOfNeighbors[key].lastSeen = 0;
-            listOfNeighbors[key].active = TRUE;
+            // listOfNeighbors[key].active = TRUE;
+
+            if(listOfNeighbors[key].successRate < 50){
+                listOfNeighbors[key].active = FALSE;
+            } else {
+                listOfNeighbors[key].active = TRUE;
+            }
         }
     }
 
@@ -157,7 +169,7 @@ implementation {
 
         myMsg = (pack*) payload;
 
-        if (myMsg -> protocol == PROTOCOL_PING || myMsg -> protocol == PROTOCOL_PINGREPLY) {
+        if (myMsg -> protocol == PROTOCOL_NEIGHPING || myMsg -> protocol == PROTOCOL_NEIGHPINGREPLY) {
 
 
             // dbg(NEIGHBOR_CHANNEL, "Neighbor: received seq %hhu from %hhu at %hhu (TTL %hhu)\n", myMsg -> seq, myMsg -> src, TOS_NODE_ID, myMsg -> TTL);

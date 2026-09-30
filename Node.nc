@@ -98,12 +98,12 @@ implementation{
 
    event void NDiscovery.receive(pack *myMsg){
       switch(myMsg->protocol){
-         case PROTOCOL_PING:
+         case PROTOCOL_NEIGHPING:
             dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
-            call NDiscovery.send(myMsg->src, PROTOCOL_PINGREPLY, myMsg -> payload);
+            call NDiscovery.send(myMsg->src, PROTOCOL_NEIGHPINGREPLY, myMsg -> payload);
             break;
 
-         case PROTOCOL_PINGREPLY:
+         case PROTOCOL_NEIGHPINGREPLY:
             dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             call NDiscovery.updateNeighbor(myMsg -> src, myMsg -> seq);
             call NDiscovery.printNeighbors();
