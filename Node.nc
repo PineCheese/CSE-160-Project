@@ -106,6 +106,7 @@ implementation{
          case PROTOCOL_PINGREPLY:
             dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             call NDiscovery.updateNeighbor(myMsg -> src, myMsg -> seq);
+            call NDiscovery.printNeighbors();
             break;
 
          default:

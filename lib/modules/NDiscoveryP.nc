@@ -36,25 +36,28 @@ implementation {
     //Should print neighbors based on the arrays which are filled
     command void NDiscovery.printNeighbors() {
         uint8_t i = 0;
+        dbg(NEIGHBOR_CHANNEL, "Printing neighbors of %hhu\n", TOS_NODE_ID);
         for(i = 0; i < NEIGHBORS; i++){
             uint16_t addressCurrent = listOfNeighbors[i].address;
             //All neighbors printed
             if(addressCurrent == 0){
+                dbg(NEIGHBOR_CHANNEL, "All Neighbors Printed\n");
                 i = NEIGHBORS;
                 
             } else {
-                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor \n", addressCurrent);
+                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].lastSeen);
             }
         }
 
     }
 
-
+    
+    
     //Reused from the Flood Module with a couple small changes/deletions
     command error_t NDiscovery.send(uint16_t dest, uint8_t protocol, uint8_t *payload) {
         pack sendPackage;
         uint32_t key;
-
+        
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
         sendPackage.TTL = 1;
@@ -64,8 +67,23 @@ implementation {
 
         dbg(NEIGHBOR_CHANNEL, "Neighbor Discovery: originating seq %hhu -> dest %hhu\n", sequenceNumber, dest);
         sequenceNumber++;
-
+        
         return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+    }
+    
+    command void NDiscovery.updateLastSeen(uint16_t neighbor){
+        uint16_t key = NEIGHBORS + 1;// Out of bounds intentionally since unsigned int and cant do -1 instead as key
+        uint16_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++){
+            if(listOfNeighbors[i].address == neighbor){
+                key = listOfNeighbors[i].address;
+                i = NEIGHBORS;
+            }
+        }
+        //Only execute if the neighbor has already been discovered
+        if(key != NEIGHBORS + 1){
+            listOfNeighbors[key].lastSeen = listOfNeighbors[key].lastSeen + 1;
+        }
     }
 
     command void NDiscovery.updateNeighbor(uint16_t neighbor, uint16_t numberInSequence){
