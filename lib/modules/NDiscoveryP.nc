@@ -30,7 +30,23 @@ implementation {
     }
 
     event void neighborTimer.fired() {
-        dbg(NEIGHBOR_CHANNEL, "neighbor discovery started!!\n");
+        uint8_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++){
+            uint16_t addressCurrent = listOfNeighbors[i].address;
+            //All neighbors printed
+            if(addressCurrent == 0){
+                // dbg(NEIGHBOR_CHANNEL, "All Neighbors Printed\n");
+                i = NEIGHBORS;
+                
+            } else {
+                // dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].lastSeen);
+                uint8_t *payload;
+                call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_PING, payload);
+                dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
+            }
+        }
+        call NDiscovery.printNeighbors();
+        // dbg(NEIGHBOR_CHANNEL, "neighbor discovery started!!\n");
     }
 
     //Should print neighbors based on the arrays which are filled
@@ -60,12 +76,12 @@ implementation {
         
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
-        sendPackage.TTL = 1;
+        sendPackage.TTL = 0;
         sendPackage.seq = sequenceNumber;
         sendPackage.protocol = protocol;
         memcpy(sendPackage.payload, payload, PACKET_MAX_PAYLOAD_SIZE);
 
-        dbg(NEIGHBOR_CHANNEL, "Neighbor Discovery: originating seq %hhu -> dest %hhu\n", sequenceNumber, dest);
+        // dbg(NEIGHBOR_CHANNEL, "Neighbor Discovery: originating seq %hhu -> dest %hhu\n", sequenceNumber, dest);
         sequenceNumber++;
         
         return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
@@ -123,7 +139,7 @@ implementation {
         if (myMsg -> protocol == PROTOCOL_PING || myMsg -> protocol == PROTOCOL_PINGREPLY) {
 
 
-            dbg(NEIGHBOR_CHANNEL, "Neighbor: received seq %hhu from %hhu at %hhu (TTL %hhu)\n", myMsg -> seq, myMsg -> src, TOS_NODE_ID, myMsg -> TTL);
+            // dbg(NEIGHBOR_CHANNEL, "Neighbor: received seq %hhu from %hhu at %hhu (TTL %hhu)\n", myMsg -> seq, myMsg -> src, TOS_NODE_ID, myMsg -> TTL);
 
             //I dont think this is needed but gonna leave here for now
             // if (myMsg -> dest == TOS_NODE_ID || myMsg -> dest == AM_BROADCAST_ADDR) {

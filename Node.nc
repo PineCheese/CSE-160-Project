@@ -46,7 +46,7 @@ implementation{
    event void AMControl.startDone(error_t err){
       if(err == SUCCESS){
          dbg(GENERAL_CHANNEL, "Radio On\n");
-         // call NDiscovery.start();
+         call NDiscovery.start();
          //call NDiscovery.printNeighbors();
          //call Flood.called();
       }else{
