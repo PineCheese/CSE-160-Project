@@ -15,10 +15,10 @@ implementation {
     uint16_t numberOfCurrentNeighbors = 0;
     typedef struct {
         uint16_t address;
-        uint8_t successfulReturn;
-        uint8_t totalAttemptReturn; // Both just increment constantly
-        uint8_t successRate; // Intentionally declaring as an int rather than a float, will do calculation as (success * 100)/total = rate as that will return a value from 0-100 as integers rather than 0-1, which still can be interpretted as a rate
-        uint8_t lastSeen; // For phase 1 of the project I am not doing the method shown in the Sep 28 lecture of having an alpha, instead will just do a simple last seen only to determine if a link is broken
+        uint16_t successfulReturn;
+        uint16_t totalAttemptReturn; // Both just increment constantly
+        uint16_t successRate; // Intentionally declaring as an int rather than a float, will do calculation as (success * 100)/total = rate as that will return a value from 0-100 as integers rather than 0-1, which still can be interpretted as a rate
+        uint16_t lastSeen; // For phase 1 of the project I am not doing the method shown in the Sep 28 lecture of having an alpha, instead will just do a simple last seen only to determine if a link is broken
         bool active; // Based on prior two variables
     } neighborArray;
 
@@ -42,7 +42,7 @@ implementation {
                 i = NEIGHBORS;
                 
             } else {
-                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].lastSeen);
+                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu successful return: %hhu total attempt: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].lastSeen, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn);
                 // uint8_t *payload;
                 call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_NEIGHPING, payload);
                 // dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
