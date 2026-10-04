@@ -42,10 +42,10 @@ implementation {
                 i = NEIGHBORS;
                 
             } else {
-                // dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[addressCurrent].successRate, listOfNeighbors[addressCurrent].lastSeen);
+                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu \n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].lastSeen);
                 // uint8_t *payload;
                 call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_NEIGHPING, payload);
-                dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
+                // dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
             }
         }
         call NDiscovery.send(AM_BROADCAST_ADDR, PROTOCOL_NEIGHPING, payload);
@@ -62,11 +62,11 @@ implementation {
             uint16_t addressCurrent = listOfNeighbors[i].address;
             //All neighbors printed
             if(addressCurrent == 0){
-                dbg(NEIGHBOR_CHANNEL, "All Neighbors Printed\n");
+                // dbg(NEIGHBOR_CHANNEL, "All Neighbors Printed\n");
                 i = NEIGHBORS;
                 
             } else {
-                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu and status: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn, listOfNeighbors[i].lastSeen, listOfNeighbors[i].active);
+                // dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu and status: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn, listOfNeighbors[i].lastSeen, listOfNeighbors[i].active);
             }
         }
 

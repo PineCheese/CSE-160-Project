@@ -92,7 +92,7 @@ implementation{
             break;
 
          default:
-            dbg(GENERAL_CHANNEL, "Unknown protocol %hhu from %hhu\n", myMsg -> protocol, myMsg -> src);
+            // dbg(GENERAL_CHANNEL, "Unknown protocol %hhu from %hhu\n", myMsg -> protocol, myMsg -> src);
       }
    }
 
@@ -110,7 +110,7 @@ implementation{
             break;
 
          default:
-            dbg(GENERAL_CHANNEL, "Unknown protocol %hhu from %hhu\n", myMsg -> protocol, myMsg -> src);
+            // dbg(GENERAL_CHANNEL, "Unknown protocol %hhu from %hhu\n", myMsg -> protocol, myMsg -> src);
       }
    }
 
@@ -138,4 +138,5 @@ implementation{
       Package->protocol = protocol;
       memcpy(Package->payload, payload, length);
    }
+
 }

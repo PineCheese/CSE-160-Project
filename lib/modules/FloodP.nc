@@ -46,7 +46,7 @@ implementation {
         pack* myMsg;
 
         if (len != sizeof(pack)) {
-            dbg(GENERAL_CHANNEL, "Unknown Packet Type %d\n", len);
+            // dbg(GENERAL_CHANNEL, "Unknown Packet Type %d\n", len);
             return msg;
         }
 
@@ -55,7 +55,7 @@ implementation {
         if (myMsg -> protocol == PROTOCOL_PING || myMsg -> protocol == PROTOCOL_PINGREPLY) {
             uint32_t key = makeSeenKey(myMsg -> src, myMsg -> seq);
             if (call SeenPackets.contains(key)) {
-                dbg(FLOODING_CHANNEL, "Flooding: dropping duplicate seq %hhu from %hhu\n", myMsg -> seq, myMsg -> src);
+                // dbg(FLOODING_CHANNEL, "Flooding: dropping duplicate seq %hhu from %hhu\n", myMsg -> seq, myMsg -> src);
                 return msg;
             }
             call SeenPackets.insert(key, 1);
@@ -74,7 +74,7 @@ implementation {
                     call Sender.send(forwardPackage, AM_BROADCAST_ADDR);
                 } 
                 else {
-                    dbg(FLOODING_CHANNEL, "Flooding: TTL expired for seq %hhu from %hhu, dropping\n", myMsg -> seq, myMsg -> src);
+                    // dbg(FLOODING_CHANNEL, "Flooding: TTL expired for seq %hhu from %hhu, dropping\n", myMsg -> seq, myMsg -> src);
                 }
             }
         //return msg;
