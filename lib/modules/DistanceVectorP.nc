@@ -143,8 +143,19 @@ implementation {
         //Find the node in forwarding table
         for(uint16_t i = 0; i < NEIGHBORS; i++){
             if(node == addressDestination ){
-                
+
             }
+        }
+    }
+
+    command void DistanceVector.fillNeighbors(uint8_t *payload){
+        //This is to fill in neighbors via neighbor discovery and should be ran FIRST
+        for(uint16_t i = 0; i < NEIGHBORS; i++){
+            nTable[i].address = /*fill in*/;
+            nTable[i].sequenceNumber = 0;
+            fTable[i].addressDestination = /*fill in*/;
+            fTable[i].nextHop = /*fill in*/;
+            fTable[i].costDestination = 1;
         }
     }
 
