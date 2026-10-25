@@ -28,11 +28,27 @@ implementation {
 
     // todo: Rewrite NDiscovery
     command bool NeighborTable.isNeighbor(uint16_t addr) {
+        uint8_t i;
+
+        for (i = 0; i < numberOfCurrentNeighbors; i++) {
+            if (listOfNeighbors[i].address == addr && listOfNeighbors[i].active) {
+                return TRUE;
+            }
+        }
         return FALSE;
     }
 
     command uint8_t NeighborTable.getNeighbors(uint16_t *buf, uint8_t max) {
-        return 0;
+        uint8_t i;
+        uint8_t count = 0;
+
+        for (i = 0; i < numberOfCurrentNeighbors && count < max; i++) {
+            if (listOfNeighbors[i].address != 0 && listOfNeighbors[i].active) {
+                buf[count] = listOfNeighbors[i].address;
+                count++;
+            }
+        }
+        return count;
     }
 
     command void NDiscovery.start() {
