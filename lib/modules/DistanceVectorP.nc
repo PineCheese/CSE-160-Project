@@ -80,10 +80,10 @@ implementation {
                 
             } else if(addressCurrent == dest) {
                 // Poison Reverse
-                payload // Destination, Next Hop (both can be throwaways), advertise 16 (infinity)
+                payload // Destination, Next Hop (can be throwaways), advertise 16 (infinity)
             } else if(fTable[i].addressNextHop == dest){
                 //Poison Reverse
-                payload // Destination, Next Hop (both can be throwaways), advertise 16 (infinity)
+                payload // Destination, Next Hop (can be throwaways), advertise 16 (infinity)
             } else {
                 // Normal, will add cost on receiving end instead of here, gotta fix format
                 payload += fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination
@@ -132,6 +132,11 @@ implementation {
                         fTable[fTablePosition].backupCostDestination = fTable[fTablePosition].costDestination;
                         fTable[fTablePosition].costDestination = 1 + /*returned value*/
                         fTable[fTablePosition].addressNextHop = /*Returned from location*/
+                        
+                    } else if(fTable[fTablePosition].backupCostDestination > 1 + /*returned cost value*/ && fTable[fTablePosition].addressNextHop != /*Next hop*/){
+                        //Only update if the next hop is different from our best route
+                        fTable[fTablePosition].backupAddressNextHop = /*returned location*/;
+                        fTable[fTablePosition].backupCostDestination = /*returned cost*/;
                     }
                     
                 }
@@ -139,11 +144,16 @@ implementation {
         }
     }
 
+    //IDEA: Neighbor Discovery will call the node, if it detects that the node has failed, it will call this one
+    //When its called, it will cause the node to alter all routes which require this node which is now down
     command void DistanceVector.failedRoute(uint16_t node){
         //Find the node in forwarding table
         for(uint16_t i = 0; i < NEIGHBORS; i++){
-            if(node == addressDestination ){
-
+            if(node == fTable[i].addressNextHop ){
+                fTable[i].addressNextHop = fTable[i].backupAddressNextHop;
+                fTable[i].costDestination = fTable[i].backupCostDestination;
+                fTable[i].backupAddressNextHop = 0;
+                fTable[i].backupCostDestination = 16;
             }
         }
     }
@@ -155,6 +165,7 @@ implementation {
         fTable[0].nextHop = TOS_NODE_ID;
         fTable[0].costDestination = 0;
         //This is to fill in neighbors via neighbor discovery and should be ran FIRST
+        //NOTE: Comparision needs to be set to amount of neighbors received from payload, not NEIGHBORS
         for(uint16_t i = 1; i < NEIGHBORS; i++){
             nTable[i].address = /*fill in*/;
             nTable[i].sequenceNumber = 0;
