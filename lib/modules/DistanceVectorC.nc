@@ -10,6 +10,7 @@ implementation {
 
     components new AMReceiverC(AM_DV) as DVReceive;
     DistanceVectorP.Receive -> DVReceive;
+    
     components new SimpleSendC(AM_DV) as DVSender;
     DistanceVectorP.Sender -> DVSender;
 
@@ -20,12 +21,12 @@ implementation {
     DistanceVectorP.NeighborTable -> NDiscoveryC.NeighborTable;
 
     components new TimerMilliC() as updateTimer;
-    components new TimerMilliC() as sendTimer;
+    //components new TimerMilliC() as sendTimer;
     components new TimerMilliC() as maintTimer;
     components new TimerMilliC() as triggerTimer;
     
     DistanceVectorP.updateTimer -> updateTimer;
-    DistanceVectorP.sendTimer -> sendTimer;
+    //DistanceVectorP.sendTimer -> sendTimer;
     DistanceVectorP.maintTimer -> maintTimer;
     DistanceVectorP.triggerTimer -> triggerTimer;
 
