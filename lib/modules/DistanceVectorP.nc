@@ -35,6 +35,120 @@ implementation {
         return msg;
     }
 
+    #define NEIGHBORS 256 // Value to account for TinyOS' non dynamic memory allocation feature
+    //To navigate to all nodes
+    typedef struct {
+        uint16_t addressDestination;
+        uint16_t addressNextHop;
+        uint16_t costDestination = 16; 
+        uint16_t backupAddressNextHop; 
+        uint16_t backupCostDestination = 16; 
+    } forwardingTable;
+
+    //Just an array to reference direct neighbors
+    typedef struct {
+        uint16_t address;
+        uint16_t sequenceNumber;
+    } directNeighbors;
+
+    forwardingTable fTable[NEIGHBORS];
+    directNeighbors nTable[NEIGHBORS];
+
+    //Get all the current destinations from forwarding table, and send it
+    command error_t DistanceVector.send(uint16_t dest){
+        pack sendPackage
+        sendPackage.src = TOS_NODE_ID;
+        sendPackage.dest = dest;
+        sendPackage.TTL = 0;
+        uint16_t destIndex = 256;
+        for(uint16_t i = 0; i < NEIGHBORS; i++){
+            if(nTable[i].address == dest){
+                destIndex = nTable[i].address;
+                i = NEIGHBORS;
+            }
+        }
+        sendPackage.seq = nTable[destIndex].sequenceNumber;
+        nTable[destIndex].sequenceNumber = nTable[destIndex].sequenceNumber + 1;
+        sendPackage.protocol = protocol;
+        //Rough sketch, will get the correct code for payload done in a bit
+        pack payload // Need to fix
+        for(uint16_t i = 0; i < NEIGHBORS; i++){
+            uint16_t addressCurrent = fTable[i].addressDestination;
+            if(addressCurrent == 0){
+                // All neighbors appended
+                i = NEIGHBORS;
+                
+            } else if(addressCurrent == dest) {
+                // Poison Reverse
+                payload // Destination, Next Hop (both can be throwaways), advertise 16 (infinity)
+            } else if(fTable[i].addressNextHop == dest){
+                //Poison Reverse
+                payload // Destination, Next Hop (both can be throwaways), advertise 16 (infinity)
+            } else {
+                // Normal, will add cost on receiving end instead of here, gotta fix format
+                payload += fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination
+            }
+        }
+        //Self route
+        payload += /*itself*/, /*itself*/, 0;
+
+
+        //Might need to copy it later, fix these stuff
+        memcpy(sendPackage.payload, payload, PACKET_MAX_PAYLOAD_SIZE);
+        call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+    }
+
+    //Request links, and then update
+    command error_t DistanceVector.requestLinks(){
+        for(uint16_t i = 0; i < NEIGHBORS; i++){
+            if(nTable[i].address == 0){
+                i = NEIGHBORS;
+            } else {
+                //Pretty much try getting the neighbors
+                call DistanceVector.send(TOS_NODE_ID);
+                //Need to cycle based on amount of tuples returned
+                for(uint16_t j = 0; j < NEIGHBORS; j++){
+                    //find the spot in the array
+                    uint16_t fTablePosition = 0;
+                    for(uint16_t k = 0; k < NEIGHBORS; k++){
+                        if(fTable[k].addressDestination == /*whatever we compare to via the tuple returned */){
+                            fTablePosition = k;
+                            k = NEIGHBORS + 1;
+                        }
+                    }
+                    //New neighbor to add to the table
+                    if(fTablePosition == 0){
+                        for(uint16_t k = 0; k < NEIGHBORS; k++){
+                            if(fTable[k].addressDestination == 0){
+                                fTablePosition = k;
+                                k = NEIGHBORS;
+                                fTable[fTablePosition].addressDestination = /*New address*/
+                            }
+
+                        }
+                    }
+                    if(fTable[fTablePosition].costDestination > 1 + /*returned cost value*/){
+                        fTable[fTablePosition].backupAddressNextHop = fTable[fTablePosition].addressNextHop;
+                        fTable[fTablePosition].backupCostDestination = fTable[fTablePosition].costDestination;
+                        fTable[fTablePosition].costDestination = 1 + /*returned value*/
+                        fTable[fTablePosition].addressNextHop = /*Returned from location*/
+                    }
+                    
+                }
+            }
+        }
+    }
+
+    command void DistanceVector.failedRoute(uint16_t node){
+        //Find the node in forwarding table
+        for(uint16_t i = 0; i < NEIGHBORS; i++){
+            if(node == addressDestination ){
+                
+            }
+        }
+    }
+
+
     event void NeighborTable.neighborUp(uint16_t addr) {}
     event void NeighborTable.neighborDown(uint16_t addr) {}
 
