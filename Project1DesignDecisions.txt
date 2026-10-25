@@ -1,0 +1,63 @@
+﻿Project 1 Design Documentation
+Flood Discovery Module
+For the Flood Discovery Module, we decided to implement protocols as part of the data being transferred between nodes, using the variables PROTOCOL_PING and PROTOCOL_PINGREPLY as declared in the protocol.h file. When a node sends a new ping, the packet stores the source address, destination address, sequence, payload, and TTL. The packet uses AM_BROADCAST_ADDR to broadcast it. The broadcast allows each packet to go to neighboring nodes and continue flooding through the network. We utilized the MAX_TTL variable, which is initialized to 15 in this case, to indicate the max amount of hops that will be permitted in our network. 
+
+
+Each new hop that is performed, we decreased the amount of remaining possible hops by 1. We implemented this measure such that packets do not hop near indefinitely in case the network is extremely large. In addition, to ensure that duplicate packages which arrived at a node do not get forwarded multiple times to all of its neighbors, we attached a sequence number to each package, to help us identify and keep track of packages received, and ensure we stop forwarding any packets which are duplicates of each other. 
+
+
+To prevent packets from circulating for an infinite amount of time, the packets have a sequence number, used to identify packets already received. When a destination receives a PROTOCOL_PING, it sends a PROTOCOL_PINGREPLY back to the original source, using the same mechanism for flooding to travel back hops.
+
+
+
+
+Neighbor Discovery Module
+For the Neighbor Discovery Module we decided to have each Node have an array, which stores data regarding its neighbors, in order to act like a table detailing information regarding neighbors. Our primary data we care about is the address of the neighbor, the success rate of the link, the amount of attempts at communication since the last successful return of a communication package, and whether we consider the link as active. We had those 4 things listed as variables in a table, along with 2 extra variables to help keep track of the success rate of the link, being how many attempts were made at communication, and how many of those communication attempts were successful. Lastly, we initialized it for the time being such that each node can have a max possible of 64 neighbors, as we are not able to dynamically allocate memory and felt that is more than enough space for neighbors. 
+
+
+The process of how Neighbor Discovery works is that each node will send a package out, similar to that of the Flood Discovery Modules, to all of its neighbors, and wait for a reply back. The core difference is that we set the Time to Live variable in the package to 0, such that only directly adjacent neighbors end up receiving the package, and then replying back to that message. Any node which does reply back gets its data added to the array if it is the first time it is replying back. In addition, we set a timer which fires off every 500 - 999 ms, which was the default value given to us, and it is random to help minimize collisions on the network, as data will be traveling at different times. This timer serves as a way to constantly communicate with neighbors to ensure that the links are still working properly and help us determine if a system goes offline or not. To account for whether nodes drop out of the network, we utilized the successRate and lastSeen variables, which if either successRate is less than 50% or lastSeen is greater than 1 (for practical purposes we would use greater than 5, but purely for demonstration purposes we opted to go with 1) we will mark that link as inactive. For the time being we chose not to remove those links from the table, just mark them as inactive.
+________________
+Discussion Questions
+
+
+1. Describe the pros and cons of using event-driven programming.
+
+
+The pros of event driven programming is that the program remains constantly active and is able to respond and execute tasks as on a case by case basis, unlike other forms of programming commonly employed in prior lower division courses where the program ran, completed its set of tasks, and ended.
+The cons of event driven programming is that due to the program constantly remaining active, it does use a bit of unnecessary computing power and memory it otherwise would not have had it turned off
+
+
+2. Flooding includes a mechanism to prevent packets from circulating indefinitely, and the
+TTL field provides another mechanism. What is the benefit of having both? What would
+happen if we only had flooding checks? What would happen if we had only TTL checks?
+
+
+One benefit of having both TTL and flooding checks is that we are able to have nodes that are somewhat close together know the nodes close to them, without requiring them to know the entire network, if it was too large, for example a network handling all communication for a country.
+If we only had flooding checks, the packets would travel to all nodes on the network, which will cause packets to be sent to nodes that are extremely far from each other.
+If we only had TTL checks, it is possible for a node to send a packet multiple times, as the nodes would not know whether a packet is unique or not, and will forward the packet to the same neighbors, regardless if it contained the same information
+
+
+3. When using the flooding protocol, what would be the total number of packets
+sent/received by all the nodes in the best-case situation? Worse case situation? Explain
+the topology and the reasoning behind each case.
+
+
+Best case scenario: Best case is when all nodes have at most 2 neighbors, with the exception of two nodes, which have only one neighbor. IN addition, all nodes are able to communicate with all other nodes. Each node will receive and send a package a maximum of 1 time, with the exception of the starting node, which might have to send a package to 2 different nodes, resulting in a O(n) algorithm for amount of packets sent
+Worst case scenario: Worst case is if all nodes are connected to each other. This means nodes will receive packets an unnecessary extra amount of times. The amount of links in this network follows a pattern of (n)(n+1)/2 as to how cost increases per node added, simplifying down to (n^2+n)/2 so this is O(n^2) cost
+
+
+4. Using the information gathered from neighbor discovery, what would be a better
+way of accomplishing multi-hop communication?
+
+
+A better way to accomplish multi-hop communication using the information from neighbor discovery would be by using Routing. We can use the Djikstra algorithm to determine the lowest cost for a packet to travel in order to reach a specific domain.
+
+
+5. Describe a design decision you could have made differently given that you can
+change the provided skeleton code and the pros and cons compared to the decision
+you made.
+
+
+One design decision which could be made had we been able to change the skeleton code is in regards to the Node Discovery Module, which we could have the Node Discovery module read from the topology files all the links between nodes, rather than having to use Node.nc to discover them.
+A benefit of this is that we will have all the links at the start of the program in the Node Discovery Module to start off, thus allowing us to help fill in the arrays much easier.
+A downside of this implementation is that this will not be dynamic, as in it will not account for nodes that are added to the network after the program has started running.
