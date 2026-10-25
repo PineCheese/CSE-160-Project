@@ -51,8 +51,19 @@ implementation {
         uint16_t sequenceNumber;
     } directNeighbors;
 
+    
+
+    typedef nx_struct tupleRoute{
+        nx_uint16_t address;
+        nx_uint16_t nextHop;
+        nx_uint8_t cost;
+    }tupleRoute;
+    #define MAXTuples = 4
+
+
     forwardingTable fTable[NEIGHBORS];
     directNeighbors nTable[NEIGHBORS];
+
 
     //Get all the current destinations from forwarding table, and send it
     command error_t DistanceVector.send(uint16_t dest){
@@ -72,31 +83,53 @@ implementation {
         sendPackage.protocol = protocol;
         //Rough sketch, will get the correct code for payload done in a bit
         pack payload // Need to fix
+        uint8_t tuplesFilled = 0;
+        tupleRoute tupleOfRoutes[4];
         for(uint16_t i = 0; i < NEIGHBORS; i++){
             uint16_t addressCurrent = fTable[i].addressDestination;
             if(addressCurrent == 0){
                 // All neighbors appended
                 i = NEIGHBORS;
-                
+               
             } else if(addressCurrent == dest) {
-                // Poison Reverse
-                payload // Destination, Next Hop (can be throwaways), advertise 16 (infinity)
+                // If the best route is back through the node requesting best route
+                tupleOfRoutes[tuplesFilled].address = addressCurrent;
+                tupleOfRoutes[tuplesFilled].nextHop = dest; // Filler, not like it matters
+                tupleOfRoutes[tuplesFilled].cost = 16; // Acts like infinity
+                tuplesFilled++;
+
+
             } else if(fTable[i].addressNextHop == dest){
-                //Poison Reverse
-                payload // Destination, Next Hop (can be throwaways), advertise 16 (infinity)
+                //If the best route is back through the node requesting best route
+                tupleOfRoutes[tuplesFilled].address = addressCurrent;
+                tupleOfRoutes[tuplesFilled].nextHop = dest; // Filler, not like it matters
+                tupleOfRoutes[tuplesFilled].cost = 16; // Acts like infinity
+                tuplesFilled++;
             } else {
-                // Normal, will add cost on receiving end instead of here, gotta fix format
-                payload += fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination
+                // Normal, will add cost on receiving end instead of here
+                tupleOfRoutes[tuplesFilled].address = addressCurrent;
+                tupleOfRoutes[tuplesFilled].nextHop = fTable[i].addressNextHop; // Filler, not like it matters
+                tupleOfRoutes[tuplesFilled].cost = fTable[i].costDestination; // Acts like infinity
+                tuplesFilled++;
+            }
+            if(tuplesFilled == 4){
+                //Send a message every 4 tuples filled
+                memcpy(sendPackage.payload, tupleOfRoutes, 20);
+                call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+                tuplesFilled = 0;
             }
         }
-        //Self route
-        payload += /*itself*/, /*itself*/, 0;
-
-
-        //Might need to copy it later, fix these stuff
-        memcpy(sendPackage.payload, payload, PACKET_MAX_PAYLOAD_SIZE);
+        //Self route + broadcast the last few stuff needed
+        tupleOfRoutes[tuplesFilled].address = TOS_NODE_ID;
+        tupleOfRoutes[tuplesFilled].nextHop = TOS_NODE_ID;
+        tupleOfRoutes[tuplesFilled].cost = 0;
+        tuplesFilled++;
+        memcpy(sendPackage.payload, tupleOfRoutes, tuplesFilled * 5);
         call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+
+
     }
+
 
     //Request links, and then update
     command error_t DistanceVector.requestLinks(){
