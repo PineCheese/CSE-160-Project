@@ -25,7 +25,10 @@ module Node{
    uses interface CommandHandler;
 
    uses interface NDiscovery;
-   uses interface Flood;
+   //uses interface Flood;
+
+   uses interface DistanceVector;
+   uses interface IP;
 }
 
 implementation{
@@ -49,6 +52,7 @@ implementation{
          call NDiscovery.start();
          //call NDiscovery.printNeighbors();
          //call Flood.called();
+         call DistanceVector.start();
       }else{
          //Retry until successful
          call AMControl.start();
@@ -76,15 +80,34 @@ implementation{
       dbg(GENERAL_CHANNEL, "PING EVENT \n");
       //makePack(&sendPackage, TOS_NODE_ID, destination, 0, 0, 0, payload, PACKET_MAX_PAYLOAD_SIZE);
       //call Sender.send(sendPackage, destination);
-      call Flood.send(destination, PROTOCOL_PING, payload);
+      //call Flood.send(destination, PROTOCOL_PING, payload);
+      call IP.send(destination, PROTOCOL_PING, payload);
    }
 
    // Newly added
+   /*
    event void Flood.receive(pack *myMsg){
       switch(myMsg->protocol){
          case PROTOCOL_PING:
             dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             call Flood.send(myMsg->src, PROTOCOL_PINGREPLY, myMsg -> payload);
+            break;
+
+         case PROTOCOL_PINGREPLY:
+            dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            break;
+
+         default:
+            dbg(GENERAL_CHANNEL, "Unknown protocol %hhu from %hhu\n", myMsg -> protocol, myMsg -> src);
+      }
+   }
+   */
+
+    event void IP.receive(pack *myMsg){
+      switch(myMsg->protocol){
+         case PROTOCOL_PING:
+            dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            call IP.send(myMsg->src, PROTOCOL_PINGREPLY, (uint8_t*) myMsg -> payload);
             break;
 
          case PROTOCOL_PINGREPLY:
@@ -114,9 +137,13 @@ implementation{
       }
    }
 
-   event void CommandHandler.printNeighbors(){}
+   event void CommandHandler.printNeighbors(){
+      call Ndiscovery.printNeighbors();
+   }
 
-   event void CommandHandler.printRouteTable(){}
+   event void CommandHandler.printRouteTable(){
+      call DistanceVector.printTable();
+   }
 
    event void CommandHandler.printLinkState(){}
 

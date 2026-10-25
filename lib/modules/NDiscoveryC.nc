@@ -2,11 +2,13 @@
 
 configuration NDiscoveryC {
     provides interface NDiscovery;
+    provides interface NeighborTable;
 }
 
 implementation {
     components NDiscoveryP;
     NDiscovery = NDiscoveryP.NDiscovery;
+    NeighborTable = NDiscoveryP.NeighborTable;
 
     components new AMReceiverC(AM_PACK) as NDiscoveryReceive;
     NDiscoveryP.Receive -> NDiscoveryReceive;

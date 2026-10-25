@@ -34,6 +34,12 @@ implementation {
     components NDiscoveryC;
     Node.NDiscovery -> NDiscoveryC;
 
-    components FloodC;
-    Node.Flood -> FloodC;
+    //components FloodC;
+    //Node.Flood -> FloodC;
+
+    components DistanceVectorC;
+    Node.DistanceVector -> DistanceVectorC;
+
+    components IPC;
+    Node.IP -> IPC;
 }

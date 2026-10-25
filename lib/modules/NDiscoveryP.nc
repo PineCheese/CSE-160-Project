@@ -2,6 +2,7 @@
 
 module NDiscoveryP {
     provides interface NDiscovery;
+    provides interface NeighborTable;
 
     uses interface Timer<TMilli> as neighborTimer;
     uses interface Random as Random;
@@ -23,6 +24,15 @@ implementation {
     } neighborArray;
 
     neighborArray listOfNeighbors[NEIGHBORS];
+
+    // todo: Rewrite NDiscovery
+    command bool NeighborTable.isNeighbor(uint16_t addr) {
+        return FALSE;
+    }
+
+    command uint8_t NeighborTable.getNeighbors(uint16_t *buf, uint8_t max) {
+        return 0;
+    }
 
     command void NDiscovery.start() {
         
