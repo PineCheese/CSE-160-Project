@@ -53,7 +53,10 @@ implementation {
                 i = NEIGHBORS;
                 
             } else {
-                dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu successful return: %hhu total attempt: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].lastSeen, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn);
+                if(TOS_NODE_ID == 3){
+
+                    dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu successful return: %hhu total attempt: %hhu and alpha success rate: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].lastSeen, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn, listOfNeighbors[i].successRateWithAlpha);
+                }
                 // uint8_t *payload;
                 call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_NEIGHPING, payload);
                 // dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
@@ -68,7 +71,7 @@ implementation {
     //Should print neighbors based on the arrays which are filled
     command void NDiscovery.printNeighbors() {
         uint8_t i = 0;
-        dbg(NEIGHBOR_CHANNEL, "Printing neighbors of %hhu\n", TOS_NODE_ID);
+        // dbg(NEIGHBOR_CHANNEL, "Printing neighbors of %hhu\n", TOS_NODE_ID);
         for(i = 0; i < NEIGHBORS; i++){
             uint16_t addressCurrent = listOfNeighbors[i].address;
             //All neighbors printed
@@ -77,7 +80,10 @@ implementation {
                 i = NEIGHBORS;
                 
             } else {
-                // dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu and status: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn, listOfNeighbors[i].lastSeen, listOfNeighbors[i].active);
+                // if(TOS_NODE_ID == 3){
+
+                //     dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu with successful attempts: %hhu and total attempts: %hhu and last seen: %hhu and status: %hhu and alpha success: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn, listOfNeighbors[i].lastSeen, listOfNeighbors[i].active, listOfNeighbors[i].successRateWithAlpha);
+                // }
             }
         }
 
@@ -105,9 +111,11 @@ implementation {
             listOfNeighbors[key].totalAttemptReturn = listOfNeighbors[key].totalAttemptReturn + 1;
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
             //Last Seen being 1 is a temp only
-            if(listOfNeighbors[key].successRate < 50 || listOfNeighbors[key].lastSeen > 1){
+            if(listOfNeighbors[key].successRate < 50 && listOfNeighbors[key].lastSeen > 4){
+                // dbg(NEIGHBOR_CHANNEL, "FALSE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
                 listOfNeighbors[key].active = FALSE;
             } else {
+                // dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen );
                 listOfNeighbors[key].active = TRUE;
             }
         }
@@ -179,9 +187,11 @@ implementation {
             listOfNeighbors[key].successRateWithAlpha = (listOfNeighbors[key].successRateWithAlpha * 0.9) + 10;
             // listOfNeighbors[key].active = TRUE;
 
-            if(listOfNeighbors[key].successRate < 50){
+            if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
                 listOfNeighbors[key].active = FALSE;
+                // dbg(NEIGHBOR_CHANNEL, "FALSE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
             } else {
+                // dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen );
                 listOfNeighbors[key].active = TRUE;
             }
         }
