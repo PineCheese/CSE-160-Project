@@ -149,8 +149,13 @@ implementation {
     }
 
     command void DistanceVector.fillNeighbors(uint8_t *payload){
+        //Self route
+        nTable[0].address = TOS_NODE_ID;
+        fTable[0].addressDestination = TOS_NODE_ID;
+        fTable[0].nextHop = TOS_NODE_ID;
+        fTable[0].costDestination = 0;
         //This is to fill in neighbors via neighbor discovery and should be ran FIRST
-        for(uint16_t i = 0; i < NEIGHBORS; i++){
+        for(uint16_t i = 1; i < NEIGHBORS; i++){
             nTable[i].address = /*fill in*/;
             nTable[i].sequenceNumber = 0;
             fTable[i].addressDestination = /*fill in*/;
