@@ -140,7 +140,7 @@ implementation{
    }
 
    event void CommandHandler.printNeighbors(){
-      call Ndiscovery.printNeighbors();
+      call NDiscovery.printNeighbors();
    }
 
    event void CommandHandler.printRouteTable(){
