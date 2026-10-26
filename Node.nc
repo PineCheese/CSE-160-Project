@@ -139,6 +139,24 @@ implementation{
       }
    }
 
+   event void DistanceVector.receive(pack *myMsg)(
+      switch(myMsg->protocol){
+         case PROTOCOL_ROUTINGPING:
+
+         case PROTOCOL_ROUTINGPINGREPLY:
+
+      }
+   )
+
+   event void DistanceVector.fillNeighbors(pack *myMsg){
+      switch(myMsg->protocol){
+         case PROTOCOL_ROUTINGNEIGHBOR:
+
+      }
+   }
+
+   event void DistanceVector.
+
    event void CommandHandler.printNeighbors(){
       call NDiscovery.printNeighbors();
    }
