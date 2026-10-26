@@ -155,7 +155,7 @@ implementation{
       }
    }
 
-   event void DistanceVector.
+   // event void DistanceVector.
 
    event void CommandHandler.printNeighbors(){
       call NDiscovery.printNeighbors();

@@ -15,6 +15,7 @@ module DistanceVectorP {
     uses interface Timer<TMilli> as maintTimer;
     uses interface Timer<TMilli> as triggerTimer;
     uses interface Timer<TMilli> as distanceVectorTimer;
+    uses interface Timer<TMilli> as delayTimer;
     uses interface Random;
 }
 
@@ -22,11 +23,17 @@ implementation {
     // todo: routing table, advertisements, poison reverse, expiry.
     command void DistanceVector.start() {
         dbg(ROUTING_CHANNEL, "DV: start (stub)\n");
+        //To let neighbor discovery finish executing its initial run through ideally
+        call delayTimer.startOneShot(5000); // have an event
         call distanceVectorTimer.startPeriodic(500 + (uint16_t) (call Random.rand16()%500));
     }
 
     event void distanceVectorTimer.fired(){
         DistanceVector.requestLinks();
+    }
+
+    event void delayTimer.fired(){
+        //Blank intentionally to help with delay
     }
 
     command bool DistanceVector.getRoute(uint16_t dest, uint16_t *nextHop, uint8_t *cost) {
