@@ -65,6 +65,7 @@ implementation {
     forwardingTable fTable[NEIGHBORS];
     directNeighbors nTable[NEIGHBORS];
     tupleRoute tupleOfRoutes[4]; // Will constantly change as the code runs
+    tupleRoute bestTuple[1];
 
 
     //Get all the current destinations from forwarding table, and send it
@@ -149,6 +150,29 @@ implementation {
                 call DistanceVector.send(TOS_NODE_ID,PROTOCOL_ROUTINGPING);
             }
         }
+    }
+
+    command error_t DistanceVector.getBestRoute(uint16_t dest){
+        uint16_t i = 0;
+        sendPackage.src = TOS_NODE_ID;
+        sendPackage.dest = dest;
+        sendPackage.TTL = 0;
+        sendPackage.protocol = protocol;
+        bestTuple[0].nextHop = 0;
+        bestTuple[0].address = 0;
+        bestTuple[0].cost = 16;
+        for(i = 0; i < NEIGHBORS; i++){
+            if(fTable[i].adddressDestination == dest){
+                bestTuple[0].cost = fTable[i].costDestination;
+                bestTuple[0].address = fTable[i].addressDestination;
+                bestTuple[0].nextHop = fTable[i].addressNextHop;
+                i = NEIGHBORS;
+            }
+        }
+
+        memcpy(sendPackage.payload, bestTuple, 4);
+        call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+
     }
     
     command void DistanceVector.receive(pack *myMsg){
