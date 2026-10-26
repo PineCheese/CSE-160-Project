@@ -14,6 +14,7 @@ module DistanceVectorP {
     uses interface Timer<TMilli> as sendTimer;
     uses interface Timer<TMilli> as maintTimer;
     uses interface Timer<TMilli> as triggerTimer;
+    uses interface Timer<TMilli> as distanceVectorTimer;
     uses interface Random;
 }
 
@@ -21,21 +22,22 @@ implementation {
     // todo: routing table, advertisements, poison reverse, expiry.
     command void DistanceVector.start() {
         dbg(ROUTING_CHANNEL, "DV: start (stub)\n");
+        call distanceVectorTimer.startPeriodic(500 + (uint16_t) (call Random.rand16()%500));
+    }
+
+    event void distanceVectorTimer.fired(){
+        DistanceVector.requestLinks();
     }
 
     command bool DistanceVector.getRoute(uint16_t dest, uint16_t *nextHop, uint8_t *cost) {
         return FALSE;
     }
 
-    command void DistanceVector.printTable() {
-        dbg(ROUTING_CHANNEL, "DV: routing table (stub)\n");
-    }
-
+    
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
         return msg;
     }
-
-    #define NEIGHBORS 256 // Value to account for TinyOS' non dynamic memory allocation feature
+    
     //To navigate to all nodes
     typedef struct {
         //Both costs need to be 16, so keep that in mind
@@ -53,23 +55,39 @@ implementation {
     } directNeighbors;
 
     
-
+    
     typedef nx_struct tupleRoute{
         nx_uint16_t address;
         nx_uint16_t nextHop;
         nx_uint8_t cost;
     }tupleRoute;
     #define MAXTuples = 4
+    
+    #define NEIGHBORS 256 // Value to account for TinyOS' non dynamic memory allocation feature
+    
 
-
+    
+    
     forwardingTable fTable[NEIGHBORS];
     directNeighbors nTable[NEIGHBORS];
     tupleRoute tupleOfRoutes[4]; // Will constantly change as the code runs
     tupleRoute bestTuple[1];
+    
+    command void DistanceVector.printTable() {
+        //Prints Forwarding Table
+        uint16_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++){
+            if(fTable[i].address == 0){
+                i = NEIGHBORS;
+            } else {
 
+                dbg(ROUTING_CHANNEL, "DV: Destination: %hhu Next-Hop: %hhu Cost: %hhu Backup-Next-Hop: %hhu Backup-Cost: %hhu\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, fTable[i].backupAddressNextHop, fTable[i].backupCostDestination);
+            }
+        }
+    }
 
     //Get all the current destinations from forwarding table, and send it
-    command error_t DistanceVector.send(uint16_t dest, uint8_t protocol){
+    event error_t DistanceVector.send(uint16_t dest, uint8_t protocol){
         pack sendPackage;
         uint16_t destIndex = 256;
         uint16_t i = 0;
@@ -158,7 +176,7 @@ implementation {
         }
     }
 
-    command error_t DistanceVector.getBestRoute(uint16_t dest){
+    event error_t DistanceVector.getBestRoute(uint16_t dest){
         uint16_t i = 0;
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
@@ -181,7 +199,7 @@ implementation {
 
     }
     
-    command void DistanceVector.receive(pack *myMsg){
+    event void DistanceVector.receive(pack *myMsg){
 
         tupleRoute received[4];
         uint16_t j = 0;
@@ -199,6 +217,11 @@ implementation {
             nextHop = received[j].nextHop;
             cost = received[j].cost;
             fTablePosition = 0;
+            //Non full array
+            if(address == 0){
+                j = 4;
+                break;
+            }
             for(k = 0; k < NEIGHBORS; k++){
                 if(fTable[k].addressDestination == address){
                     fTablePosition = k;
@@ -249,7 +272,7 @@ implementation {
     //IDEA: Neighbor Discovery will call the node, if it detects that the node has failed, it will call this one
     //When its called, it will cause the node to alter all routes which require this node which is now down
     // This is purely for if its direct neighbor to a route that went down
-    command void DistanceVector.failedRoute(uint16_t node){
+    event void DistanceVector.failedRoute(uint16_t node){
         //Find the node in forwarding table
         uint16_t i = 0;
         for(i = 0; i < NEIGHBORS; i++){
@@ -262,7 +285,7 @@ implementation {
         }
     }
 
-    command void DistanceVector.fillNeighbors(pack *myMsg){
+    event void DistanceVector.fillNeighbors(pack *myMsg){
         uint16_t i = 0;
         uint16_t j = 5;
         uint16_t address = 0;
