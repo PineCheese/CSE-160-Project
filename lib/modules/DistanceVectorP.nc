@@ -294,7 +294,7 @@ implementation {
 
     event void DistanceVector.fillNeighbors(pack *myMsg){
         uint16_t i = 0;
-        uint16_t j = 5;
+        uint16_t j = 2;
         uint16_t address = 0;
         uint16_t nextHop = 0;
         uint8_t cost = 16;
@@ -310,7 +310,8 @@ implementation {
         fTable[0].addressNextHop = TOS_NODE_ID;
         fTable[0].costDestination = 0;
 
-        memcpy(tupleOfRoutes, myMsg->payload, 20);
+        //Will only be filled one at a time so only 5 bytes
+        memcpy(tupleOfRoutes, myMsg->payload, 5);
         //This is to fill in neighbors via neighbor discovery and should be ran FIRST
         //NOTE: Comparision needs to be set to amount of neighbors received from payload, not NEIGHBORS
         for(i = 1; i < j; i++){

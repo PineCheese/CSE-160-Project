@@ -24,6 +24,10 @@ implementation {
         bool active; // Based on prior two variables
     } neighborArray;
 
+    typedef nx_struct oneNeighbor{
+        nx_uint16_t address;
+    }oneNeighbor;
+    oneNeighbor neighborDV[1];
     neighborArray listOfNeighbors[NEIGHBORS];
 
     // todo: Rewrite NDiscovery
@@ -184,6 +188,19 @@ implementation {
             listOfNeighbors[numberOfCurrentNeighbors].successRateWithAlpha = 100;
             listOfNeighbors[numberOfCurrentNeighbors].lastSeen = 0;
             listOfNeighbors[numberOfCurrentNeighbors].active = TRUE;
+
+            //Tell Distance Vector that it has a new neighbor, should send to itself basically
+            neighborDV[0].address = neighbor;
+            sendPackage.src = TOS_NODE_ID;
+            sendPackage.dest = TOS_NODE_ID;
+            sendPackage.TTL = 0;
+            sendPackage.seq = 0;
+            sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBOR;
+            memcpy(sendPackage.payload, payload, 2);
+        
+            return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+            memcpy();
+
 
             numberOfCurrentNeighbors++;
         } else {

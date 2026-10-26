@@ -145,15 +145,21 @@ implementation{
 
          case PROTOCOL_ROUTINGPINGREPLY:
 
+         case PROTOCOL_ROUTINGNEIGHBOR:
+
+         case PROTOCOL_ROUTINGNEIGHBORDOWN:
+
+         case PROTOCOL_ROUTINGNEIGHBORBACKUP:
+
       }
    )
 
-   event void DistanceVector.fillNeighbors(pack *myMsg){
-      switch(myMsg->protocol){
-         case PROTOCOL_ROUTINGNEIGHBOR:
+   // event void DistanceVector.fillNeighbors(pack *myMsg){
+   //    switch(myMsg->protocol){
+   //       case PROTOCOL_ROUTINGNEIGHBOR:
 
-      }
-   }
+   //    }
+   // }
 
    // event void DistanceVector.
 
