@@ -128,7 +128,13 @@ implementation {
         tupleOfRoutes[tuplesFilled].nextHop = TOS_NODE_ID;
         tupleOfRoutes[tuplesFilled].cost = 0;
         tuplesFilled++;
-        memcpy(sendPackage.payload, tupleOfRoutes, tuplesFilled * 5);
+        //Ensure any "overflow" spots are set to 0 so that old data doesnt get sent
+        for(i = 3; i >= tupleFilled; i--){
+            tupleOfRoutes[tuplesFilled].address = 0;
+            tupleOfRoutes[tuplesFilled],nextHop = 0;
+            tupleOfRoutes[tuplesFilled].cost = 16;
+        }
+        memcpy(sendPackage.payload, tupleOfRoutes, 20);
         call Sender.send(sendPackage, AM_BROADCAST_ADDR);
 
 
@@ -212,8 +218,19 @@ implementation {
     
                 }
             }
-            if(fTable[fTablePosition].costDestination > 1 + cost){
-                //Only move to backup if we are NOT finding a new next hop
+            //If a route went down that isnt the neighbor
+            if(fTable[fTablePosition].addressDestination == address && fTable[fTablePosition].addressNextHop == nextHop && fTable[fTablePosition].costDestination < cost){
+                fTable[fTablePosition].costDestination = fTable[fTablePosition].backupCostDestination;
+                fTable[fTablePosition].addressNextHop = fTable[fTablePosition].backupAddressNextHop;
+                fTable[fTablePosition].backupAddressNextHop = 0;
+                fTable[fTablePosition].backupCostDestination = 16;
+
+            } else if(fTable[fTablePosition].backupAddressDestination == address && fTable[fTablePosition].backupAddressNextHop == nextHop && fTable[fTablePosition].backupCostDestination < cost){
+                fTable[fTablePosition].backupAddressNextHop = address;
+                fTable[fTablePosition].backupCostDestination = cost;
+            }   else if(fTable[fTablePosition].costDestination > 1 + cost){
+                //Only move to backup if we are finding a new next hop
+                //double check
                 if(nextHop != fTable[fTablePosition].addressNextHop){
                     fTable[fTablePosition].backupAddressNextHop = fTable[fTablePosition].addressNextHop;
                     fTable[fTablePosition].backupCostDestination = fTable[fTablePosition].costDestination;
@@ -231,6 +248,7 @@ implementation {
     }
     //IDEA: Neighbor Discovery will call the node, if it detects that the node has failed, it will call this one
     //When its called, it will cause the node to alter all routes which require this node which is now down
+    // This is purely for if its direct neighbor to a route that went down
     command void DistanceVector.failedRoute(uint16_t node){
         //Find the node in forwarding table
         uint16_t i = 0;
