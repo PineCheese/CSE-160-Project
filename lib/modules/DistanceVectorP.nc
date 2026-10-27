@@ -25,9 +25,8 @@ implementation {
         dbg(ROUTING_CHANNEL, "DV: start (stub)\n");
         //To let neighbor discovery finish executing its initial run through ideally
         call delayTimer.startOneShot(5000); // have an event
-        call distanceVectorTimer.startPeriodic(500 + (uint16_t) (call Random.rand16()%500));
     }
-
+    
     event void distanceVectorTimer.fired(){
         dbg(ROUTING_CHANNEL, "DV: distanceVectorTimer fired\n");
         call DistanceVector.requestLinks();
@@ -35,6 +34,7 @@ implementation {
 
     event void delayTimer.fired(){
         dbg(ROUTING_CHANNEL, "DV: delayTimer fired(5 second delay)\n");
+        call distanceVectorTimer.startPeriodic(500 + (uint16_t) (call Random.rand16()%500));
         //Blank intentionally to help with delay
     }
 

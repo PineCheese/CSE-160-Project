@@ -74,10 +74,10 @@ implementation {
                 i = NEIGHBORS;
                 
             } else {
-                if(TOS_NODE_ID == 3){
+                // if(TOS_NODE_ID == 3){
 
-                    dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu successful return: %hhu total attempt: %hhu and alpha success rate: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].lastSeen, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn, listOfNeighbors[i].successRateWithAlpha);
-                }
+                //     dbg(NEIGHBOR_CHANNEL, "%hhu is a neighbor with success rate: %hhu and last seen: %hhu successful return: %hhu total attempt: %hhu and alpha success rate: %hhu\n", addressCurrent, listOfNeighbors[i].successRate, listOfNeighbors[i].lastSeen, listOfNeighbors[i].successfulReturn, listOfNeighbors[i].totalAttemptReturn, listOfNeighbors[i].successRateWithAlpha);
+                // }
                 // uint8_t *payload;
                 call NDiscovery.send(listOfNeighbors[i].address, PROTOCOL_NEIGHPING, payload);
                 // dbg(NEIGHBOR_CHANNEL, "Called Neighbor %hhu from node %hhu\n", listOfNeighbors[i].address, TOS_NODE_ID);
