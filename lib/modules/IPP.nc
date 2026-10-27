@@ -14,7 +14,7 @@ implementation {
     // todo: route lookup, TTL rules, local delivery, forwarding.
     uint16_t sequenceNumber = 0;
     command error_t IP.send(uint16_t dest, uint8_t protocol, uint8_t *payload) {
-        
+        pack sendPackage;
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
         sendPackage.TTL = 0;
@@ -39,9 +39,9 @@ implementation {
     //Receives a packet, then calls Distance Vector get best route, which then calls back IP.send
     //IP send determines if a message should be delivered, or forwarded again
 
-    event void IP.receive(pack *myMsg){
-        call DistanceVector.getBestRoute(TOS_NODE_ID, myMsg);
-    }
+    // event void IP.receive(pack *myMsg){
+    //     // call DistanceVector.getBestRoute(TOS_NODE_ID, myMsg);
+    // }
 
 
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {

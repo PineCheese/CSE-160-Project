@@ -114,7 +114,7 @@ implementation {
     
     //Reused from the Flood Module with a couple small changes/deletions
     command error_t NDiscovery.send(uint16_t dest, uint8_t protocol, uint8_t *payload) {
-        pack sendPackage;
+        pack sendPackageOuter;
         uint16_t key = NEIGHBORS + 1;// Out of bounds intentionally since unsigned int and cant do -1 instead as key
         uint16_t i = 0;
         for(i = 0; i < NEIGHBORS; i++){
@@ -126,6 +126,7 @@ implementation {
         }
         //Only execute if the neighbor has already been discovered
         if(key != NEIGHBORS + 1){
+            // pack sendPackage;
             // dbg(NEIGHBOR_CHANNEL, "Success: %hhu Attempt: %hhu\n", listOfNeighbors[key].successfulReturn, listOfNeighbors[key].totalAttemptReturn);
             listOfNeighbors[key].lastSeen = listOfNeighbors[key].lastSeen + 1;
             listOfNeighbors[key].successRateWithAlpha = (listOfNeighbors[key].successRateWithAlpha * 0.9);
@@ -134,9 +135,9 @@ implementation {
             //Last Seen being 1 is a temp only
             if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
                 if(listOfNeighbors[key].active == TRUE){
-
+                    pack sendPackage;
                     listOfNeighbors[key].active = FALSE;
-                    neighborDV[0].address = neighbor;
+                    neighborDV[0].address = listOfNeighbors[key].address;
                     
                     sendPackage.src = TOS_NODE_ID;
                     sendPackage.dest = TOS_NODE_ID;
@@ -152,8 +153,9 @@ implementation {
             } else {
                 // dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen );
                 if(listOfNeighbors[key].active == FALSE){
+                    pack sendPackage;
                     listOfNeighbors[key].active = TRUE;
-                    neighborDV[0].address = neighbor;
+                    neighborDV[0].address = listOfNeighbors[key].address;
                     
                     sendPackage.src = TOS_NODE_ID;
                     sendPackage.dest = TOS_NODE_ID;
@@ -168,17 +170,17 @@ implementation {
                 
             }
         }
-        sendPackage.src = TOS_NODE_ID;
-        sendPackage.dest = dest;
-        sendPackage.TTL = 0;
-        sendPackage.seq = sequenceNumber;
-        sendPackage.protocol = protocol;
-        memcpy(sendPackage.payload, payload, PACKET_MAX_PAYLOAD_SIZE);
+        sendPackageOuter.src = TOS_NODE_ID;
+        sendPackageOuter.dest = dest;
+        sendPackageOuter.TTL = 0;
+        sendPackageOuter.seq = sequenceNumber;
+        sendPackageOuter.protocol = protocol;
+        memcpy(sendPackageOuter.payload, payload, PACKET_MAX_PAYLOAD_SIZE);
 
         // dbg(NEIGHBOR_CHANNEL, "Neighbor Discovery: originating seq %hhu -> dest %hhu\n", sequenceNumber, dest);
         sequenceNumber++;
         
-        return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+        return call Sender.send(sendPackageOuter, AM_BROADCAST_ADDR);
     }
     
     command void NDiscovery.updateLastSeen(uint16_t neighbor){
@@ -210,6 +212,7 @@ implementation {
         }
         //New neighbor
         if(key == NEIGHBORS + 1){
+            pack sendPackage;
             listOfNeighbors[numberOfCurrentNeighbors].address = neighbor;
             listOfNeighbors[numberOfCurrentNeighbors].successfulReturn = 1;
             listOfNeighbors[numberOfCurrentNeighbors].totalAttemptReturn = 1;
@@ -220,7 +223,7 @@ implementation {
 
             //Tell Distance Vector that it has a new neighbor, should send to itself basically
             neighborDV[0].address = neighbor;
-            pack sendPackage;
+            
             sendPackage.src = TOS_NODE_ID;
             sendPackage.dest = TOS_NODE_ID;
             sendPackage.TTL = 0;
@@ -229,7 +232,7 @@ implementation {
             sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBOR;
             memcpy(sendPackage.payload, neighborDV, 2);
         
-            return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+            call Sender.send(sendPackage, AM_BROADCAST_ADDR);
 
 
             numberOfCurrentNeighbors++;
@@ -253,9 +256,9 @@ implementation {
             if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
                 if(listOfNeighbors[key].active == TRUE){
 
+                    pack sendPackage;
                     listOfNeighbors[key].active = FALSE;
                     neighborDV[0].address = neighbor;
-                    pack sendPackage;
                     sendPackage.src = TOS_NODE_ID;
                     sendPackage.dest = TOS_NODE_ID;
                     sendPackage.TTL = 0;
@@ -264,15 +267,15 @@ implementation {
                     sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORDOWN;
                     memcpy(sendPackage.payload, neighborDV, 2);
                 
-                    return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+                    call Sender.send(sendPackage, AM_BROADCAST_ADDR);
                 }
                 // dbg(NEIGHBOR_CHANNEL, "FALSE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
             } else {
                 // dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen );
                 if(listOfNeighbors[key].active == FALSE){
+                    pack sendPackage;
                     listOfNeighbors[key].active = TRUE;
                     neighborDV[0].address = neighbor;
-                    pack sendPackage;
                     sendPackage.src = TOS_NODE_ID;
                     sendPackage.dest = TOS_NODE_ID;
                     sendPackage.TTL = 0;
@@ -281,7 +284,7 @@ implementation {
                     sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORBACKUP;
                     memcpy(sendPackage.payload, neighborDV, 2);
                 
-                    return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+                    call Sender.send(sendPackage, AM_BROADCAST_ADDR);
                 }
                 
             }
