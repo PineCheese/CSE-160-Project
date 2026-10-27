@@ -128,7 +128,7 @@ implementation{
             break;
 
          case PROTOCOL_NEIGHPINGREPLY:
-            dbg(NEIGHBOR_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            dbg(NEIGHBOR_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, (uint8_t*)myMsg -> payload);
  
             call NDiscovery.updateNeighbor(myMsg -> src, myMsg -> seq);
             call NDiscovery.printNeighbors();
@@ -139,7 +139,7 @@ implementation{
       }
    }
 
-   event void DistanceVector.receive(pack *myMsg)(
+   event void DistanceVector.receive(pack *myMsg){
       switch(myMsg->protocol){
          case PROTOCOL_ROUTINGPING:
 
@@ -152,7 +152,7 @@ implementation{
          case PROTOCOL_ROUTINGNEIGHBORBACKUP:
 
       }
-   )
+   }
 
    // event void DistanceVector.fillNeighbors(pack *myMsg){
    //    switch(myMsg->protocol){

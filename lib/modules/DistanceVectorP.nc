@@ -30,7 +30,7 @@ implementation {
 
     event void distanceVectorTimer.fired(){
         dbg(ROUTING_CHANNEL, "DV: distanceVectorTimer fired\n");
-        DistanceVector.requestLinks();
+        call DistanceVector.requestLinks();
     }
 
     event void delayTimer.fired(){
@@ -89,7 +89,7 @@ implementation {
         uint16_t i = 0;
         dbg(ROUTING_CHANNEL, "DV: ---- routing table of node %hu ----\n", TOS_NODE_ID);
         for(i = 0; i < NEIGHBORS; i++){
-            if(fTable[i].address == 0){
+            if(fTable[i].addressDestination == 0){
                 i = NEIGHBORS;
             } else {
 
@@ -164,9 +164,9 @@ implementation {
         tupleOfRoutes[tuplesFilled].cost = 0;
         tuplesFilled++;
         //Ensure any "overflow" spots are set to 0 so that old data doesnt get sent
-        for(i = 3; i >= tupleFilled; i--){
+        for(i = 3; i >= tuplesFilled; i--){
             tupleOfRoutes[tuplesFilled].address = 0;
-            tupleOfRoutes[tuplesFilled],nextHop = 0;
+            tupleOfRoutes[tuplesFilled].nextHop = 0;
             tupleOfRoutes[tuplesFilled].cost = 16;
         }
         memcpy(sendPackage.payload, tupleOfRoutes, 20);
@@ -206,7 +206,7 @@ implementation {
         bestTuple[0].address = 0;
         bestTuple[0].cost = 16;
         for(i = 0; i < NEIGHBORS; i++){
-            if(fTable[i].adddressDestination == dest){
+            if(fTable[i].addressDestination == dest){
                 bestTuple[0].cost = fTable[i].costDestination;
                 bestTuple[0].address = fTable[i].addressDestination;
                 bestTuple[0].nextHop = fTable[i].addressNextHop;
