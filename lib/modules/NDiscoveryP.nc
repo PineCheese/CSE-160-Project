@@ -199,7 +199,6 @@ implementation {
             memcpy(sendPackage.payload, payload, 2);
         
             return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
-            memcpy();
 
 
             numberOfCurrentNeighbors++;

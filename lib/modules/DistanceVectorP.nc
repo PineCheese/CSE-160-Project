@@ -29,19 +29,23 @@ implementation {
     }
 
     event void distanceVectorTimer.fired(){
+        dbg(ROUTING_CHANNEL, "DV: distanceVectorTimer fired\n");
         DistanceVector.requestLinks();
     }
 
     event void delayTimer.fired(){
+        dbg(ROUTING_CHANNEL, "DV: delayTimer fired(5 second delay)\n");
         //Blank intentionally to help with delay
     }
 
     command bool DistanceVector.getRoute(uint16_t dest, uint16_t *nextHop, uint8_t *cost) {
+        dbg(ROUTING_CHANNEL, "DV: getRoute(%hu) called\n", dest);
         return FALSE;
     }
 
     
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
+        dbg(ROUTING_CHANNEL, "DV: advert packet received, len %hhu\n", len); 
         return msg;
     }
     
@@ -83,6 +87,7 @@ implementation {
     command void DistanceVector.printTable() {
         //Prints Forwarding Table
         uint16_t i = 0;
+        dbg(ROUTING_CHANNEL, "DV: ---- routing table of node %hu ----\n", TOS_NODE_ID);
         for(i = 0; i < NEIGHBORS; i++){
             if(fTable[i].address == 0){
                 i = NEIGHBORS;
@@ -99,6 +104,7 @@ implementation {
         uint16_t destIndex = 256;
         uint16_t i = 0;
         uint8_t tuplesFilled = 0;
+        dbg(ROUTING_CHANNEL, "DV: building advert for neighbor %hu\n", dest);
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
         sendPackage.TTL = 0;
@@ -125,6 +131,7 @@ implementation {
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
                 tupleOfRoutes[tuplesFilled].nextHop = dest; // Filler, not like it matters
                 tupleOfRoutes[tuplesFilled].cost = 16; // Acts like infinity
+                dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 16 (poison reverse)\n", dest, addressCurrent);
                 tuplesFilled++;
 
 
@@ -133,17 +140,20 @@ implementation {
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
                 tupleOfRoutes[tuplesFilled].nextHop = dest; // Filler, not like it matters
                 tupleOfRoutes[tuplesFilled].cost = 16; // Acts like infinity
+                dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 16 (poison reverse)\n", dest, addressCurrent); 
                 tuplesFilled++;
             } else {
                 // Normal, will add cost on receiving end instead of here
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
                 tupleOfRoutes[tuplesFilled].nextHop = fTable[i].addressNextHop; // Filler, not like it matters
                 tupleOfRoutes[tuplesFilled].cost = fTable[i].costDestination; // Acts like infinity
+                dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost %hu\n", dest, addressCurrent, fTable[i].costDestination);
                 tuplesFilled++;
             }
             if(tuplesFilled == 4){
                 //Send a message every 4 tuples filled
                 memcpy(sendPackage.payload, tupleOfRoutes, 20);
+                dbg(ROUTING_CHANNEL, "DV: sending a FULL packet of 4 tuples (advert for %hu)\n", dest); 
                 call Sender.send(sendPackage, AM_BROADCAST_ADDR);
                 tuplesFilled = 0;
             }
@@ -160,13 +170,14 @@ implementation {
             tupleOfRoutes[tuplesFilled].cost = 16;
         }
         memcpy(sendPackage.payload, tupleOfRoutes, 20);
+        dbg(ROUTING_CHANNEL, "DV: sending LAST packet with self route (advert for %hu)\n", dest);
         call Sender.send(sendPackage, AM_BROADCAST_ADDR);
 
 
     }
 
 
-    //Request links, and then update
+    //Request links, and then update (advertisement)
     command void DistanceVector.requestLinks(){
         uint16_t i = 0;
         // uint16_t j = 0;
@@ -178,11 +189,13 @@ implementation {
                 i = NEIGHBORS;
             } else {
                 //Need to do a change to ensure that it is calling specific neighbors, right now it isnt
+                dbg(ROUTING_CHANNEL, "DV: requestLinks -> advert for neighbor %hu (but send() is given TOS_NODE_ID)\n", nTable[i].address);
                 call DistanceVector.send(TOS_NODE_ID,PROTOCOL_ROUTINGPING);
             }
         }
     }
 
+    // the ip packet
     event error_t DistanceVector.getBestRoute(uint16_t dest){
         uint16_t i = 0;
         sendPackage.src = TOS_NODE_ID;
@@ -205,7 +218,8 @@ implementation {
         call Sender.send(sendPackage, AM_BROADCAST_ADDR);
 
     }
-    
+
+    // call back 
     event void DistanceVector.receive(pack *myMsg){
 
         tupleRoute received[4];
@@ -218,11 +232,13 @@ implementation {
 
         memcpy(received, myMsg->payload, 20);
         //Need to cycle based on amount of tuples returned, max 4 times possible
+        dbg(ROUTING_CHANNEL, "DV: advert from %hu\n", myMsg->src);
         for(j = 0; j < 4; j++){
             //find the spot in the array
             address = received[j].address;
             nextHop = received[j].nextHop;
             cost = received[j].cost;
+            dbg(ROUTING_CHANNEL, "DV: got tuple dest %hu nextHop %hu cost %hhu\n", address, nextHop, cost);
             fTablePosition = 0;
             //Non full array
             if(address == 0){
@@ -235,7 +251,7 @@ implementation {
                     k = NEIGHBORS + 1;
                 }
             }
-            //New neighbor to add to the table
+            //New dest to add to the table
             if(fTablePosition == 0){
                 for(k = 0; k < NEIGHBORS; k++){
                     if(fTable[k].addressDestination == 0){
@@ -249,6 +265,7 @@ implementation {
                 }
             }
             //If a route went down that isnt the neighbor
+            
             if(fTable[fTablePosition].addressDestination == address && fTable[fTablePosition].addressNextHop == nextHop && fTable[fTablePosition].costDestination < cost){
                 fTable[fTablePosition].costDestination = fTable[fTablePosition].backupCostDestination;
                 fTable[fTablePosition].addressNextHop = fTable[fTablePosition].backupAddressNextHop;
@@ -273,6 +290,7 @@ implementation {
                 fTable[fTablePosition].backupAddressNextHop = nextHop;
                 fTable[fTablePosition].backupCostDestination = cost;
             }
+            dbg(ROUTING_CHANNEL, "DV: after tuple: route to %hu via %hu cost %hu (backup via %hu cost %hu)\n", fTable[fTablePosition].addressDestination, fTable[fTablePosition].addressNextHop, fTable[fTablePosition].costDestination, fTable[fTablePosition].backupAddressNextHop, fTable[fTablePosition].backupCostDestination);
             
         }
     }
@@ -282,12 +300,14 @@ implementation {
     event void DistanceVector.failedRoute(uint16_t node){
         //Find the node in forwarding table
         uint16_t i = 0;
+        dbg(ROUTING_CHANNEL, "DV: failedRoute(%hu)\n", node);
         for(i = 0; i < NEIGHBORS; i++){
             if(node == fTable[i].addressNextHop ){
                 fTable[i].addressNextHop = fTable[i].backupAddressNextHop;
                 fTable[i].costDestination = fTable[i].backupCostDestination;
                 fTable[i].backupAddressNextHop = 0;
                 fTable[i].backupCostDestination = 16;
+                dbg(ROUTING_CHANNEL, "DV: route to %hu now via %hu cost %hu (after failure of %hu)\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, node); 
             }
         }
     }
@@ -309,6 +329,7 @@ implementation {
         fTable[0].addressDestination = TOS_NODE_ID;
         fTable[0].addressNextHop = TOS_NODE_ID;
         fTable[0].costDestination = 0;
+        dbg(ROUTING_CHANNEL, "DV: route to %hu now via %hu cost %hu (after failure of %hu)\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, node); 
 
         //Will only be filled one at a time so only 5 bytes
         memcpy(tupleOfRoutes, myMsg->payload, 5);
@@ -325,14 +346,19 @@ implementation {
                 fTable[i].addressDestination = tupleOfRoutes[payloadIndex].address;
                 fTable[i].addressNextHop = tupleOfRoutes[payloadIndex].nextHop;
                 fTable[i].costDestination = 1;
+                dbg(ROUTING_CHANNEL, "DV: direct neighbor %hu added, cost 1, next hop %hu\n", fTable[i].addressDestination, fTable[i].addressNextHop);
                 payloadIndex++;
             }
         }
     }
 
 
-    event void NeighborTable.neighborUp(uint16_t addr) {}
-    event void NeighborTable.neighborDown(uint16_t addr) {}
+    event void NeighborTable.neighborUp(uint16_t addr) {
+        dbg(ROUTING_CHANNEL, "DV: neighborUp %hu\n", addr);
+    }
+    event void NeighborTable.neighborDown(uint16_t addr) {
+        dbg(ROUTING_CHANNEL, "DV: neighborDown %hu\n", addr);
+    }
 
     event void updateTimer.fired() {}
     event void sendTimer.fired() {}
