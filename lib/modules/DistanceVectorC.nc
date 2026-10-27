@@ -17,8 +17,8 @@ implementation {
     components ActiveMessageC;
     DistanceVectorP.AMPacket -> ActiveMessageC;
 
-    components NDiscoveryC;
-    DistanceVectorP.NeighborTable -> NDiscoveryC.NeighborTable;
+    // components NDiscoveryC;
+    // DistanceVectorP.NeighborTable -> NDiscoveryC.NeighborTable;
 
     components new TimerMilliC() as updateTimer;
     //components new TimerMilliC() as sendTimer;

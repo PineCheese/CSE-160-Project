@@ -2,12 +2,13 @@
 
 module NDiscoveryP {
     provides interface NDiscovery;
-    provides interface NeighborTable;
+    // provides interface NeighborTable;
 
     uses interface Timer<TMilli> as neighborTimer;
     uses interface Random as Random;
     uses interface Receive;
     uses interface SimpleSend as Sender;
+    uses interface DistanceVector;
 }
 
 implementation {
@@ -32,29 +33,29 @@ implementation {
     neighborArray listOfNeighbors[NEIGHBORS];
 
     // todo: Rewrite NDiscovery
-    command bool NeighborTable.isNeighbor(uint16_t addr) {
-        uint8_t i;
+    // command bool NeighborTable.isNeighbor(uint16_t addr) {
+    //     uint8_t i;
 
-        for (i = 0; i < numberOfCurrentNeighbors; i++) {
-            if (listOfNeighbors[i].address == addr && listOfNeighbors[i].active) {
-                return TRUE;
-            }
-        }
-        return FALSE;
-    }
+    //     for (i = 0; i < numberOfCurrentNeighbors; i++) {
+    //         if (listOfNeighbors[i].address == addr && listOfNeighbors[i].active) {
+    //             return TRUE;
+    //         }
+    //     }
+    //     return FALSE;
+    // }
 
-    command uint8_t NeighborTable.getNeighbors(uint16_t *buf, uint8_t max) {
-        uint8_t i;
-        uint8_t count = 0;
+    // command uint8_t NeighborTable.getNeighbors(uint16_t *buf, uint8_t max) {
+    //     uint8_t i;
+    //     uint8_t count = 0;
 
-        for (i = 0; i < numberOfCurrentNeighbors && count < max; i++) {
-            if (listOfNeighbors[i].address != 0 && listOfNeighbors[i].active) {
-                buf[count] = listOfNeighbors[i].address;
-                count++;
-            }
-        }
-        return count;
-    }
+    //     for (i = 0; i < numberOfCurrentNeighbors && count < max; i++) {
+    //         if (listOfNeighbors[i].address != 0 && listOfNeighbors[i].active) {
+    //             buf[count] = listOfNeighbors[i].address;
+    //             count++;
+    //         }
+    //     }
+    //     return count;
+    // }
 
     command void NDiscovery.start() {
         
@@ -135,37 +136,37 @@ implementation {
             //Last Seen being 1 is a temp only
             if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
                 if(listOfNeighbors[key].active == TRUE){
-                    pack sendPackage;
+                    // pack sendPackage;
                     listOfNeighbors[key].active = FALSE;
-                    neighborDV[0].address = listOfNeighbors[key].address;
+                    // neighborDV[0].address = listOfNeighbors[key].address;
                     
-                    sendPackage.src = TOS_NODE_ID;
-                    sendPackage.dest = TOS_NODE_ID;
-                    sendPackage.TTL = 0;
-                    sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
-                    listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
-                    sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORDOWN;
-                    memcpy(sendPackage.payload, neighborDV, 2);
+                    // sendPackage.src = TOS_NODE_ID;
+                    // sendPackage.dest = TOS_NODE_ID;
+                    // sendPackage.TTL = 0;
+                    // sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
+                    // listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
+                    // sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORDOWN;
+                    // memcpy(sendPackage.payload, neighborDV, 2);
                 
-                    return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+                    call DistanceVector.failedRoute(listOfNeighbors[key].address);
                 }
                 // dbg(NEIGHBOR_CHANNEL, "FALSE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
             } else {
                 // dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen );
                 if(listOfNeighbors[key].active == FALSE){
-                    pack sendPackage;
+                    // pack sendPackage;
                     listOfNeighbors[key].active = TRUE;
-                    neighborDV[0].address = listOfNeighbors[key].address;
+                    // neighborDV[0].address = listOfNeighbors[key].address;
                     
-                    sendPackage.src = TOS_NODE_ID;
-                    sendPackage.dest = TOS_NODE_ID;
-                    sendPackage.TTL = 0;
-                    sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
-                    listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
-                    sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORBACKUP;
-                    memcpy(sendPackage.payload, neighborDV, 2);
+                    // sendPackage.src = TOS_NODE_ID;
+                    // sendPackage.dest = TOS_NODE_ID;
+                    // sendPackage.TTL = 0;
+                    // sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
+                    // listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
+                    // sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORBACKUP;
+                    // memcpy(sendPackage.payload, neighborDV, 2);
                 
-                    return call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+                    call DistanceVector.routeBackUp(listOfNeighbors[key].address);
                 }
                 
             }
@@ -222,17 +223,18 @@ implementation {
             listOfNeighbors[numberOfCurrentNeighbors].active = TRUE;
 
             //Tell Distance Vector that it has a new neighbor, should send to itself basically
-            neighborDV[0].address = neighbor;
+            // neighborDV[0].address = neighbor;
             
-            sendPackage.src = TOS_NODE_ID;
-            sendPackage.dest = TOS_NODE_ID;
-            sendPackage.TTL = 0;
-            sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
-            listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
-            sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBOR;
-            memcpy(sendPackage.payload, neighborDV, 2);
+            // sendPackage.src = TOS_NODE_ID;
+            // sendPackage.dest = TOS_NODE_ID;
+            // sendPackage.TTL = 0;
+            // sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
+            // listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
+            // sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBOR;
+            // memcpy(sendPackage.payload, neighborDV, 2);
         
-            signal DistanceVector.receive(sendPackage);
+            call DistanceVector.fillNeighbors(neighbor);
+            // signal DistanceVector.receive(sendPackage);
 
 
             numberOfCurrentNeighbors++;
@@ -256,35 +258,39 @@ implementation {
             if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
                 if(listOfNeighbors[key].active == TRUE){
 
-                    pack sendPackage;
+                    // pack sendPackage;
                     listOfNeighbors[key].active = FALSE;
-                    neighborDV[0].address = neighbor;
-                    sendPackage.src = TOS_NODE_ID;
-                    sendPackage.dest = TOS_NODE_ID;
-                    sendPackage.TTL = 0;
-                    sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
-                    listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
-                    sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORDOWN;
-                    memcpy(sendPackage.payload, neighborDV, 2);
+                    // neighborDV[0].address = neighbor;
+                    // sendPackage.src = TOS_NODE_ID;
+                    // sendPackage.dest = TOS_NODE_ID;
+                    // sendPackage.TTL = 0;
+                    // sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
+                    // listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
+                    // sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORDOWN;
+                    // memcpy(sendPackage.payload, neighborDV, 2);
                 
-                    call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+                    // call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+                    call DistanceVector.failedRoute(listOfNeighbors[key].address);
+                    dbg(NEIGHBOR_CHANNEL, "FALSE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
                 }
-                // dbg(NEIGHBOR_CHANNEL, "FALSE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
             } else {
                 // dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen );
                 if(listOfNeighbors[key].active == FALSE){
-                    pack sendPackage;
+                    // pack sendPackage;
                     listOfNeighbors[key].active = TRUE;
-                    neighborDV[0].address = neighbor;
-                    sendPackage.src = TOS_NODE_ID;
-                    sendPackage.dest = TOS_NODE_ID;
-                    sendPackage.TTL = 0;
-                    sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
-                    listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
-                    sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORBACKUP;
-                    memcpy(sendPackage.payload, neighborDV, 2);
+                    // neighborDV[0].address = neighbor;
+                    // sendPackage.src = TOS_NODE_ID;
+                    // sendPackage.dest = TOS_NODE_ID;
+                    // sendPackage.TTL = 0;
+                    // sendPackage.seq = listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV;
+                    // listOfNeighbors[numberOfCurrentNeighbors].sequenceNumberDV++;
+                    // sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBORBACKUP;
+                    // memcpy(sendPackage.payload, neighborDV, 2);
                 
-                    call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+                    // call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+
+                    call DistanceVector.routeBackUp(listOfNeighbors[key].address);
+                    dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
                 }
                 
             }
@@ -312,6 +318,10 @@ implementation {
         //return msg;
         }
     return msg;
+    }
+
+    //Fix compile time error
+    event void DistanceVector.receive(pack *myMsg){
     }
 
 }

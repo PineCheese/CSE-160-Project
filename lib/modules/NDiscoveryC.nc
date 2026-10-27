@@ -18,6 +18,9 @@ implementation {
     components new TimerMilliC() as neighborTimer;
     components RandomC as Random;
 
+    components DistanceVectorC;
+    NDiscoveryP.DistanceVector -> DistanceVectorC.DistanceVector;
+
     NDiscoveryP.neighborTimer -> neighborTimer;
     NDiscoveryP.Random -> Random;
 

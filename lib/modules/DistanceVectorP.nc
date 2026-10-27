@@ -59,6 +59,7 @@ implementation {
     typedef struct {
         uint16_t address;
         uint16_t sequenceNumber;
+        uint8_t active;
     } directNeighbors;
     
     
@@ -84,13 +85,13 @@ implementation {
         pack *myMsg = (pack*) payload;
         tupleRoute received[MAXTuples];
 
-        if (len < sizeof(pack)) {
-            return msg;
-        }
+        // if (len < sizeof(pack)) {
+        //     return msg;
+        // }
 
-        if (myMsg->protocol != PROTOCOL_ROUTINGPING) {
-            return msg;
-        }
+        // if (myMsg->protocol != PROTOCOL_ROUTINGPING) {
+        //     return msg;
+        // }
 
         uint16_t j = 0;
         uint16_t k = 0;
@@ -301,9 +302,12 @@ implementation {
                 //Requested from all neighbors
                 i = NEIGHBORS;
             } else {
-                //Need to do a change to ensure that it is calling specific neighbors, right now it isnt
-                dbg(ROUTING_CHANNEL, "DV: requestLinks -> advert for neighbor %hu (but send() is given TOS_NODE_ID)\n", nTable[i].address);
-                call DistanceVector.send(TOS_NODE_ID,PROTOCOL_ROUTINGPING);
+                if(nTable[i].active == 1){
+
+                    //Only call neighbors which are active
+                    dbg(ROUTING_CHANNEL, "DV: requestLinks -> advert for neighbor %hu (but send() is given TOS_NODE_ID)\n", nTable[i].address);
+                    call DistanceVector.send(nTable[i].address,PROTOCOL_ROUTINGPING);
+                }
             }
         }
     }
@@ -331,6 +335,85 @@ implementation {
         memcpy(sendPackage.payload, bestTuple, 4);
         call Sender.send(sendPackage, AM_BROADCAST_ADDR);
 
+    }
+
+    //IDEA: Neighbor Discovery will call the node, if it detects that the node has failed, it will call this one
+    //When its called, it will cause the node to alter all routes which require this node which is now down
+    // This is purely for if its direct neighbor to a route that went down
+    command void DistanceVector.failedRoute(uint16_t node){
+        //Find the node in forwarding table
+        uint16_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++){
+            if(nTable[i].address == node){
+                nTable[i].active = 0;
+                i = NEIGHBORS;
+                dbg(ROUTING_CHANNEL, "DV: Route %hhu went down\n", nTable[i].address);
+            }
+        }
+        dbg(ROUTING_CHANNEL, "DV: failedRoute(%hu)\n", node);
+        for(i = 0; i < NEIGHBORS; i++){
+            if(node == fTable[i].addressNextHop ){
+                fTable[i].addressNextHop = fTable[i].backupAddressNextHop;
+                fTable[i].costDestination = fTable[i].backupCostDestination;
+                fTable[i].backupAddressNextHop = 0;
+                fTable[i].backupCostDestination = 16;
+                dbg(ROUTING_CHANNEL, "DV: route to %hu now via %hu cost %hu (after failure of %hu)\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, node); 
+            }
+        }
+    }
+
+    //Find the position in neighbor table
+    command void DistanceVector.routeBackUp(uint16_t node){
+        uint16_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++){
+            if(nTable[i].address == node){
+                nTable[i].active = 1;
+                i = NEIGHBORS;
+                dbg(ROUTING_CHANNEL, "DV: Route %hhu back up\n", nTable[i].address);
+            }
+        }
+    }
+    
+    command void DistanceVector.fillNeighbors(uint16_t node){
+        uint16_t i = 0;
+        uint16_t j = 2;
+        uint16_t address = 0;
+        uint16_t nextHop = 0;
+        uint8_t cost = 16;
+        uint16_t payloadIndex = 0;
+        for(i = 0; i < NEIGHBORS; i++){
+            //Initializing infinity in the array
+            fTable[i].costDestination = 16;
+            fTable[i].backupCostDestination = 16;
+        }
+        //Self route
+        nTable[0].address = TOS_NODE_ID;
+        nTable[0].active = 1;
+        fTable[0].addressDestination = TOS_NODE_ID;
+        fTable[0].addressNextHop = TOS_NODE_ID;
+        fTable[0].costDestination = 0;
+        // dbg(ROUTING_CHANNEL, "DV: route to %hu now via %hu cost %hu (after failure of %hu)\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, TOS_NODE_ID); 
+
+        //Will only be filled one at a time so only 5 bytes
+        // memcpy(tupleOfRoutes, myMsg->payload, 5);
+        //This is to fill in neighbors via neighbor discovery and should be ran FIRST
+        //NOTE: Comparision needs to be set to amount of neighbors received from payload, not NEIGHBORS
+        for(i = 1; i < j; i++){
+            if(nTable[i].address != 0){
+                i++;
+                j++;
+            } else {
+
+                nTable[i].address = node;
+                nTable[i].sequenceNumber = 0;
+                nTable[i].active = 1;
+                fTable[i].addressDestination = node;
+                fTable[i].addressNextHop = node;
+                fTable[i].costDestination = 1;
+                dbg(ROUTING_CHANNEL, "DV: direct neighbor %hu added, cost 1, next hop %hu\n", fTable[i].addressDestination, fTable[i].addressNextHop);
+                payloadIndex++;
+            }
+        }
     }
 
     // call back 
@@ -411,60 +494,7 @@ implementation {
     //IDEA: Neighbor Discovery will call the node, if it detects that the node has failed, it will call this one
     //When its called, it will cause the node to alter all routes which require this node which is now down
     // This is purely for if its direct neighbor to a route that went down
-    command void DistanceVector.failedRoute(uint16_t node){
-        //Find the node in forwarding table
-        uint16_t i = 0;
-        dbg(ROUTING_CHANNEL, "DV: failedRoute(%hu)\n", node);
-        for(i = 0; i < NEIGHBORS; i++){
-            if(node == fTable[i].addressNextHop ){
-                fTable[i].addressNextHop = fTable[i].backupAddressNextHop;
-                fTable[i].costDestination = fTable[i].backupCostDestination;
-                fTable[i].backupAddressNextHop = 0;
-                fTable[i].backupCostDestination = 16;
-                dbg(ROUTING_CHANNEL, "DV: route to %hu now via %hu cost %hu (after failure of %hu)\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, node); 
-            }
-        }
-    }
 
-    command void DistanceVector.fillNeighbors(pack *myMsg){
-        uint16_t i = 0;
-        uint16_t j = 2;
-        uint16_t address = 0;
-        uint16_t nextHop = 0;
-        uint8_t cost = 16;
-        uint16_t payloadIndex = 0;
-        for(i = 0; i < NEIGHBORS; i++){
-            //Initializing infinity in the array
-            fTable[i].costDestination = 16;
-            fTable[i].backupCostDestination = 16;
-        }
-        //Self route
-        nTable[0].address = TOS_NODE_ID;
-        fTable[0].addressDestination = TOS_NODE_ID;
-        fTable[0].addressNextHop = TOS_NODE_ID;
-        fTable[0].costDestination = 0;
-        dbg(ROUTING_CHANNEL, "DV: route to %hu now via %hu cost %hu (after failure of %hu)\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, TOS_NODE_ID); 
-
-        //Will only be filled one at a time so only 5 bytes
-        memcpy(tupleOfRoutes, myMsg->payload, 5);
-        //This is to fill in neighbors via neighbor discovery and should be ran FIRST
-        //NOTE: Comparision needs to be set to amount of neighbors received from payload, not NEIGHBORS
-        for(i = 1; i < j; i++){
-            if(nTable[i].address != 0){
-                i++;
-                j++;
-            } else {
-
-                nTable[i].address = tupleOfRoutes[payloadIndex].address;
-                nTable[i].sequenceNumber = 0;
-                fTable[i].addressDestination = tupleOfRoutes[payloadIndex].address;
-                fTable[i].addressNextHop = tupleOfRoutes[payloadIndex].nextHop;
-                fTable[i].costDestination = 1;
-                dbg(ROUTING_CHANNEL, "DV: direct neighbor %hu added, cost 1, next hop %hu\n", fTable[i].addressDestination, fTable[i].addressNextHop);
-                payloadIndex++;
-            }
-        }
-    }
 
 
     event void NeighborTable.neighborUp(uint16_t addr) {
@@ -473,7 +503,7 @@ implementation {
     event void NeighborTable.neighborDown(uint16_t addr) {
         dbg(ROUTING_CHANNEL, "DV: neighborDown %hu\n", addr);
     }
-
+    
     event void updateTimer.fired() {}
     event void sendTimer.fired() {}
     event void maintTimer.fired() {}
