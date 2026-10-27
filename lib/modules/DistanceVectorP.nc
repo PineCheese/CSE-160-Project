@@ -103,10 +103,22 @@ implementation {
         //Need to cycle based on amount of tuples returned, max 4 times possible
         dbg(ROUTING_CHANNEL, "DV: advert from %hu\n", myMsg->src);
         for(j = 0; j < 4; j++){
-            //find the spot in the array
+            //find the spot in the 
+            /*
             address = received[j].address;
             nextHop = received[j].nextHop;
             cost = received[j].cost;
+            */
+            address = received[j].address;
+            nextHop = myMsg->src;
+
+            if (received[j].cost >= 16) {
+                cost = 16;
+            } 
+            else {
+            cost = received[j].cost + 1;
+            }
+            
             dbg(ROUTING_CHANNEL, "DV: got tuple dest %hu nextHop %hu cost %hhu\n", address, nextHop, cost);
             fTablePosition = 0;
             //Non full array
@@ -184,11 +196,31 @@ implementation {
         uint16_t destIndex = 256;
         uint16_t i = 0;
         uint8_t tuplesFilled = 0;
+        
         dbg(ROUTING_CHANNEL, "DV: building advert for neighbor %hu\n", dest);
+        
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
         sendPackage.TTL = 0;
 
+        for (i = 0; i < NEIGHBORS; i++) {
+            if (nTable[i].address == dest) {
+                destIndex = i;
+                break;
+            }
+        }
+
+        // Stop if the destination wasn't found.
+        if (destIndex == NEIGHBORS) {
+            return FAIL;
+        }
+
+        sendPackage.seq = nTable[destIndex].sequenceNumber;
+        nTable[destIndex].sequenceNumber++;
+
+        sendPackage.protocol = protocol;
+
+        /*
         for(i = 0; i < NEIGHBORS; i++){
             if(nTable[i].address == dest){
                 destIndex = nTable[i].address;
@@ -198,6 +230,7 @@ implementation {
         sendPackage.seq = nTable[destIndex].sequenceNumber;
         nTable[destIndex].sequenceNumber = nTable[destIndex].sequenceNumber + 1;
         sendPackage.protocol = protocol;
+        */
         //Rough sketch, will get the correct code for payload done in a bit
 
         for(i = 0; i < NEIGHBORS; i++){
