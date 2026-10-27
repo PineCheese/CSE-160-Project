@@ -48,5 +48,9 @@ implementation {
         return msg;
     }
 
+    event void DistanceVector.receive(pack *myMsg){
+        // Temp to fix compile errors
+    }
+
     
 }

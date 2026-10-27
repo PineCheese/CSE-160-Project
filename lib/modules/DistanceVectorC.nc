@@ -24,11 +24,15 @@ implementation {
     //components new TimerMilliC() as sendTimer;
     components new TimerMilliC() as maintTimer;
     components new TimerMilliC() as triggerTimer;
+    components new TimerMilliC() as distanceVectorTimer;
+    components new TimerMilliC() as delayTimer;
     
     DistanceVectorP.updateTimer -> updateTimer;
     //DistanceVectorP.sendTimer -> sendTimer;
     DistanceVectorP.maintTimer -> maintTimer;
     DistanceVectorP.triggerTimer -> triggerTimer;
+    DistanceVectorP.distanceVectorTimer -> distanceVectorTimer;
+    DistanceVectorP.delayTimer -> delayTimer;
 
     components RandomC as Random;
     DistanceVectorP.Random -> Random;

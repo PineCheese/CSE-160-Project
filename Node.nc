@@ -124,7 +124,7 @@ implementation{
  
          case PROTOCOL_NEIGHPING:
             dbg(NEIGHBOR_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
-            call NDiscovery.send(myMsg->src, PROTOCOL_NEIGHPINGREPLY, myMsg -> payload);
+            call NDiscovery.send(myMsg->src, PROTOCOL_NEIGHPINGREPLY, (uint8_t*)myMsg -> payload);
             break;
 
          case PROTOCOL_NEIGHPINGREPLY:
