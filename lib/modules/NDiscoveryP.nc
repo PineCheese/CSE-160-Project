@@ -232,7 +232,7 @@ implementation {
             sendPackage.protocol = PROTOCOL_ROUTINGNEIGHBOR;
             memcpy(sendPackage.payload, neighborDV, 2);
         
-            call Sender.send(sendPackage, AM_BROADCAST_ADDR);
+            signal DistanceVector.receive(sendPackage);
 
 
             numberOfCurrentNeighbors++;
