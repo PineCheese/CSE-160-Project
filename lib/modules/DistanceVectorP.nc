@@ -72,7 +72,7 @@ implementation {
         nx_uint16_t nextHop;
         nx_uint8_t cost;
     }tupleRoute;
-    #define MAXTuples = 4
+    #define MAXTuples 4
     
     #define NEIGHBORS 256 // Value to account for TinyOS' non dynamic memory allocation feature
     
