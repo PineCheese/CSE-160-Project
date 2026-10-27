@@ -82,7 +82,16 @@ implementation {
     
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
         pack *myMsg = (pack*) payload;
-        tupleRoute received[4];
+        tupleRoute received[MAXTuples];
+
+        if (len < sizeof(pack)) {
+            return msg;
+        }
+
+        if (myMsg->protocol != PROTOCOL_ROUTINGPING) {
+            return msg;
+        }
+
         uint16_t j = 0;
         uint16_t k = 0;
         uint16_t fTablePosition = 0;
@@ -90,7 +99,7 @@ implementation {
         uint16_t nextHop = 0;
         uint8_t cost = 16;
 
-        memcpy(received, payload, 20);
+        memcpy(received, myMsg->payload, sizeof(received));
         //Need to cycle based on amount of tuples returned, max 4 times possible
         dbg(ROUTING_CHANNEL, "DV: advert from %hu\n", myMsg->src);
         for(j = 0; j < 4; j++){
@@ -153,6 +162,7 @@ implementation {
             dbg(ROUTING_CHANNEL, "DV: after tuple: route to %hu via %hu cost %hu (backup via %hu cost %hu)\n", fTable[fTablePosition].addressDestination, fTable[fTablePosition].addressNextHop, fTable[fTablePosition].costDestination, fTable[fTablePosition].backupAddressNextHop, fTable[fTablePosition].backupCostDestination);
             
         }
+        return msg;
     }
     command void DistanceVector.printTable() {
         //Prints Forwarding Table
