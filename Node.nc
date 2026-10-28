@@ -145,12 +145,7 @@ implementation{
 
          case PROTOCOL_ROUTINGPINGREPLY:
 
-         case PROTOCOL_ROUTINGNEIGHBOR:
-
-         case PROTOCOL_ROUTINGNEIGHBORDOWN:
-
-         case PROTOCOL_ROUTINGNEIGHBORBACKUP:
-
+          
       }
    }
 

@@ -134,7 +134,7 @@ implementation {
             listOfNeighbors[key].totalAttemptReturn = listOfNeighbors[key].totalAttemptReturn + 1;
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
             //Last Seen being 1 is a temp only
-            if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
+            if(listOfNeighbors[key].successRate < 50 && listOfNeighbors[key].lastSeen > 4){
                 if(listOfNeighbors[key].active == TRUE){
                     // pack sendPackage;
                     listOfNeighbors[key].active = FALSE;
@@ -255,7 +255,7 @@ implementation {
             listOfNeighbors[key].successRateWithAlpha = (listOfNeighbors[key].successRateWithAlpha * 0.9) + 10;
             // listOfNeighbors[key].active = TRUE;
 
-            if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
+            if(listOfNeighbors[key].successRate < 50 && listOfNeighbors[key].lastSeen > 4){
                 if(listOfNeighbors[key].active == TRUE){
 
                     // pack sendPackage;
@@ -271,7 +271,7 @@ implementation {
                 
                     // call Sender.send(sendPackage, AM_BROADCAST_ADDR);
                     call DistanceVector.failedRoute(listOfNeighbors[key].address);
-                    dbg(NEIGHBOR_CHANNEL, "FALSE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
+                    dbg(NEIGHBOR_CHANNEL, "FALSE: successRate: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRate, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
                 }
             } else {
                 // dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen );
@@ -290,7 +290,7 @@ implementation {
                     // call Sender.send(sendPackage, AM_BROADCAST_ADDR);
 
                     call DistanceVector.routeBackUp(listOfNeighbors[key].address);
-                    dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
+                    dbg(NEIGHBOR_CHANNEL, "TRUE: successRate: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRate, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
                 }
                 
             }
