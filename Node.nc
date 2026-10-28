@@ -142,8 +142,9 @@ implementation{
    event void DistanceVector.receive(pack *myMsg){
       switch(myMsg->protocol){
          case PROTOCOL_ROUTINGPING:
-
-         case PROTOCOL_ROUTINGPINGREPLY:
+            call DistanceVector.receivedTuple(myMsg);
+         // case PROTOCOL_ROUTINGPINGREPLY:
+         default:
 
           
       }

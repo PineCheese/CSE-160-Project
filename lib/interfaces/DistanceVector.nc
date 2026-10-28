@@ -9,8 +9,9 @@ interface DistanceVector {
    command void requestLinks();
    event void receive(pack *myMsg);
 
-   command error_t send(uint16_t dest, uint8_t protocol);
+   command error_t send(uint16_t dest);
    command error_t getBestRoute(uint16_t dest);
+   command void receivedTuple(pack* myMsg);
    
    command void printTable();
 }

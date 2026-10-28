@@ -81,8 +81,7 @@ implementation {
     tupleRoute tupleOfRoutes[4]; // Will constantly change as the code runs
     tupleRoute bestTuple[1];
     
-    event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
-        pack *myMsg = (pack*) payload;
+    command void DistanceVector.receivedTuple(pack* myMsg){
         tupleRoute received[MAXTuples];
 
         // if (len < sizeof(pack)) {
@@ -175,64 +174,53 @@ implementation {
             dbg(ROUTING_CHANNEL, "DV: after tuple: route to %hu via %hu cost %hu (backup via %hu cost %hu)\n", fTable[fTablePosition].addressDestination, fTable[fTablePosition].addressNextHop, fTable[fTablePosition].costDestination, fTable[fTablePosition].backupAddressNextHop, fTable[fTablePosition].backupCostDestination);
             
         }
-        return msg;
     }
+
+    
     command void DistanceVector.printTable() {
         //Prints Forwarding Table
         uint16_t i = 0;
-        dbg(ROUTING_CHANNEL, "DV: ---- routing table of node %hu ----\n", TOS_NODE_ID);
+        // dbg(ROUTING_CHANNEL, "DV: ---- routing table of node %hu ----\n", TOS_NODE_ID);
         for(i = 0; i < NEIGHBORS; i++){
             if(fTable[i].addressDestination == 0){
                 i = NEIGHBORS;
             } else {
 
-                dbg(ROUTING_CHANNEL, "DV: Destination: %hhu Next-Hop: %hhu Cost: %hhu Backup-Next-Hop: %hhu Backup-Cost: %hhu\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, fTable[i].backupAddressNextHop, fTable[i].backupCostDestination);
+                // dbg(ROUTING_CHANNEL, "DV: Destination: %hhu Next-Hop: %hhu Cost: %hhu Backup-Next-Hop: %hhu Backup-Cost: %hhu\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, fTable[i].backupAddressNextHop, fTable[i].backupCostDestination);
             }
         }
     }
 
     //Get all the current destinations from forwarding table, and send it
-    command error_t DistanceVector.send(uint16_t dest, uint8_t protocol){
+    command error_t DistanceVector.send(uint16_t dest){
         pack sendPackage;
         uint16_t destIndex = 256;
         uint16_t i = 0;
         uint8_t tuplesFilled = 0;
         
-        dbg(ROUTING_CHANNEL, "DV: building advert for neighbor %hu\n", dest);
+        // dbg(ROUTING_CHANNEL, "DV: building advert for neighbor %hu\n", dest);
         
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
         sendPackage.TTL = 0;
-
+        
         for (i = 0; i < NEIGHBORS; i++) {
             if (nTable[i].address == dest) {
                 destIndex = i;
                 break;
             }
         }
-
+        
         // Stop if the destination wasn't found.
         if (destIndex == NEIGHBORS) {
             return FAIL;
         }
-
+        
         sendPackage.seq = nTable[destIndex].sequenceNumber;
         nTable[destIndex].sequenceNumber++;
 
-        sendPackage.protocol = protocol;
-
-        /*
-        for(i = 0; i < NEIGHBORS; i++){
-            if(nTable[i].address == dest){
-                destIndex = nTable[i].address;
-                i = NEIGHBORS;
-            }
-        }
-        sendPackage.seq = nTable[destIndex].sequenceNumber;
-        nTable[destIndex].sequenceNumber = nTable[destIndex].sequenceNumber + 1;
-        sendPackage.protocol = protocol;
-        */
-        //Rough sketch, will get the correct code for payload done in a bit
+        sendPackage.protocol = PROTOCOL_ROUTINGPING;
+ 
 
         for(i = 0; i < NEIGHBORS; i++){
             uint16_t addressCurrent = fTable[i].addressDestination;
@@ -248,7 +236,7 @@ implementation {
                 dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 16 (poison reverse)\n", dest, addressCurrent);
                 tuplesFilled++;
 
-
+                
             } else if(fTable[i].addressNextHop == dest){
                 //If the best route is back through the node requesting best route
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
@@ -284,7 +272,7 @@ implementation {
             tupleOfRoutes[tuplesFilled].cost = 16;
         }
         memcpy(sendPackage.payload, tupleOfRoutes, 20);
-        dbg(ROUTING_CHANNEL, "DV: sending LAST packet with self route (advert for %hu)\n", dest);
+        // dbg(ROUTING_CHANNEL, "DV: sending LAST packet with self route (advert for %hu)\n", dest);
         call Sender.send(sendPackage, AM_BROADCAST_ADDR);
 
 
@@ -302,11 +290,11 @@ implementation {
                 //Requested from all neighbors
                 i = NEIGHBORS;
             } else {
-                if(nTable[i].active == 1){
+                if(nTable[i].active == 1 && nTable[i].address != TOS_NODE_ID){
 
                     //Only call neighbors which are active
-                    dbg(ROUTING_CHANNEL, "DV: requestLinks -> advert for neighbor %hu (but send() is given TOS_NODE_ID)\n", nTable[i].address);
-                    call DistanceVector.send(nTable[i].address,PROTOCOL_ROUTINGPING);
+                    // dbg(ROUTING_CHANNEL, "DV: requestLinks -> advert for neighbor %hu (but send() is given TOS_NODE_ID)\n", nTable[i].address);
+                    call DistanceVector.send(nTable[i].address);
                 }
             }
         }
@@ -361,7 +349,7 @@ implementation {
             }
         }
     }
-
+    
     //Find the position in neighbor table
     command void DistanceVector.routeBackUp(uint16_t node){
         uint16_t i = 0;
@@ -415,10 +403,14 @@ implementation {
             }
         }
     }
-
+    
+    event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
+        
+        return msg;
+    }
     // call back 
     // command void DistanceVector.receive(pack *myMsg){
-
+        
     //     tupleRoute received[4];
     //     uint16_t j = 0;
     //     uint16_t k = 0;
@@ -426,7 +418,7 @@ implementation {
     //     uint16_t address = 0;
     //     uint16_t nextHop = 0;
     //     uint8_t cost = 16;
-
+    
     //     memcpy(received, myMsg->payload, 20);
     //     //Need to cycle based on amount of tuples returned, max 4 times possible
     //     dbg(ROUTING_CHANNEL, "DV: advert from %hu\n", myMsg->src);

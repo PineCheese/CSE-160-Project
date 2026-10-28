@@ -271,7 +271,7 @@ implementation {
                 
                     // call Sender.send(sendPackage, AM_BROADCAST_ADDR);
                     call DistanceVector.failedRoute(listOfNeighbors[key].address);
-                    dbg(NEIGHBOR_CHANNEL, "FALSE: successRate: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRate, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
+                    // dbg(NEIGHBOR_CHANNEL, "FALSE: successRate: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRate, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
                 }
             } else {
                 // dbg(NEIGHBOR_CHANNEL, "TRUE: successRateWithAlpha: %hhu, lastSeen: %hhu\n", listOfNeighbors[key].successRateWithAlpha, listOfNeighbors[key].lastSeen );
@@ -290,7 +290,7 @@ implementation {
                     // call Sender.send(sendPackage, AM_BROADCAST_ADDR);
 
                     call DistanceVector.routeBackUp(listOfNeighbors[key].address);
-                    dbg(NEIGHBOR_CHANNEL, "TRUE: successRate: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRate, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
+                    // dbg(NEIGHBOR_CHANNEL, "TRUE: successRate: %hhu, lastSeen: %hhu active: %hhu\n", listOfNeighbors[key].successRate, listOfNeighbors[key].lastSeen, listOfNeighbors[key].active );
                 }
                 
             }
