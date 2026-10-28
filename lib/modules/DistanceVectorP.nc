@@ -83,11 +83,11 @@ implementation {
     
     command void DistanceVector.receivedTuple(pack* myMsg){
         tupleRoute received[MAXTuples];
-
+        
         // if (len < sizeof(pack)) {
         //     return msg;
         // }
-
+        
         // if (myMsg->protocol != PROTOCOL_ROUTINGPING) {
         //     return msg;
         // }
@@ -100,6 +100,7 @@ implementation {
         uint8_t cost = 16;
 
         memcpy(received, myMsg->payload, sizeof(received));
+        dbg(ROUTING_CHANNEL, "RECEIVED");
         //Need to cycle based on amount of tuples returned, max 4 times possible
         dbg(ROUTING_CHANNEL, "DV: advert from %hu\n", myMsg->src);
         for(j = 0; j < 4; j++){
@@ -242,13 +243,13 @@ implementation {
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
                 tupleOfRoutes[tuplesFilled].nextHop = dest; // Filler, not like it matters
                 tupleOfRoutes[tuplesFilled].cost = 16; // Acts like infinity
-                dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 16 (poison reverse)\n", dest, addressCurrent); 
+                dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 16 (poison reverse) due to next hop\n", dest, addressCurrent); 
                 tuplesFilled++;
             } else {
                 // Normal, will add cost on receiving end instead of here
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
-                tupleOfRoutes[tuplesFilled].nextHop = fTable[i].addressNextHop; // Filler, not like it matters
-                tupleOfRoutes[tuplesFilled].cost = fTable[i].costDestination; // Acts like infinity
+                tupleOfRoutes[tuplesFilled].nextHop = fTable[i].addressNextHop; 
+                tupleOfRoutes[tuplesFilled].cost = fTable[i].costDestination; 
                 dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost %hu\n", dest, addressCurrent, fTable[i].costDestination);
                 tuplesFilled++;
             }
@@ -405,7 +406,7 @@ implementation {
     }
     
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
-        
+        signal DistanceVector.receive(msg);
         return msg;
     }
     // call back 

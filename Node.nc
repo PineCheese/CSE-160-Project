@@ -142,6 +142,7 @@ implementation{
    event void DistanceVector.receive(pack *myMsg){
       switch(myMsg->protocol){
          case PROTOCOL_ROUTINGPING:
+            dbg(ROUTING_CHANNEL, "RECEIVED Node.nc\n");
             call DistanceVector.receivedTuple(myMsg);
          // case PROTOCOL_ROUTINGPINGREPLY:
          default:
