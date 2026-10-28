@@ -16,6 +16,7 @@ module DistanceVectorP {
     uses interface Timer<TMilli> as triggerTimer;
     uses interface Timer<TMilli> as distanceVectorTimer;
     uses interface Timer<TMilli> as delayTimer;
+    uses interface Timer<TMilli> as fTableTimer;
     uses interface Random;
 }
 
@@ -25,8 +26,13 @@ implementation {
         dbg(ROUTING_CHANNEL, "DV: start (stub)\n");
         //To let neighbor discovery finish executing its initial run through ideally
         call delayTimer.startOneShot(5000); // have an event
+        call fTableTimer.startOneShot(12000);
     }
     
+    event void fTableTimer.fired(){
+        call DistanceVector.printTable();
+    }
+
     event void distanceVectorTimer.fired(){
         dbg(ROUTING_CHANNEL, "DV: distanceVectorTimer fired\n");
         call DistanceVector.requestLinks();
@@ -119,6 +125,8 @@ implementation {
             if(address == 0){
                 j = 4;
                 break;
+            } else if(address == TOS_NODE_ID){
+                break;
             }
             for(k = 0; k < NEIGHBORS; k++){
                 if(fTable[k].addressDestination == address){
@@ -191,13 +199,13 @@ implementation {
     command void DistanceVector.printTable() {
         //Prints Forwarding Table
         uint16_t i = 0;
-        // dbg(ROUTING_CHANNEL, "DV: ---- routing table of node %hu ----\n", TOS_NODE_ID);
+        dbg(ROUTING_CHANNEL, "DV: ---- routing table of node %hu ----\n", TOS_NODE_ID);
         for(i = 0; i < NEIGHBORS; i++){
             if(fTable[i].addressDestination == 0){
                 i = NEIGHBORS;
             } else {
 
-                // dbg(ROUTING_CHANNEL, "DV: Destination: %hhu Next-Hop: %hhu Cost: %hhu Backup-Next-Hop: %hhu Backup-Cost: %hhu\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, fTable[i].backupAddressNextHop, fTable[i].backupCostDestination);
+                dbg(ROUTING_CHANNEL, "DV: Destination: %hhu Next-Hop: %hhu Cost: %hhu Backup-Next-Hop: %hhu Backup-Cost: %hhu\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, fTable[i].backupAddressNextHop, fTable[i].backupCostDestination);
             }
         }
     }

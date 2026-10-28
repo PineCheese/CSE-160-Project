@@ -26,6 +26,7 @@ implementation {
     components new TimerMilliC() as triggerTimer;
     components new TimerMilliC() as distanceVectorTimer;
     components new TimerMilliC() as delayTimer;
+    components new TimerMilliC() as fTableTimer;
     
     DistanceVectorP.updateTimer -> updateTimer;
     //DistanceVectorP.sendTimer -> sendTimer;
@@ -33,6 +34,7 @@ implementation {
     DistanceVectorP.triggerTimer -> triggerTimer;
     DistanceVectorP.distanceVectorTimer -> distanceVectorTimer;
     DistanceVectorP.delayTimer -> delayTimer;
+    DistanceVectorP.fTableTimer -> fTableTimer;
 
     components RandomC as Random;
     DistanceVectorP.Random -> Random;
