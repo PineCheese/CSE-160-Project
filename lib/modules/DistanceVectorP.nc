@@ -122,7 +122,7 @@ implementation {
             }
             
             dbg(ROUTING_CHANNEL, "DV: got tuple dest %hu nextHop %hu cost %hhu\n", address, nextHop, cost);
-            fTablePosition = NEIGHBORS;
+            fTablePosition = 0;
             //Non full array
             if(address == 0){
                 j = 4;
@@ -135,7 +135,7 @@ implementation {
                 }
             }
             //New dest to add to the table
-            if(fTablePosition == NEIGHBORS){
+            if(fTablePosition == 0){
                 for(k = 0; k < NEIGHBORS; k++){
                     if(fTable[k].addressDestination == 0){
                         fTablePosition = k;
