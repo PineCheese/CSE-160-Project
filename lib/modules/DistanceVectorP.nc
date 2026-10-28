@@ -75,7 +75,7 @@ implementation {
     
     
     
-    
+    uint16_t totalNeighbors = 1;
     forwardingTable fTable[NEIGHBORS];
     directNeighbors nTable[NEIGHBORS];
     tupleRoute tupleOfRoutes[4]; // Will constantly change as the code runs
@@ -372,8 +372,11 @@ implementation {
         uint16_t payloadIndex = 0;
         for(i = 0; i < NEIGHBORS; i++){
             //Initializing infinity in the array
-            fTable[i].costDestination = 16;
-            fTable[i].backupCostDestination = 16;
+            if(fTable[i].addressDestination == 0){
+
+                fTable[i].costDestination = 16;
+                fTable[i].backupCostDestination = 16;
+            }
         }
         //Self route
         nTable[0].address = TOS_NODE_ID;
@@ -387,22 +390,29 @@ implementation {
         // memcpy(tupleOfRoutes, myMsg->payload, 5);
         //This is to fill in neighbors via neighbor discovery and should be ran FIRST
         //NOTE: Comparision needs to be set to amount of neighbors received from payload, not NEIGHBORS
-        for(i = 1; i < j; i++){
-            if(nTable[i].address != 0){
-                i++;
-                j++;
-            } else {
+        nTable[totalNeighbors].address = node;
+        nTable[totalNeighbors].sequenceNumber = 0;
+        nTable[totalNeighbors].active = 1;
+        fTable[totalNeighbors].addressDestination = node;
+        fTable[totalNeighbors].addressNextHop = node;
+        fTable[totalNeighbors].costDestination = 1;
+        dbg(ROUTING_CHANNEL, "DV: direct neighbor %hu added, cost 1, next hop %hu\n", fTable[totalNeighbors].addressDestination, fTable[totalNeighbors].addressNextHop);
+        totalNeighbors++;
+        // for(i = 1; i < j; i++){
+        //     if(nTable[i].address != 0){
+        //         i++;
+        //         j++;
+        //     } else {
 
-                nTable[i].address = node;
-                nTable[i].sequenceNumber = 0;
-                nTable[i].active = 1;
-                fTable[i].addressDestination = node;
-                fTable[i].addressNextHop = node;
-                fTable[i].costDestination = 1;
-                dbg(ROUTING_CHANNEL, "DV: direct neighbor %hu added, cost 1, next hop %hu\n", fTable[i].addressDestination, fTable[i].addressNextHop);
-                payloadIndex++;
-            }
-        }
+        //         nTable[i].address = node;
+        //         nTable[i].sequenceNumber = 0;
+        //         nTable[i].active = 1;
+        //         fTable[i].addressDestination = node;
+        //         fTable[i].addressNextHop = node;
+        //         fTable[i].costDestination = 1;
+        //         payloadIndex++;
+        //     }
+        // }
     }
     
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
