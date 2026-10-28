@@ -95,7 +95,7 @@ implementation {
 
         uint16_t j = 0;
         uint16_t k = 0;
-        uint16_t fTablePosition = NEIGHBORS;//change here
+        uint16_t fTablePosition = 0;//change here
         uint16_t address = 0;
         uint16_t nextHop = 0;
         uint8_t cost = 16;
