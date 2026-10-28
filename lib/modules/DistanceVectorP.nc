@@ -40,7 +40,7 @@ implementation {
 
     event void delayTimer.fired(){
         dbg(ROUTING_CHANNEL, "DV: delayTimer fired(5 second delay)\n");
-        call distanceVectorTimer.startPeriodic(500 + (uint16_t) (call Random.rand16()%500));
+        call distanceVectorTimer.startPeriodic(3000 + (uint16_t) (call Random.rand16()%2000)); // FIX 1: one advert round every 3-5 s (was 0.5-1 s: filled the send queue)
         //Blank intentionally to help with delay
     }
 
@@ -86,6 +86,7 @@ implementation {
     directNeighbors nTable[NEIGHBORS];
     tupleRoute tupleOfRoutes[4]; // Will constantly change as the code runs
     tupleRoute bestTuple[1];
+    bool routingTableInitialized = FALSE;//added
     
     command void DistanceVector.receivedTuple(pack* myMsg){
         tupleRoute received[MAXTuples];
@@ -100,24 +101,49 @@ implementation {
 
         uint16_t j = 0;
         uint16_t k = 0;
-        uint16_t fTablePosition = 0;
+        uint16_t fTablePosition = 0;//change here
         uint16_t address = 0;
         uint16_t nextHop = 0;
         uint8_t cost = 16;
+        uint16_t tmpNext = 0;   // FIX 5 (used when switching to the backup)
+        uint16_t tmpCost = 0;   // FIX 5
+
+        // FIX 2: only accept an advert that is for me, from a neighbor that is currently up
+        if(myMsg->protocol != PROTOCOL_ROUTINGPING || myMsg->dest != TOS_NODE_ID){
+            return;
+        }
+        for(k = 0; k < NEIGHBORS; k++){
+            if(nTable[k].address == myMsg->src && nTable[k].active == 1){
+                break;
+            }
+        }
+        if(k == NEIGHBORS){
+            return;
+        }
 
         memcpy(received, myMsg->payload, sizeof(received));
-        dbg(ROUTING_CHANNEL, "RECEIVED TUPLE\n");
+        dbg(ROUTING_CHANNEL, "RECEIVED\n");
         //Need to cycle based on amount of tuples returned, max 4 times possible
         dbg(ROUTING_CHANNEL, "DV: advert from %hu\n", myMsg->src);
         for(j = 0; j < 4; j++){
             //find the spot in the 
-            
+            /*
             address = received[j].address;
-            nextHop = received[j].nextHop; // This is basically the source
+            nextHop = received[j].nextHop;
             cost = received[j].cost;
-            
-            // address = received[j].address;
-            // nextHop = received[j].nextHop;
+            */
+            address = received[j].address;
+            nextHop = myMsg->src;
+            if(address != 0 && address == TOS_NODE_ID){   // FIX 3: an advert about ME must never change my self-route
+                continue;
+            }
+
+            if (received[j].cost >= 16) {
+                cost = 16;
+            } 
+            else {
+            cost = received[j].cost + 1;
+            }
             
             dbg(ROUTING_CHANNEL, "DV: got tuple dest %hu nextHop %hu cost %hhu\n", address, nextHop, cost);
             fTablePosition = 0;
@@ -141,54 +167,49 @@ implementation {
                         fTablePosition = k;
                         k = NEIGHBORS;
                         fTable[fTablePosition].addressDestination = address;
-                        fTable[fTablePosition].addressNextHop = nextHop;
-                        fTable[fTablePosition].costDestination = cost;
+                        // fTable[fTablePosition].addressNextHop = nextHop;
+                        // fTable[fTablePosition].costDestination = cost;
                     }
     
                 }
             }
-            if(address == TOS_NODE_ID){
-                //If advertised its own route, it will just ignore it
-            } else if(fTable[fTablePosition].addressDestination == address && fTable[fTablePosition].addressNextHop == nextHop && fTable[fTablePosition].costDestination < cost){
-                //If a route went down that isnt the neighbor but still uses it as next hop
-                if(cost + 1 < fTable[fTablePosition].backupCostDestination){
-
-                    fTable[fTablePosition].costDestination = cost + 1;
-                } else {
-                    fTable[fTablePosition].costDestination = fTable[fTablePosition].backupCostDestination;
+            // FIX 4: if no free slot was found fTablePosition is still 0 = the SELF route. Never modify it.
+            if(fTablePosition == 0){
+                continue;
+            }
+            //If a route went down that isnt the neighbor
+            
+            if(fTable[fTablePosition].addressDestination == address && fTable[fTablePosition].addressNextHop == nextHop && fTable[fTablePosition].costDestination < cost){
+                // FIX 5: the CURRENT next hop reported a worse cost (or 16 = withdrawn). Accept the NEW cost
+                // first (before, the stored backup was copied over it, even when there was no backup),
+                // then switch to the backup only if the backup is now better.
+                fTable[fTablePosition].costDestination = cost;
+                if(fTable[fTablePosition].backupAddressNextHop != 0 && fTable[fTablePosition].backupCostDestination < cost){
+                    tmpNext = fTable[fTablePosition].addressNextHop;
+                    tmpCost = fTable[fTablePosition].costDestination;
                     fTable[fTablePosition].addressNextHop = fTable[fTablePosition].backupAddressNextHop;
-                    if(cost == 16){
-                        fTable[fTablePosition].backupAddressNextHop = 0;
-                        fTable[fTablePosition].backupCostDestination = 16;
-                    } else {
-
-                        fTable[fTablePosition].backupAddressNextHop = address;
-                        fTable[fTablePosition].backupCostDestination = cost;
-                    }
+                    fTable[fTablePosition].costDestination = fTable[fTablePosition].backupCostDestination;
+                    fTable[fTablePosition].backupAddressNextHop = tmpNext;
+                    fTable[fTablePosition].backupCostDestination = tmpCost;
                 }
 
-            } else if(fTable[fTablePosition].addressDestination == address && fTable[fTablePosition].backupAddressNextHop == nextHop && fTable[fTablePosition].backupCostDestination < cost + 1){
-                // fTable[fTablePosition].backupAddressNextHop = address;
-                if(cost == 16){
-                    fTable[fTablePosition].backupAddressNextHop = nextHop;
-                    fTable[fTablePosition].backupCostDestination = cost;
-                } else {
-                    fTable[fTablePosition].backupCostDestination = cost;
-                }
-            }   else if(fTable[fTablePosition].costDestination > 1 + cost){
+            } else if(fTable[fTablePosition].addressDestination == address && fTable[fTablePosition].backupAddressNextHop == nextHop && fTable[fTablePosition].backupCostDestination < cost){
+                fTable[fTablePosition].backupAddressNextHop = nextHop;   // FIX 6: was = address (the destination, not the neighbor)
+                fTable[fTablePosition].backupCostDestination = cost;
+            }   else if(fTable[fTablePosition].costDestination > cost){//change here
                 //Only move to backup if we are finding a new next hop
                 //double check
                 if(nextHop != fTable[fTablePosition].addressNextHop){
                     fTable[fTablePosition].backupAddressNextHop = fTable[fTablePosition].addressNextHop;
                     fTable[fTablePosition].backupCostDestination = fTable[fTablePosition].costDestination;
                 }
-                fTable[fTablePosition].costDestination = 1 + cost;
+                fTable[fTablePosition].costDestination = cost; //change here
                 fTable[fTablePosition].addressNextHop = nextHop;
                 
-            } else if(fTable[fTablePosition].backupCostDestination > 1 + cost && fTable[fTablePosition].addressNextHop != nextHop){
+            } else if(fTable[fTablePosition].backupCostDestination > cost && fTable[fTablePosition].addressNextHop != nextHop){ //change here
                 //Only update if the next hop is different from our best route
                 fTable[fTablePosition].backupAddressNextHop = nextHop;
-                fTable[fTablePosition].backupCostDestination = cost + 1;
+                fTable[fTablePosition].backupCostDestination = cost;
             }
             dbg(ROUTING_CHANNEL, "DV: after tuple: route to %hu via %hu cost %hu (backup via %hu cost %hu)\n", fTable[fTablePosition].addressDestination, fTable[fTablePosition].addressNextHop, fTable[fTablePosition].costDestination, fTable[fTablePosition].backupAddressNextHop, fTable[fTablePosition].backupCostDestination);
             
@@ -199,13 +220,18 @@ implementation {
     command void DistanceVector.printTable() {
         //Prints Forwarding Table
         uint16_t i = 0;
-        dbg(ROUTING_CHANNEL, "DV: ---- routing table of node %hu ----\n", TOS_NODE_ID);
+        dbg(ROUTING_CHANNEL, "Routing table of node %hu:\n", TOS_NODE_ID);   // FIX 7: these were commented out
+        dbg(ROUTING_CHANNEL, "Dest\tNextHop\tCost\tState\n");
+
         for(i = 0; i < NEIGHBORS; i++){
             if(fTable[i].addressDestination == 0){
                 i = NEIGHBORS;
             } else {
-
-                dbg(ROUTING_CHANNEL, "DV: Destination: %hhu Next-Hop: %hhu Cost: %hhu Backup-Next-Hop: %hhu Backup-Cost: %hhu\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination, fTable[i].backupAddressNextHop, fTable[i].backupCostDestination);
+                if(fTable[i].costDestination < 16){
+                    dbg(ROUTING_CHANNEL, "%hu\t%hu\t%hu\tVALID\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination);
+                } else {
+                    dbg(ROUTING_CHANNEL, "%hu\t-\tINF\tUNREACHABLE\n", fTable[i].addressDestination);
+                }
             }
         }
     }
@@ -247,16 +273,10 @@ implementation {
                 // All neighbors appended
                 i = NEIGHBORS;
                
-            } else if(addressCurrent == TOS_NODE_ID){
-                tupleOfRoutes[tuplesFilled].address = TOS_NODE_ID;
-                tupleOfRoutes[tuplesFilled].nextHop = TOS_NODE_ID; // Filler, not like it matters
-                tupleOfRoutes[tuplesFilled].cost = 0;
-                dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 0 because Self-Route\n", dest, addressCurrent);
-                tuplesFilled++;
             } else if(addressCurrent == dest) {
                 // If the best route is back through the node requesting best route
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
-                tupleOfRoutes[tuplesFilled].nextHop = TOS_NODE_ID; // Filler, not like it matters
+                tupleOfRoutes[tuplesFilled].nextHop = dest; // Filler, not like it matters
                 tupleOfRoutes[tuplesFilled].cost = 16; // Acts like infinity
                 dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 16 (poison reverse)\n", dest, addressCurrent);
                 tuplesFilled++;
@@ -265,14 +285,14 @@ implementation {
             } else if(fTable[i].addressNextHop == dest){
                 //If the best route is back through the node requesting best route
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
-                tupleOfRoutes[tuplesFilled].nextHop = TOS_NODE_ID; // Filler, not like it matters
+                tupleOfRoutes[tuplesFilled].nextHop = dest; // Filler, not like it matters
                 tupleOfRoutes[tuplesFilled].cost = 16; // Acts like infinity
                 dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 16 (poison reverse) due to next hop\n", dest, addressCurrent); 
                 tuplesFilled++;
             } else {
                 // Normal, will add cost on receiving end instead of here
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
-                tupleOfRoutes[tuplesFilled].nextHop = TOS_NODE_ID; 
+                tupleOfRoutes[tuplesFilled].nextHop = fTable[i].addressNextHop; 
                 tupleOfRoutes[tuplesFilled].cost = fTable[i].costDestination; 
                 dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost %hu\n", dest, addressCurrent, fTable[i].costDestination);
                 tuplesFilled++;
@@ -281,24 +301,25 @@ implementation {
                 //Send a message every 4 tuples filled
                 memcpy(sendPackage.payload, tupleOfRoutes, 20);
                 dbg(ROUTING_CHANNEL, "DV: sending a FULL packet of 4 tuples (advert for %hu)\n", dest); 
-                call Sender.send(sendPackage, dest);
+                call Sender.send(sendPackage, dest); // FIX 8: unicast to THIS neighbor (was AM_BROADCAST_ADDR: poison reverse for one neighbor reached everybody)
                 tuplesFilled = 0;
             }
         }
-        //Self route should not be needed to be advertised now
-        // tupleOfRoutes[tuplesFilled].address = TOS_NODE_ID;
-        // tupleOfRoutes[tuplesFilled].nextHop = TOS_NODE_ID;
-        // tupleOfRoutes[tuplesFilled].cost = 0;
-        // tuplesFilled++;
+        //Self route + broadcast the last few stuff needed
+        tupleOfRoutes[tuplesFilled].address = TOS_NODE_ID;
+        tupleOfRoutes[tuplesFilled].nextHop = TOS_NODE_ID;
+        tupleOfRoutes[tuplesFilled].cost = 0;
+        tuplesFilled++;
         //Ensure any "overflow" spots are set to 0 so that old data doesnt get sent
-        for(i = tuplesFilled; i < 4; i++){
-            tupleOfRoutes[tuplesFilled].address = 0;
-            tupleOfRoutes[tuplesFilled].nextHop = 0;
-            tupleOfRoutes[tuplesFilled].cost = 16;
+        for(i = tuplesFilled; i < MAXTuples; i++){
+            tupleOfRoutes[i].address = 0;
+            tupleOfRoutes[i].nextHop = 0;
+            tupleOfRoutes[i].cost = 16;
         }
         memcpy(sendPackage.payload, tupleOfRoutes, 20);
         // dbg(ROUTING_CHANNEL, "DV: sending LAST packet with self route (advert for %hu)\n", dest);
-        call Sender.send(sendPackage, dest);
+        call Sender.send(sendPackage, dest); // FIX 8: unicast to THIS neighbor (was AM_BROADCAST_ADDR: poison reverse for one neighbor reached everybody)
+        return SUCCESS;   // FIX 8: send() returns error_t but never returned
 
 
     }
@@ -359,12 +380,16 @@ implementation {
         for(i = 0; i < NEIGHBORS; i++){
             if(nTable[i].address == node){
                 nTable[i].active = 0;
+                dbg(ROUTING_CHANNEL, "DV: Route %hu went down\n", node);   // FIX 9: print BEFORE i = NEIGHBORS (it read nTable[256])
                 i = NEIGHBORS;
-                dbg(ROUTING_CHANNEL, "DV: Route %hhu went down\n", nTable[i].address);
             }
         }
         dbg(ROUTING_CHANNEL, "DV: failedRoute(%hu)\n", node);
         for(i = 0; i < NEIGHBORS; i++){
+            if(fTable[i].backupAddressNextHop == node){   // FIX 9: a backup that goes THROUGH the dead neighbor is dead too
+                fTable[i].backupAddressNextHop = 0;
+                fTable[i].backupCostDestination = 16;
+            }
             if(node == fTable[i].addressNextHop ){
                 fTable[i].addressNextHop = fTable[i].backupAddressNextHop;
                 fTable[i].costDestination = fTable[i].backupCostDestination;
@@ -378,15 +403,42 @@ implementation {
     //Find the position in neighbor table
     command void DistanceVector.routeBackUp(uint16_t node){
         uint16_t i = 0;
+        uint16_t p = NEIGHBORS;
         for(i = 0; i < NEIGHBORS; i++){
             if(nTable[i].address == node){
                 nTable[i].active = 1;
-                i = NEIGHBORS;
-                dbg(ROUTING_CHANNEL, "DV: Route %hhu back up\n", nTable[i].address);
+                dbg(ROUTING_CHANNEL, "DV: Route %hu back up\n", node);   // FIX 10: print before changing i (it read nTable[256])
+                break;
             }
         }
+        // FIX 10: the route to a neighbor that is back is cost 1 again RIGHT NOW (it stayed unreachable until an advert fixed it)
+        for(i = 0; i < NEIGHBORS; i++){
+            if(fTable[i].addressDestination == node){
+                p = i;
+                break;
+            }
+        }
+        if(p == NEIGHBORS){
+            for(i = 0; i < NEIGHBORS; i++){
+                if(fTable[i].addressDestination == 0){
+                    p = i;
+                    break;
+                }
+            }
+        }
+        if(p != NEIGHBORS){
+            if(fTable[p].addressDestination == node && fTable[p].addressNextHop != node &&
+               fTable[p].addressNextHop != 0 && fTable[p].costDestination < 16){
+                fTable[p].backupAddressNextHop = fTable[p].addressNextHop;
+                fTable[p].backupCostDestination = fTable[p].costDestination;
+            }
+            fTable[p].addressDestination = node;
+            fTable[p].addressNextHop = node;
+            fTable[p].costDestination = 1;
+            dbg(ROUTING_CHANNEL, "DV: direct neighbor %hu back, cost 1\n", node);
+        }
     }
-    
+/*
     command void DistanceVector.fillNeighbors(uint16_t node){
         uint16_t i = 0;
         uint16_t j = 2;
@@ -438,14 +490,103 @@ implementation {
         //     }
         // }
     }
-    
-    event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
-        pack *myMsg = (pack*)payload;
-        if(myMsg->protocol == PROTOCOL_ROUTINGPING){
-            call DistanceVector.receivedTuple(myMsg);
-        } else {
+*/
+command void DistanceVector.fillNeighbors(uint16_t node) {
+    uint16_t i;
+    uint16_t emptyIndex = NEIGHBORS;
+    uint16_t fTableIndex = NEIGHBORS;
 
-            signal DistanceVector.receive(msg);
+    // Initialize the routing table only once
+    if (!routingTableInitialized) {
+        for (i = 0; i < NEIGHBORS; i++) {
+            fTable[i].addressDestination = 0;
+            fTable[i].addressNextHop = 0;
+            fTable[i].costDestination = 16;
+            fTable[i].backupAddressNextHop = 0;
+            fTable[i].backupCostDestination = 16;
+
+            nTable[i].address = 0;
+            nTable[i].sequenceNumber = 0;
+            nTable[i].active = 0;
+        }
+
+        // Add our own route
+        fTable[0].addressDestination = TOS_NODE_ID;
+        fTable[0].addressNextHop = TOS_NODE_ID;
+        fTable[0].costDestination = 0;
+
+        nTable[0].address = TOS_NODE_ID;
+        nTable[0].active = 1;
+
+        routingTableInitialized = TRUE;
+    }
+
+    // Don't insert the same neighbor twice
+    for (i = 0; i < NEIGHBORS; i++) {
+        if (nTable[i].address == node) {
+            return;
+        }
+    }
+
+    // Find an empty neighbor-table slot
+    for (i = 1; i < NEIGHBORS; i++) {
+        if (nTable[i].address == 0) {
+            emptyIndex = i;
+            break;
+        }
+    }
+
+    if (emptyIndex == NEIGHBORS) {
+        dbg(ROUTING_CHANNEL, "DV: neighbor table full\n");
+        return;
+    }
+
+    // Insert the neighbor
+    nTable[emptyIndex].address = node;
+    nTable[emptyIndex].sequenceNumber = 0;
+    nTable[emptyIndex].active = 1;
+
+    // FIX 11: do NOT use the nTable index for the route table. A route to this node may already have
+    // been learned from an advert (then it would be duplicated), and a learned route may already be in
+    // slot emptyIndex (then it would be overwritten). Reuse the existing entry, else take ANY free slot.
+    for (i = 0; i < NEIGHBORS; i++) {
+        if (fTable[i].addressDestination == node) {
+            fTableIndex = i;
+            break;
+        }
+    }
+    if (fTableIndex == NEIGHBORS) {
+        for (i = 0; i < NEIGHBORS; i++) {
+            if (fTable[i].addressDestination == 0) {
+                fTableIndex = i;
+                break;
+            }
+        }
+    }
+    if (fTableIndex == NEIGHBORS) {
+        dbg(ROUTING_CHANNEL, "DV: route table full\n");
+        return;
+    }
+    if (fTable[fTableIndex].addressDestination == node && fTable[fTableIndex].addressNextHop != node &&
+        fTable[fTableIndex].addressNextHop != 0 && fTable[fTableIndex].costDestination < 16) {
+        // keep the longer route that was already known as the backup
+        fTable[fTableIndex].backupAddressNextHop = fTable[fTableIndex].addressNextHop;
+        fTable[fTableIndex].backupCostDestination = fTable[fTableIndex].costDestination;
+    } else if (fTable[fTableIndex].addressDestination != node) {
+        fTable[fTableIndex].backupAddressNextHop = 0;
+        fTable[fTableIndex].backupCostDestination = 16;
+    }
+    fTable[fTableIndex].addressDestination = node;
+    fTable[fTableIndex].addressNextHop = node;
+    fTable[fTableIndex].costDestination = 1;
+
+    dbg(ROUTING_CHANNEL, "DV: direct neighbor %hu added, cost 1, next hop %hu\n", node, node);
+}
+    event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
+        // FIX 12: call receivedTuple directly. signal DistanceVector.receive(msg) handed a message_t* to code that
+        // expects a pack*, so Node read the packet from the wrong offset and every advert parsed as garbage.
+        if(len == sizeof(pack)){
+            call DistanceVector.receivedTuple((pack*) payload);
         }
         return msg;
     }

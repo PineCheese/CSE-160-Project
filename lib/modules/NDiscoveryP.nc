@@ -126,7 +126,7 @@ implementation {
             }
         }
         //Only execute if the neighbor has already been discovered
-        if(key != NEIGHBORS + 1){
+        if(key != NEIGHBORS + 1 && protocol == PROTOCOL_NEIGHPING){
             // pack sendPackage;
             // dbg(NEIGHBOR_CHANNEL, "Success: %hhu Attempt: %hhu\n", listOfNeighbors[key].successfulReturn, listOfNeighbors[key].totalAttemptReturn);
             listOfNeighbors[key].lastSeen = listOfNeighbors[key].lastSeen + 1;
@@ -134,7 +134,7 @@ implementation {
             listOfNeighbors[key].totalAttemptReturn = listOfNeighbors[key].totalAttemptReturn + 1;
             listOfNeighbors[key].successRate = (listOfNeighbors[key].successfulReturn * 100) / listOfNeighbors[key].totalAttemptReturn;
             //Last Seen being 1 is a temp only
-            if(listOfNeighbors[key].successRate < 50 && listOfNeighbors[key].lastSeen > 4){
+            if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
                 if(listOfNeighbors[key].active == TRUE){
                     // pack sendPackage;
                     listOfNeighbors[key].active = FALSE;
@@ -255,7 +255,7 @@ implementation {
             listOfNeighbors[key].successRateWithAlpha = (listOfNeighbors[key].successRateWithAlpha * 0.9) + 10;
             // listOfNeighbors[key].active = TRUE;
 
-            if(listOfNeighbors[key].successRate < 50 && listOfNeighbors[key].lastSeen > 4){
+            if(listOfNeighbors[key].successRateWithAlpha < 50 && listOfNeighbors[key].lastSeen > 4){
                 if(listOfNeighbors[key].active == TRUE){
 
                     // pack sendPackage;
