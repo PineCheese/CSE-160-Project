@@ -125,6 +125,12 @@ class TestSim:
     def routeDMP(self, destination):
         self.sendCMD(self.CMD_ROUTE_DUMP, destination, "routing command");
 
+    def addLink(self, src, link):
+        self.r.remove(src,link)
+
+    def removeLink(self, src, link, cost):
+        self.r.add(src,link,cost)
+
     def addChannel(self, channelName, out=sys.stdout):
         print 'Adding Channel', channelName;
         self.t.addChannel(channelName, out);
