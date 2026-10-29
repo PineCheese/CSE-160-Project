@@ -106,12 +106,12 @@ implementation{
     event void IP.receive(pack *myMsg){
       switch(myMsg->protocol){
          case PROTOCOL_PING:
-            // dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            dbg(GENERAL_CHANNEL, "PING from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             call IP.send(myMsg->src, PROTOCOL_PINGREPLY, (uint8_t*) myMsg -> payload);
             break;
 
          case PROTOCOL_PINGREPLY:
-            // dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
+            dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             break;
 
          default:
