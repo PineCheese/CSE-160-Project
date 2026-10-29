@@ -1,0 +1,119 @@
+Test 1: Line
+Topology File Used: line.topo
+Python Script used: line.py
+Description of Script: This is a simple script intended to show the costs to reach from Node 1 to Node 4, and Node 4 to Node 1.
+Simulated Run Time: 50 seconds
+Node boot sequence: All nodes boot at start, with Distance Vector Module having a built in 5 second delay when starting the program
+to allow Neighbor Discovery to discover neighbors.
+Noise model: No noise was added for this simulation
+Commands to start program:
+make micaz sim
+python line.py > line.txt
+
+Expected Outcome:
+0:1:37.253479553 DEBUG (1): Routing table of node 1:
+0:1:37.253479553 DEBUG (1): Dest	NextHop	Cost	State
+0:1:37.253479553 DEBUG (1): 1	1	0	VALID
+0:1:37.253479553 DEBUG (1): 2	2	1	VALID
+0:1:37.253479553 DEBUG (1): 3	2	2	VALID
+0:1:37.253479553 DEBUG (1): 4	2	3	VALID
+
+0:1:44.878906527 DEBUG (4): Routing table of node 4:
+0:1:44.878906527 DEBUG (4): Dest	NextHop	Cost	State
+0:1:44.878906527 DEBUG (4): 4	4	0	VALID
+0:1:44.878906527 DEBUG (4): 3	3	1	VALID
+0:1:44.878906527 DEBUG (4): 2	3	2	VALID
+0:1:44.878906527 DEBUG (4): 1	3	3	VALID
+
+Test 2: Alternate Path
+Topology File Used: alternate_path.topo
+Python Script Used: alternate_path.py
+Description of Script: This script is intended to show recovery of node 1's forwarding table when its best route goes down. It should
+first display a cost of 2 to reach 4, then a line it was using will go down, which should cause it to display cost 3 now, and then the
+line will go back up, causing it to display cost 2 again. We will have 50 seconds of runtime when it displays its first forwarding table,
+then remove the link between 2 and 4, which will increase cost to 3, then have 50 more seconds of runtime to allow node 1 to converge to 
+its new forwarding table, then add back the link between 2 and 4, which will decrease the cost back down to 2.
+Node boot sequence: All nodes boot at start, with Distance Vector Module having a built in 5 second delay when starting the program
+to allow Neighbor Discovery to discover neighbors.
+Simulated Run Time: 300 seconds
+Noise model: At 100 seconds the link between 2 and 4 will go down, and at 200 seconds the link will go back up
+Commands to start program:
+make micaz sim
+python alternate_path.py > alternate_path.txt
+
+Expected Outcome:
+At t = 100s
+0:2:51.823242884 DEBUG (1): Routing table of node 1:
+0:2:51.823242884 DEBUG (1): Dest	NextHop	Cost	State
+0:2:51.823242884 DEBUG (1): 1	1	0	VALID
+0:2:51.823242884 DEBUG (1): 3	3	1	VALID
+0:2:51.823242884 DEBUG (1): 2	2	1	VALID
+0:2:51.823242884 DEBUG (1): 5	3	2	VALID
+0:2:51.823242884 DEBUG (1): 4	2	2	VALID
+
+At t = 200s
+0:6:10.342774001 DEBUG (1): Routing table of node 1:
+0:6:10.342774001 DEBUG (1): Dest	NextHop	Cost	State
+0:6:10.342774001 DEBUG (1): 1	1	0	VALID
+0:6:10.342774001 DEBUG (1): 3	3	1	VALID
+0:6:10.342774001 DEBUG (1): 2	2	1	VALID
+0:6:10.342774001 DEBUG (1): 5	3	2	VALID
+0:6:10.342774001 DEBUG (1): 4	3	3	VALID
+
+At t = 300s
+0:9:18.422699644 DEBUG (1): Routing table of node 1:
+0:9:18.422699644 DEBUG (1): Dest	NextHop	Cost	State
+0:9:18.422699644 DEBUG (1): 1	1	0	VALID
+0:9:18.422699644 DEBUG (1): 3	3	1	VALID
+0:9:18.422699644 DEBUG (1): 2	2	1	VALID
+0:9:18.422699644 DEBUG (1): 5	3	2	VALID
+0:9:18.422699644 DEBUG (1): 4	2	2	VALID
+
+Test 3: Partition
+Topology File Used: line.topo
+Python Script Used: partition.py
+Description of Script: This script is intended to show that Node 1 will mark a previously reachable node as unreachable if all possible 
+paths go down. The link between nodes 2 and 3 will go down at 40 seconds, and will come back up at 80 seconds
+Simulated Run Time: 120 seconds
+Noise model: At 40 seconds the link between 2 and 3 will go down, and at 80 seconds the link will go back up
+Commands to start program:
+make micaz sim
+python partition.py > partition.txt
+
+Expected Result:
+At t = 40s
+0:0:11.718750143 DEBUG (1): Routing table of node 1:
+0:0:11.718750143 DEBUG (1): Dest	NextHop	Cost	State
+0:0:11.718750143 DEBUG (1): 1	1	0	VALID
+0:0:11.718750143 DEBUG (1): 2	2	1	VALID
+0:0:11.718750143 DEBUG (1): 3	2	2	VALID
+0:0:11.718750143 DEBUG (1): 4	2	3	VALID
+
+At t = 80s
+0:3:43.878906393 DEBUG (1): Routing table of node 1:
+0:3:43.878906393 DEBUG (1): Dest	NextHop	Cost	State
+0:3:43.878906393 DEBUG (1): 1	1	0	VALID
+0:3:43.878906393 DEBUG (1): 2	2	1	VALID
+0:3:43.878906393 DEBUG (1): 3	-	INF	UNREACHABLE
+0:3:43.878906393 DEBUG (1): 4	-	INF	UNREACHABLE
+
+At t = 120s
+0:5:40.453125277 DEBUG (1): Routing table of node 1:
+0:5:40.453125277 DEBUG (1): Dest	NextHop	Cost	State
+0:5:40.453125277 DEBUG (1): 1	1	0	VALID
+0:5:40.453125277 DEBUG (1): 2	2	1	VALID
+0:5:40.453125277 DEBUG (1): 3	2	2	VALID
+0:5:40.453125277 DEBUG (1): 4	2	3	VALID
+
+Test 5: Packet Capacity
+Topology File Used: long_line.topo
+Python Script Used: pingTest.py
+Description of Script: This script is intended to highlight that forwarding table packets can be fragmented yet will stil be 
+processed at the destination. We wlil focus on Node 12 for this simulation primarily, even though most nodes are applicable. If
+the script works, packets should arrive at a destination with the same sequence number if they are from the same round of forwarding
+table data being sent. If its a new round, then the sequence number should increase.
+Simulated Run Time: 200 seconds
+Noise model: None
+Commands to start program:
+make micaz sim
+python pingTest.py > long_line.txt

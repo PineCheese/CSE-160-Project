@@ -43,7 +43,7 @@ def main():
     #s.neighborDMP(3);
     #s.runTime(10);
 
-    s.runTime(200);  
+    s.runTime(600);  
     s.ping(2, 10, "Hello");
     s.runTime(30);                        
     for n in s.moteids:

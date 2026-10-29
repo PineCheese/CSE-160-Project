@@ -1,0 +1,2780 @@
+Creating Topo!
+Number of Motes 4
+  1   2   -54.0
+  2   3   -54.0
+  3   4   -54.0
+  4   3   -54.0
+  3   2   -54.0
+  2   1   -54.0
+Creating noise model for  1
+Creating noise model for  2
+Creating noise model for  3
+Creating noise model for  4
+Adding Channel routing
+0:0:0.000000143 DEBUG (1): DV: start (stub)
+0:0:0.000000276 DEBUG (2): DV: start (stub)
+0:0:0.000000409 DEBUG (3): DV: start (stub)
+0:0:0.000000543 DEBUG (4): DV: start (stub)
+0:0:0.748306803 DEBUG (3): DV: direct neighbor 4 added, cost 1, next hop 4
+0:0:1.002411138 DEBUG (1): DV: direct neighbor 2 added, cost 1, next hop 2
+0:0:1.002411138 DEBUG (3): DV: direct neighbor 2 added, cost 1, next hop 2
+0:0:1.384369261 DEBUG (2): DV: direct neighbor 3 added, cost 1, next hop 3
+0:0:1.384369261 DEBUG (4): DV: direct neighbor 3 added, cost 1, next hop 3
+0:0:1.918426624 DEBUG (2): DV: direct neighbor 1 added, cost 1, next hop 1
+0:0:4.882812643 DEBUG (1): DV: delayTimer fired(5 second delay)
+0:0:4.882812776 DEBUG (2): DV: delayTimer fired(5 second delay)
+0:0:4.882812909 DEBUG (3): DV: delayTimer fired(5 second delay)
+0:0:4.882813043 DEBUG (4): DV: delayTimer fired(5 second delay)
+0:0:8.850586214 DEBUG (2): DV: distanceVectorTimer fired
+0:0:8.850586214 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:8.850586214 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:8.850586214 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:8.850586214 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:8.850586214 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:8.850586214 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:8.993332172 DEBUG (3): RECEIVED
+0:0:8.993332172 DEBUG (3): DV: advert from 2, seq number: 0
+0:0:8.993332172 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:8.993332172 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:8.993332172 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:8.993332172 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:8.993332172 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:8.993332172 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:9.238769797 DEBUG (1): RECEIVED
+0:0:9.238769797 DEBUG (1): DV: advert from 2, seq number: 0
+0:0:9.238769797 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:9.238769797 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:9.238769797 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:9.238769797 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:9.238769797 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:9.238769797 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:9.547851705 DEBUG (1): DV: distanceVectorTimer fired
+0:0:9.547851705 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:9.547851705 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:9.547851705 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:9.662109784 DEBUG (3): DV: distanceVectorTimer fired
+0:0:9.662109784 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:9.662109784 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:9.662109784 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:9.662109784 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:9.662109784 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:9.662109784 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:9.662109784 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:9.662109784 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:9.662109784 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:9.662109784 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:9.697266168 DEBUG (4): DV: distanceVectorTimer fired
+0:0:9.697266168 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:9.697266168 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:9.699966829 DEBUG (4): RECEIVED
+0:0:9.699966829 DEBUG (4): DV: advert from 3, seq number: 0
+0:0:9.699966829 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:9.699966829 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:9.699966829 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:9.699966829 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:9.699966829 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:9.699966829 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:9.706985564 DEBUG (2): RECEIVED
+0:0:9.706985564 DEBUG (2): DV: advert from 1, seq number: 0
+0:0:9.706985564 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:9.706985564 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:9.706985564 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:9.706985564 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:9.706985564 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:9.706985564 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:9.792938751 DEBUG (3): RECEIVED
+0:0:9.792938751 DEBUG (3): DV: advert from 4, seq number: 0
+0:0:9.792938751 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:9.792938751 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:9.792938751 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:9.792938751 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:9.792938751 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:9.939957053 DEBUG (4): RECEIVED
+0:0:9.939957053 DEBUG (4): DV: advert from 3, seq number: 0
+0:0:9.939957053 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:9.939957053 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:9.939957053 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:9.993271281 DEBUG (2): RECEIVED
+0:0:9.993271281 DEBUG (2): DV: advert from 3, seq number: 0
+0:0:9.993271281 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:9.993271281 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:9.993271281 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:9.993271281 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:9.993271281 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:9.993271281 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:10.112518712 DEBUG (2): RECEIVED
+0:0:10.112518712 DEBUG (2): DV: advert from 3, seq number: 0
+0:0:10.112518712 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:10.112518712 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:10.112518712 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:11.718750143 DEBUG (1): Routing table of node 1:
+0:0:11.718750143 DEBUG (1): Dest	NextHop	Cost	State
+0:0:11.718750143 DEBUG (1): 1	1	0	VALID
+0:0:11.718750143 DEBUG (1): 2	2	1	VALID
+0:0:11.718750143 DEBUG (1): 3	2	2	VALID
+0:0:11.718750276 DEBUG (2): Routing table of node 2:
+0:0:11.718750276 DEBUG (2): Dest	NextHop	Cost	State
+0:0:11.718750276 DEBUG (2): 2	2	0	VALID
+0:0:11.718750276 DEBUG (2): 3	3	1	VALID
+0:0:11.718750276 DEBUG (2): 1	1	1	VALID
+0:0:11.718750276 DEBUG (2): 4	3	2	VALID
+0:0:11.718750409 DEBUG (3): Routing table of node 3:
+0:0:11.718750409 DEBUG (3): Dest	NextHop	Cost	State
+0:0:11.718750409 DEBUG (3): 3	3	0	VALID
+0:0:11.718750409 DEBUG (3): 4	4	1	VALID
+0:0:11.718750409 DEBUG (3): 2	2	1	VALID
+0:0:11.718750409 DEBUG (3): 1	2	2	VALID
+0:0:11.718750543 DEBUG (4): Routing table of node 4:
+0:0:11.718750543 DEBUG (4): Dest	NextHop	Cost	State
+0:0:11.718750543 DEBUG (4): 4	4	0	VALID
+0:0:11.718750543 DEBUG (4): 3	3	1	VALID
+0:0:11.718750543 DEBUG (4): 2	3	2	VALID
+0:0:11.718750543 DEBUG (4): 1	3	3	VALID
+0:0:12.818359651 DEBUG (2): DV: distanceVectorTimer fired
+0:0:12.818359651 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:12.818359651 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:12.818359651 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:12.818359651 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:12.818359651 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:12.818359651 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:12.818359651 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:12.818359651 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:12.818359651 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:12.818359651 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:12.973129539 DEBUG (3): RECEIVED
+0:0:12.973129539 DEBUG (3): DV: advert from 2, seq number: 1
+0:0:12.973129539 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:12.973129539 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:12.973129539 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:12.973129539 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:12.973129539 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:12.973129539 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:13.107940934 DEBUG (3): RECEIVED
+0:0:13.107940934 DEBUG (3): DV: advert from 2, seq number: 1
+0:0:13.107940934 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:13.107940934 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:13.107940934 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:13.176452890 DEBUG (1): RECEIVED
+0:0:13.176452890 DEBUG (1): DV: advert from 2, seq number: 1
+0:0:13.176452890 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:13.176452890 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:13.176452890 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:13.176452890 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:13.176452890 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:13.176452890 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:13.220901666 DEBUG (1): RECEIVED
+0:0:13.220901666 DEBUG (1): DV: advert from 2, seq number: 1
+0:0:13.220901666 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:13.220901666 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:13.220901666 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:14.212890768 DEBUG (1): DV: distanceVectorTimer fired
+0:0:14.212890768 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:14.212890768 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:14.212890768 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:14.212890768 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:14.212890768 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:14.355728261 DEBUG (2): RECEIVED
+0:0:14.355728261 DEBUG (2): DV: advert from 1, seq number: 1
+0:0:14.355728261 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:14.355728261 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:14.355728261 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:14.355728261 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:14.355728261 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:14.355728261 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:14.421661497 DEBUG (2): RECEIVED
+0:0:14.421661497 DEBUG (2): DV: advert from 1, seq number: 1
+0:0:14.421661497 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:14.421661497 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:14.421661497 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:14.441406659 DEBUG (3): DV: distanceVectorTimer fired
+0:0:14.441406659 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:14.441406659 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:14.441406659 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:14.441406659 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:14.441406659 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:14.441406659 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:14.441406659 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:14.441406659 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:14.441406659 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:14.441406659 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:14.511719293 DEBUG (4): DV: distanceVectorTimer fired
+0:0:14.511719293 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:14.511719293 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:14.511719293 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:14.511719293 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:14.511719293 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:14.544540898 DEBUG (3): RECEIVED
+0:0:14.544540898 DEBUG (3): DV: advert from 4, seq number: 1
+0:0:14.544540898 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:14.544540898 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:14.544540898 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:14.544540898 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:14.544540898 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:14.544540898 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:14.647003567 DEBUG (4): RECEIVED
+0:0:14.647003567 DEBUG (4): DV: advert from 3, seq number: 1
+0:0:14.647003567 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:14.647003567 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:14.647003567 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:14.647003567 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:14.647003567 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:14.647003567 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:14.739456706 DEBUG (3): RECEIVED
+0:0:14.739456706 DEBUG (3): DV: advert from 4, seq number: 1
+0:0:14.739456706 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:14.739456706 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:14.739456706 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:14.926041033 DEBUG (4): RECEIVED
+0:0:14.926041033 DEBUG (4): DV: advert from 3, seq number: 1
+0:0:14.926041033 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:14.926041033 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:14.926041033 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:14.966263172 DEBUG (2): RECEIVED
+0:0:14.966263172 DEBUG (2): DV: advert from 3, seq number: 1
+0:0:14.966263172 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:14.966263172 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:14.966263172 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:14.966263172 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:14.966263172 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:14.966263172 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:15.103500729 DEBUG (2): RECEIVED
+0:0:15.103500729 DEBUG (2): DV: advert from 3, seq number: 1
+0:0:15.103500729 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:15.103500729 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:15.103500729 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:16.786133089 DEBUG (2): DV: distanceVectorTimer fired
+0:0:16.786133089 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:16.786133089 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:16.786133089 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:16.786133089 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:16.786133089 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:16.786133089 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:16.786133089 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:16.786133089 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:16.786133089 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:16.786133089 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:16.863708746 DEBUG (3): RECEIVED
+0:0:16.863708746 DEBUG (3): DV: advert from 2, seq number: 2
+0:0:16.863708746 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:16.863708746 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:16.863708746 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:16.863708746 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:16.863708746 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:16.863708746 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:17.155212649 DEBUG (3): RECEIVED
+0:0:17.155212649 DEBUG (3): DV: advert from 2, seq number: 2
+0:0:17.155212649 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:17.155212649 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:17.155212649 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:17.416870353 DEBUG (1): RECEIVED
+0:0:17.416870353 DEBUG (1): DV: advert from 2, seq number: 2
+0:0:17.416870353 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:17.416870353 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:17.416870353 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:17.416870353 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:17.416870353 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:17.416870353 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:17.560577570 DEBUG (1): RECEIVED
+0:0:17.560577570 DEBUG (1): DV: advert from 2, seq number: 2
+0:0:17.560577570 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:17.560577570 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:17.560577570 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:18.877929830 DEBUG (1): DV: distanceVectorTimer fired
+0:0:18.877929830 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:18.877929830 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:18.877929830 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:18.877929830 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:18.877929830 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:19.110595826 DEBUG (2): RECEIVED
+0:0:19.110595826 DEBUG (2): DV: advert from 1, seq number: 2
+0:0:19.110595826 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:19.110595826 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:19.110595826 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:19.110595826 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:19.110595826 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:19.110595826 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:19.220703534 DEBUG (3): DV: distanceVectorTimer fired
+0:0:19.220703534 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:19.220703534 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:19.220703534 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:19.220703534 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:19.220703534 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:19.220703534 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:19.220703534 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:19.220703534 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:19.220703534 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:19.220703534 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:19.326172418 DEBUG (4): DV: distanceVectorTimer fired
+0:0:19.326172418 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:19.326172418 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:19.326172418 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:19.326172418 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:19.326172418 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:19.335159674 DEBUG (4): RECEIVED
+0:0:19.335159674 DEBUG (4): DV: advert from 3, seq number: 2
+0:0:19.335159674 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:19.335159674 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:19.335159674 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:19.335159674 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:19.335159674 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:19.335159674 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:19.338821524 DEBUG (2): RECEIVED
+0:0:19.338821524 DEBUG (2): DV: advert from 1, seq number: 2
+0:0:19.338821524 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:19.338821524 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:19.338821524 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:19.452331904 DEBUG (4): RECEIVED
+0:0:19.452331904 DEBUG (4): DV: advert from 3, seq number: 2
+0:0:19.452331904 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:19.452331904 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:19.452331904 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:19.499863179 DEBUG (3): RECEIVED
+0:0:19.499863179 DEBUG (3): DV: advert from 4, seq number: 2
+0:0:19.499863179 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:19.499863179 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:19.499863179 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:19.499863179 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:19.499863179 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:19.499863179 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:19.553665535 DEBUG (2): RECEIVED
+0:0:19.553665535 DEBUG (2): DV: advert from 3, seq number: 2
+0:0:19.553665535 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:19.553665535 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:19.553665535 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:19.553665535 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:19.553665535 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:19.553665535 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:19.707443597 DEBUG (2): RECEIVED
+0:0:19.707443597 DEBUG (2): DV: advert from 3, seq number: 2
+0:0:19.707443597 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:19.707443597 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:19.707443597 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:19.780121358 DEBUG (3): RECEIVED
+0:0:19.780121358 DEBUG (3): DV: advert from 4, seq number: 2
+0:0:19.780121358 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:19.780121358 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:19.780121358 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:20.753906526 DEBUG (2): DV: distanceVectorTimer fired
+0:0:20.753906526 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:20.753906526 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:20.753906526 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:20.753906526 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:20.753906526 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:20.753906526 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:20.753906526 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:20.753906526 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:20.753906526 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:20.753906526 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:20.824554665 DEBUG (3): RECEIVED
+0:0:20.824554665 DEBUG (3): DV: advert from 2, seq number: 3
+0:0:20.824554665 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:20.824554665 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:20.824554665 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:20.824554665 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:20.824554665 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:20.824554665 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:21.071869099 DEBUG (3): RECEIVED
+0:0:21.071869099 DEBUG (3): DV: advert from 2, seq number: 3
+0:0:21.071869099 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:21.071869099 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:21.071869099 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:21.256622545 DEBUG (1): RECEIVED
+0:0:21.256622545 DEBUG (1): DV: advert from 2, seq number: 3
+0:0:21.256622545 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:21.256622545 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:21.256622545 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:21.256622545 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:21.256622545 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:21.256622545 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:21.469299588 DEBUG (1): RECEIVED
+0:0:21.469299588 DEBUG (1): DV: advert from 2, seq number: 3
+0:0:21.469299588 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:21.469299588 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:21.469299588 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:23.542968893 DEBUG (1): DV: distanceVectorTimer fired
+0:0:23.542968893 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:23.542968893 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:23.542968893 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:23.542968893 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:23.542968893 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:23.710144172 DEBUG (2): RECEIVED
+0:0:23.710144172 DEBUG (2): DV: advert from 1, seq number: 3
+0:0:23.710144172 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:23.710144172 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:23.710144172 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:24.000000409 DEBUG (3): DV: distanceVectorTimer fired
+0:0:24.000000409 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:24.000000409 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:24.000000409 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:24.000000409 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:24.000000409 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:24.000000409 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:24.000000409 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:24.000000409 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:24.000000409 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:24.000000409 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:24.066437124 DEBUG (4): RECEIVED
+0:0:24.066437124 DEBUG (4): DV: advert from 3, seq number: 3
+0:0:24.066437124 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:24.066437124 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:24.066437124 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:24.066437124 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:24.066437124 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:24.066437124 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:24.140625543 DEBUG (4): DV: distanceVectorTimer fired
+0:0:24.140625543 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:24.140625543 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:24.140625543 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:24.140625543 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:24.140625543 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:24.147201902 DEBUG (4): RECEIVED
+0:0:24.147201902 DEBUG (4): DV: advert from 3, seq number: 3
+0:0:24.147201902 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:24.147201902 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:24.147201902 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:24.327621860 DEBUG (2): RECEIVED
+0:0:24.327621860 DEBUG (2): DV: advert from 3, seq number: 3
+0:0:24.327621860 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:24.327621860 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:24.327621860 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:24.327621860 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:24.327621860 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:24.327621860 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:24.427307644 DEBUG (3): RECEIVED
+0:0:24.427307644 DEBUG (3): DV: advert from 4, seq number: 3
+0:0:24.427307644 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:24.427307644 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:24.427307644 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:24.427307644 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:24.427307644 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:24.427307644 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:24.594070829 DEBUG (2): RECEIVED
+0:0:24.594070829 DEBUG (2): DV: advert from 3, seq number: 3
+0:0:24.594070829 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:24.594070829 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:24.594070829 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:24.611145505 DEBUG (3): RECEIVED
+0:0:24.611145505 DEBUG (3): DV: advert from 4, seq number: 3
+0:0:24.611145505 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:24.611145505 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:24.611145505 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:24.721679964 DEBUG (2): DV: distanceVectorTimer fired
+0:0:24.721679964 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:24.721679964 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:24.721679964 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:24.721679964 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:24.721679964 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:24.721679964 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:24.721679964 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:24.721679964 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:24.721679964 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:24.721679964 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:24.925003297 DEBUG (3): RECEIVED
+0:0:24.925003297 DEBUG (3): DV: advert from 2, seq number: 4
+0:0:24.925003297 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:24.925003297 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:24.925003297 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:24.925003297 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:24.925003297 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:24.925003297 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:25.023010480 DEBUG (3): RECEIVED
+0:0:25.023010480 DEBUG (3): DV: advert from 2, seq number: 4
+0:0:25.023010480 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:25.023010480 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:25.023010480 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:25.094421612 DEBUG (1): RECEIVED
+0:0:25.094421612 DEBUG (1): DV: advert from 2, seq number: 4
+0:0:25.094421612 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:25.094421612 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:25.094421612 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:25.094421612 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:25.094421612 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:25.094421612 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:25.150268813 DEBUG (1): RECEIVED
+0:0:25.150268813 DEBUG (1): DV: advert from 2, seq number: 4
+0:0:25.150268813 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:25.150268813 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:25.150268813 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:28.208007955 DEBUG (1): DV: distanceVectorTimer fired
+0:0:28.208007955 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:28.208007955 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:28.208007955 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:28.208007955 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:28.208007955 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:28.451660226 DEBUG (2): RECEIVED
+0:0:28.451660226 DEBUG (2): DV: advert from 1, seq number: 4
+0:0:28.451660226 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:28.451660226 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:28.451660226 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:28.451660226 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:28.451660226 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:28.451660226 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:28.505966282 DEBUG (2): RECEIVED
+0:0:28.505966282 DEBUG (2): DV: advert from 1, seq number: 4
+0:0:28.505966282 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:28.505966282 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:28.505966282 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:28.689453401 DEBUG (2): DV: distanceVectorTimer fired
+0:0:28.689453401 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:28.689453401 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:28.689453401 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:28.689453401 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:28.689453401 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:28.689453401 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:28.689453401 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:28.689453401 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:28.689453401 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:28.689453401 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:28.699920919 DEBUG (3): RECEIVED
+0:0:28.699920919 DEBUG (3): DV: advert from 2, seq number: 5
+0:0:28.699920919 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:28.699920919 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:28.699920919 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:28.699920919 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:28.699920919 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:28.699920919 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:28.716186790 DEBUG (3): RECEIVED
+0:0:28.716186790 DEBUG (3): DV: advert from 2, seq number: 5
+0:0:28.716186790 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:28.716186790 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:28.716186790 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:28.779297284 DEBUG (3): DV: distanceVectorTimer fired
+0:0:28.779297284 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:28.779297284 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:28.779297284 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:28.779297284 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:28.779297284 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:28.779297284 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:28.779297284 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:28.779297284 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:28.779297284 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:28.779297284 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:28.847946406 DEBUG (1): RECEIVED
+0:0:28.847946406 DEBUG (1): DV: advert from 2, seq number: 5
+0:0:28.847946406 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:28.847946406 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:28.847946406 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:28.847946406 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:28.847946406 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:28.847946406 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:28.926040993 DEBUG (4): RECEIVED
+0:0:28.926040993 DEBUG (4): DV: advert from 3, seq number: 4
+0:0:28.926040993 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:28.926040993 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:28.926040993 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:28.926040993 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:28.926040993 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:28.926040993 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:28.955078668 DEBUG (4): DV: distanceVectorTimer fired
+0:0:28.955078668 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:28.955078668 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:28.955078668 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:28.955078668 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:28.955078668 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:29.028137588 DEBUG (4): RECEIVED
+0:0:29.028137588 DEBUG (4): DV: advert from 3, seq number: 4
+0:0:29.028137588 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:29.028137588 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:29.028137588 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:29.085479957 DEBUG (1): RECEIVED
+0:0:29.085479957 DEBUG (1): DV: advert from 2, seq number: 5
+0:0:29.085479957 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:29.085479957 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:29.085479957 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:29.107285065 DEBUG (3): RECEIVED
+0:0:29.107285065 DEBUG (3): DV: advert from 4, seq number: 4
+0:0:29.107285065 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:29.107285065 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:29.107285065 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:29.107285065 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:29.107285065 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:29.107285065 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:29.306610516 DEBUG (2): RECEIVED
+0:0:29.306610516 DEBUG (2): DV: advert from 3, seq number: 4
+0:0:29.306610516 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:29.306610516 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:29.306610516 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:29.306610516 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:29.306610516 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:29.306610516 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:29.386032488 DEBUG (2): RECEIVED
+0:0:29.386032488 DEBUG (2): DV: advert from 3, seq number: 4
+0:0:29.386032488 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:29.386032488 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:29.386032488 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:32.657226839 DEBUG (2): DV: distanceVectorTimer fired
+0:0:32.657226839 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:32.657226839 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:32.657226839 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:32.657226839 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:32.657226839 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:32.657226839 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:32.657226839 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:32.657226839 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:32.657226839 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:32.657226839 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:32.755478177 DEBUG (3): RECEIVED
+0:0:32.755478177 DEBUG (3): DV: advert from 2, seq number: 6
+0:0:32.755478177 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:32.755478177 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:32.755478177 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:32.755478177 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:32.755478177 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:32.755478177 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:32.783752713 DEBUG (3): RECEIVED
+0:0:32.783752713 DEBUG (3): DV: advert from 2, seq number: 6
+0:0:32.783752713 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:32.783752713 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:32.783752713 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:32.870666724 DEBUG (1): RECEIVED
+0:0:32.870666724 DEBUG (1): DV: advert from 2, seq number: 6
+0:0:32.870666724 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:32.870666724 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:32.870666724 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:32.870666724 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:32.870666724 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:32.870666724 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:32.873047018 DEBUG (1): DV: distanceVectorTimer fired
+0:0:32.873047018 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:32.873047018 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:32.873047018 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:32.873047018 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:32.873047018 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:32.996048232 DEBUG (1): RECEIVED
+0:0:32.996048232 DEBUG (1): DV: advert from 2, seq number: 6
+0:0:32.996048232 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:32.996048232 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:32.996048232 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:33.029327528 DEBUG (2): RECEIVED
+0:0:33.029327528 DEBUG (2): DV: advert from 1, seq number: 5
+0:0:33.029327528 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:33.029327528 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:33.029327528 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:33.029327528 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:33.029327528 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:33.029327528 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:33.154068102 DEBUG (2): RECEIVED
+0:0:33.154068102 DEBUG (2): DV: advert from 1, seq number: 5
+0:0:33.154068102 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:33.154068102 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:33.154068102 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:33.558594159 DEBUG (3): DV: distanceVectorTimer fired
+0:0:33.558594159 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:33.558594159 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:33.558594159 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:33.558594159 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:33.558594159 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:33.558594159 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:33.558594159 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:33.558594159 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:33.558594159 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:33.558594159 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:33.689468769 DEBUG (4): RECEIVED
+0:0:33.689468769 DEBUG (4): DV: advert from 3, seq number: 5
+0:0:33.689468769 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:33.689468769 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:33.689468769 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:33.689468769 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:33.689468769 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:33.689468769 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:33.769531793 DEBUG (4): DV: distanceVectorTimer fired
+0:0:33.769531793 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:33.769531793 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:33.769531793 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:33.769531793 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:33.769531793 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:33.774551765 DEBUG (4): RECEIVED
+0:0:33.774551765 DEBUG (4): DV: advert from 3, seq number: 5
+0:0:33.774551765 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:33.774551765 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:33.774551765 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:33.792236840 DEBUG (3): RECEIVED
+0:0:33.792236840 DEBUG (3): DV: advert from 4, seq number: 5
+0:0:33.792236840 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:33.792236840 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:33.792236840 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:33.792236840 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:33.792236840 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:33.792236840 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:33.796997461 DEBUG (2): RECEIVED
+0:0:33.796997461 DEBUG (2): DV: advert from 3, seq number: 5
+0:0:33.796997461 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:33.796997461 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:33.796997461 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:33.796997461 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:33.796997461 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:33.796997461 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:34.002930206 DEBUG (3): RECEIVED
+0:0:34.002930206 DEBUG (3): DV: advert from 4, seq number: 5
+0:0:34.002930206 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:34.002930206 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:34.002930206 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:34.071503087 DEBUG (2): RECEIVED
+0:0:34.071503087 DEBUG (2): DV: advert from 3, seq number: 5
+0:0:34.071503087 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:34.071503087 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:34.071503087 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:36.625000276 DEBUG (2): DV: distanceVectorTimer fired
+0:0:36.625000276 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:36.625000276 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:36.625000276 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:36.625000276 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:36.625000276 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:36.625000276 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:36.625000276 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:36.625000276 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:36.625000276 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:36.625000276 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:36.663452415 DEBUG (3): RECEIVED
+0:0:36.663452415 DEBUG (3): DV: advert from 2, seq number: 7
+0:0:36.663452415 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:36.663452415 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:36.663452415 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:36.663452415 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:36.663452415 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:36.663452415 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:36.756424205 DEBUG (3): RECEIVED
+0:0:36.756424205 DEBUG (3): DV: advert from 2, seq number: 7
+0:0:36.756424205 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:36.756424205 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:36.756424205 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:36.898254619 DEBUG (1): RECEIVED
+0:0:36.898254619 DEBUG (1): DV: advert from 2, seq number: 7
+0:0:36.898254619 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:36.898254619 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:36.898254619 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:36.898254619 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:36.898254619 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:36.898254619 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:37.012436149 DEBUG (1): RECEIVED
+0:0:37.012436149 DEBUG (1): DV: advert from 2, seq number: 7
+0:0:37.012436149 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:37.012436149 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:37.012436149 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:37.538086080 DEBUG (1): DV: distanceVectorTimer fired
+0:0:37.538086080 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:37.538086080 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:37.538086080 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:37.538086080 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:37.538086080 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:37.612106454 DEBUG (2): RECEIVED
+0:0:37.612106454 DEBUG (2): DV: advert from 1, seq number: 6
+0:0:37.612106454 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:37.612106454 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:37.612106454 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:37.612106454 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:37.612106454 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:37.612106454 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:37.655151475 DEBUG (2): RECEIVED
+0:0:37.655151475 DEBUG (2): DV: advert from 1, seq number: 6
+0:0:37.655151475 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:37.655151475 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:37.655151475 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:38.337891034 DEBUG (3): DV: distanceVectorTimer fired
+0:0:38.337891034 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:38.337891034 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:38.337891034 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:38.337891034 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:38.337891034 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:38.337891034 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:38.337891034 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:38.337891034 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:38.337891034 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:38.337891034 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:38.580292149 DEBUG (4): RECEIVED
+0:0:38.580292149 DEBUG (4): DV: advert from 3, seq number: 6
+0:0:38.580292149 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:38.580292149 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:38.580292149 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:38.580292149 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:38.580292149 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:38.580292149 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:38.583984918 DEBUG (4): DV: distanceVectorTimer fired
+0:0:38.583984918 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:38.583984918 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:38.583984918 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:38.583984918 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:38.583984918 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:38.671555086 DEBUG (3): RECEIVED
+0:0:38.671555086 DEBUG (3): DV: advert from 4, seq number: 6
+0:0:38.671555086 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:38.671555086 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:38.671555086 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:38.671555086 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:38.671555086 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:38.671555086 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:38.688049698 DEBUG (4): RECEIVED
+0:0:38.688049698 DEBUG (4): DV: advert from 3, seq number: 6
+0:0:38.688049698 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:38.688049698 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:38.688049698 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:38.800980109 DEBUG (3): RECEIVED
+0:0:38.800980109 DEBUG (3): DV: advert from 4, seq number: 6
+0:0:38.800980109 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:38.800980109 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:38.800980109 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:38.888718053 DEBUG (2): RECEIVED
+0:0:38.888718053 DEBUG (2): DV: advert from 3, seq number: 6
+0:0:38.888718053 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:38.888718053 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:38.888718053 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:38.888718053 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:38.888718053 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:38.888718053 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:39.161484148 DEBUG (2): RECEIVED
+0:0:39.161484148 DEBUG (2): DV: advert from 3, seq number: 6
+0:0:39.161484148 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:39.161484148 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:39.161484148 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:40.592773714 DEBUG (2): DV: distanceVectorTimer fired
+0:0:40.592773714 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:40.592773714 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:40.592773714 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:40.592773714 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:40.592773714 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:40.592773714 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:40.592773714 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:40.592773714 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:40.592773714 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:40.592773714 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:40.635956050 DEBUG (3): RECEIVED
+0:0:40.635956050 DEBUG (3): DV: advert from 2, seq number: 8
+0:0:40.635956050 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:40.635956050 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:40.635956050 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:40.635956050 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:40.635956050 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:40.635956050 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:40.825882189 DEBUG (3): RECEIVED
+0:0:40.825882189 DEBUG (3): DV: advert from 2, seq number: 8
+0:0:40.825882189 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:40.825882189 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:40.825882189 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:41.002243292 DEBUG (1): RECEIVED
+0:0:41.002243292 DEBUG (1): DV: advert from 2, seq number: 8
+0:0:41.002243292 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:41.002243292 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:41.002243292 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:41.002243292 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:41.002243292 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:41.002243292 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:41.208709965 DEBUG (1): RECEIVED
+0:0:41.208709965 DEBUG (1): DV: advert from 2, seq number: 8
+0:0:41.208709965 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:41.208709965 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:41.208709965 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:42.203125143 DEBUG (1): DV: distanceVectorTimer fired
+0:0:42.203125143 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:42.203125143 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:42.203125143 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:42.203125143 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:42.203125143 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:42.275879005 DEBUG (2): RECEIVED
+0:0:42.275879005 DEBUG (2): DV: advert from 1, seq number: 7
+0:0:42.275879005 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:42.275879005 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:42.275879005 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:42.275879005 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:42.275879005 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:42.275879005 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:42.321273940 DEBUG (2): RECEIVED
+0:0:42.321273940 DEBUG (2): DV: advert from 1, seq number: 7
+0:0:42.321273940 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:42.321273940 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:42.321273940 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:43.117187909 DEBUG (3): DV: distanceVectorTimer fired
+0:0:43.117187909 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:43.117187909 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:43.117187909 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:43.117187909 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:43.117187909 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:43.117187909 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:43.117187909 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:43.117187909 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:43.117187909 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:43.117187909 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:43.290863435 DEBUG (4): RECEIVED
+0:0:43.290863435 DEBUG (4): DV: advert from 3, seq number: 7
+0:0:43.290863435 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:43.290863435 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:43.290863435 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:43.290863435 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:43.290863435 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:43.290863435 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:43.398438043 DEBUG (4): DV: distanceVectorTimer fired
+0:0:43.398438043 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:43.398438043 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:43.398438043 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:43.398438043 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:43.398438043 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:43.464539095 DEBUG (3): RECEIVED
+0:0:43.464539095 DEBUG (3): DV: advert from 4, seq number: 7
+0:0:43.464539095 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:43.464539095 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:43.464539095 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:43.464539095 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:43.464539095 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:43.464539095 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:43.547897707 DEBUG (4): RECEIVED
+0:0:43.547897707 DEBUG (4): DV: advert from 3, seq number: 7
+0:0:43.547897707 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:43.547897707 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:43.547897707 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:43.660538242 DEBUG (3): RECEIVED
+0:0:43.660538242 DEBUG (3): DV: advert from 4, seq number: 7
+0:0:43.660538242 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:43.660538242 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:43.660538242 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:43.799576209 DEBUG (2): RECEIVED
+0:0:43.799576209 DEBUG (2): DV: advert from 3, seq number: 7
+0:0:43.799576209 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:43.799576209 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:43.799576209 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:43.799576209 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:43.799576209 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:43.799576209 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:43.879623811 DEBUG (2): RECEIVED
+0:0:43.879623811 DEBUG (2): DV: advert from 3, seq number: 7
+0:0:43.879623811 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:43.879623811 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:43.879623811 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:44.560547151 DEBUG (2): DV: distanceVectorTimer fired
+0:0:44.560547151 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:44.560547151 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:44.560547151 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:44.560547151 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:44.560547151 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:44.560547151 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:44.560547151 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:44.560547151 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:44.560547151 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:44.560547151 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:44.737777982 DEBUG (3): RECEIVED
+0:0:44.737777982 DEBUG (3): DV: advert from 2, seq number: 9
+0:0:44.737777982 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:44.737777982 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:44.737777982 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:44.737777982 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:44.737777982 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:44.737777982 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:44.868545799 DEBUG (3): RECEIVED
+0:0:44.868545799 DEBUG (3): DV: advert from 2, seq number: 9
+0:0:44.868545799 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:44.868545799 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:44.868545799 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:45.015304802 DEBUG (1): RECEIVED
+0:0:45.015304802 DEBUG (1): DV: advert from 2, seq number: 9
+0:0:45.015304802 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:45.015304802 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:45.015304802 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:45.015304802 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:45.015304802 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:45.015304802 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:45.192154178 DEBUG (1): RECEIVED
+0:0:45.192154178 DEBUG (1): DV: advert from 2, seq number: 9
+0:0:45.192154178 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:45.192154178 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:45.192154178 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:46.868164205 DEBUG (1): DV: distanceVectorTimer fired
+0:0:46.868164205 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:46.868164205 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:46.868164205 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:46.868164205 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:46.868164205 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:46.876663323 DEBUG (2): RECEIVED
+0:0:46.876663323 DEBUG (2): DV: advert from 1, seq number: 8
+0:0:46.876663323 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:46.876663323 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:46.876663323 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:46.876663323 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:46.876663323 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:46.876663323 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:47.044174312 DEBUG (2): RECEIVED
+0:0:47.044174312 DEBUG (2): DV: advert from 1, seq number: 8
+0:0:47.044174312 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:47.044174312 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:47.044174312 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:47.896484784 DEBUG (3): DV: distanceVectorTimer fired
+0:0:47.896484784 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:47.896484784 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:47.896484784 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:47.896484784 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:47.896484784 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:47.896484784 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:47.896484784 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:47.896484784 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:47.896484784 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:47.896484784 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:48.136474985 DEBUG (4): RECEIVED
+0:0:48.136474985 DEBUG (4): DV: advert from 3, seq number: 8
+0:0:48.136474985 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:48.136474985 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:48.136474985 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:48.136474985 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:48.136474985 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:48.136474985 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:48.198044198 DEBUG (4): RECEIVED
+0:0:48.198044198 DEBUG (4): DV: advert from 3, seq number: 8
+0:0:48.198044198 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:48.198044198 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:48.198044198 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:48.213867730 DEBUG (4): DV: distanceVectorTimer fired
+0:0:48.213867730 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:48.213867730 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:48.213867730 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:48.213867730 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:48.213867730 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:48.342682265 DEBUG (2): RECEIVED
+0:0:48.342682265 DEBUG (2): DV: advert from 3, seq number: 8
+0:0:48.342682265 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:48.342682265 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:48.342682265 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:48.342682265 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:48.342682265 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:48.342682265 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:48.403335974 DEBUG (2): RECEIVED
+0:0:48.403335974 DEBUG (2): DV: advert from 3, seq number: 8
+0:0:48.403335974 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:48.403335974 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:48.403335974 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:48.430603541 DEBUG (3): RECEIVED
+0:0:48.430603541 DEBUG (3): DV: advert from 4, seq number: 8
+0:0:48.430603541 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:48.430603541 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:48.430603541 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:48.430603541 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:48.430603541 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:48.430603541 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:48.528320589 DEBUG (2): DV: distanceVectorTimer fired
+0:0:48.528320589 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:48.528320589 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:48.528320589 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:48.528320589 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:48.528320589 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:48.528320589 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:48.528320589 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:48.528320589 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:48.528320589 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:48.528320589 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:48.592346730 DEBUG (3): RECEIVED
+0:0:48.592346730 DEBUG (3): DV: advert from 4, seq number: 8
+0:0:48.592346730 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:48.592346730 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:48.592346730 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:48.798309547 DEBUG (3): RECEIVED
+0:0:48.798309547 DEBUG (3): DV: advert from 2, seq number: 10
+0:0:48.798309547 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:48.798309547 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:48.798309547 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:48.798309547 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:48.798309547 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:48.798309547 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:48.882995834 DEBUG (3): RECEIVED
+0:0:48.882995834 DEBUG (3): DV: advert from 2, seq number: 10
+0:0:48.882995834 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:48.882995834 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:48.882995834 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:49.122726666 DEBUG (1): RECEIVED
+0:0:49.122726666 DEBUG (1): DV: advert from 2, seq number: 10
+0:0:49.122726666 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:49.122726666 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:49.122726666 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:49.122726666 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:49.122726666 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:49.122726666 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:49.310562363 DEBUG (1): RECEIVED
+0:0:49.310562363 DEBUG (1): DV: advert from 2, seq number: 10
+0:0:49.310562363 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:49.310562363 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:49.310562363 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:51.533203268 DEBUG (1): DV: distanceVectorTimer fired
+0:0:51.533203268 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:51.533203268 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:51.533203268 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:51.533203268 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:51.533203268 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:51.565353496 DEBUG (2): RECEIVED
+0:0:51.565353496 DEBUG (2): DV: advert from 1, seq number: 9
+0:0:51.565353496 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:51.565353496 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:51.565353496 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:51.565353496 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:51.565353496 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:51.565353496 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:51.765548780 DEBUG (2): RECEIVED
+0:0:51.765548780 DEBUG (2): DV: advert from 1, seq number: 9
+0:0:51.765548780 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:51.765548780 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:51.765548780 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:52.496094026 DEBUG (2): DV: distanceVectorTimer fired
+0:0:52.496094026 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:52.496094026 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:52.496094026 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:52.496094026 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:52.496094026 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:52.496094026 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:52.496094026 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:52.496094026 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:52.496094026 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:52.496094026 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:52.675781659 DEBUG (3): DV: distanceVectorTimer fired
+0:0:52.675781659 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:52.675781659 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:52.675781659 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:52.675781659 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:52.675781659 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:52.675781659 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:52.675781659 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:52.675781659 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:52.675781659 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:52.675781659 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:52.747314721 DEBUG (3): RECEIVED
+0:0:52.747314721 DEBUG (3): DV: advert from 2, seq number: 11
+0:0:52.747314721 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:52.747314721 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:52.747314721 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:52.747314721 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:52.747314721 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:52.747314721 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:52.840561300 DEBUG (4): RECEIVED
+0:0:52.840561300 DEBUG (4): DV: advert from 3, seq number: 9
+0:0:52.840561300 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:52.840561300 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:52.840561300 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:52.840561300 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:52.840561300 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:52.840561300 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:52.983749657 DEBUG (3): RECEIVED
+0:0:52.983749657 DEBUG (3): DV: advert from 2, seq number: 11
+0:0:52.983749657 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:52.983749657 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:52.983749657 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:53.027344293 DEBUG (4): DV: distanceVectorTimer fired
+0:0:53.027344293 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:53.027344293 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:53.027344293 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:53.027344293 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:53.027344293 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:53.029022587 DEBUG (4): RECEIVED
+0:0:53.029022587 DEBUG (4): DV: advert from 3, seq number: 9
+0:0:53.029022587 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:53.029022587 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:53.029022587 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:53.045517372 DEBUG (2): RECEIVED
+0:0:53.045517372 DEBUG (2): DV: advert from 3, seq number: 9
+0:0:53.045517372 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:53.045517372 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:53.045517372 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:53.045517372 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:53.045517372 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:53.045517372 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:53.053451919 DEBUG (2): RECEIVED
+0:0:53.053451919 DEBUG (2): DV: advert from 3, seq number: 9
+0:0:53.053451919 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:53.053451919 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:53.053451919 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:53.224029808 DEBUG (1): RECEIVED
+0:0:53.224029808 DEBUG (1): DV: advert from 2, seq number: 11
+0:0:53.224029808 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:53.224029808 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:53.224029808 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:53.224029808 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:53.224029808 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:53.224029808 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:53.276138548 DEBUG (1): RECEIVED
+0:0:53.276138548 DEBUG (1): DV: advert from 2, seq number: 11
+0:0:53.276138548 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:53.276138548 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:53.276138548 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:53.286789432 DEBUG (3): RECEIVED
+0:0:53.286789432 DEBUG (3): DV: advert from 4, seq number: 9
+0:0:53.286789432 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:53.286789432 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:53.286789432 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:53.286789432 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:53.286789432 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:53.286789432 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:53.353073630 DEBUG (3): RECEIVED
+0:0:53.353073630 DEBUG (3): DV: advert from 4, seq number: 9
+0:0:53.353073630 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:53.353073630 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:53.353073630 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:0:56.198242330 DEBUG (1): DV: distanceVectorTimer fired
+0:0:56.198242330 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:0:56.198242330 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:56.198242330 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:0:56.198242330 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:56.198242330 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:56.458130001 DEBUG (2): RECEIVED
+0:0:56.458130001 DEBUG (2): DV: advert from 1, seq number: 10
+0:0:56.458130001 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:56.458130001 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:56.458130001 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:0:56.458130001 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:56.458130001 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:0:56.458130001 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:56.463867464 DEBUG (2): DV: distanceVectorTimer fired
+0:0:56.463867464 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:0:56.463867464 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:56.463867464 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:0:56.463867464 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:0:56.463867464 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:56.463867464 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:0:56.463867464 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:0:56.463867464 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:0:56.463867464 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:0:56.463867464 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:0:56.547241444 DEBUG (3): RECEIVED
+0:0:56.547241444 DEBUG (3): DV: advert from 2, seq number: 12
+0:0:56.547241444 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:56.547241444 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:56.547241444 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:0:56.547241444 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:56.547241444 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:0:56.547241444 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:56.656677490 DEBUG (3): RECEIVED
+0:0:56.656677490 DEBUG (3): DV: advert from 2, seq number: 12
+0:0:56.656677490 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:56.656677490 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:56.656677490 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:56.711609024 DEBUG (2): RECEIVED
+0:0:56.711609024 DEBUG (2): DV: advert from 1, seq number: 10
+0:0:56.711609024 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:0:56.711609024 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:56.711609024 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:0:56.900253566 DEBUG (1): RECEIVED
+0:0:56.900253566 DEBUG (1): DV: advert from 2, seq number: 12
+0:0:56.900253566 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:56.900253566 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:56.900253566 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:0:56.900253566 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:0:56.900253566 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:0:56.900253566 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:0:57.033172831 DEBUG (1): RECEIVED
+0:0:57.033172831 DEBUG (1): DV: advert from 2, seq number: 12
+0:0:57.033172831 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:0:57.033172831 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:57.033172831 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:0:57.455078534 DEBUG (3): DV: distanceVectorTimer fired
+0:0:57.455078534 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:0:57.455078534 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:0:57.455078534 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:0:57.455078534 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:0:57.455078534 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:0:57.455078534 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:0:57.455078534 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:0:57.455078534 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:0:57.455078534 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:57.455078534 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:0:57.639267361 DEBUG (4): RECEIVED
+0:0:57.639267361 DEBUG (4): DV: advert from 3, seq number: 10
+0:0:57.639267361 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:57.639267361 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:57.639267361 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:0:57.639267361 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:0:57.639267361 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:0:57.639267361 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:0:57.771057505 DEBUG (4): RECEIVED
+0:0:57.771057505 DEBUG (4): DV: advert from 3, seq number: 10
+0:0:57.771057505 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:57.771057505 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:57.771057505 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:57.841797418 DEBUG (4): DV: distanceVectorTimer fired
+0:0:57.841797418 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:0:57.841797418 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:0:57.841797418 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:0:57.841797418 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:0:57.841797418 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:0:57.902893426 DEBUG (2): RECEIVED
+0:0:57.902893426 DEBUG (2): DV: advert from 3, seq number: 10
+0:0:57.902893426 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:57.902893426 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:57.902893426 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:0:57.902893426 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:0:57.902893426 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:0:57.902893426 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:0:58.009323641 DEBUG (3): RECEIVED
+0:0:58.009323641 DEBUG (3): DV: advert from 4, seq number: 10
+0:0:58.009323641 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:58.009323641 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:58.009323641 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:0:58.009323641 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:0:58.009323641 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:0:58.009323641 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:0:58.080368397 DEBUG (2): RECEIVED
+0:0:58.080368397 DEBUG (2): DV: advert from 3, seq number: 10
+0:0:58.080368397 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:0:58.080368397 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:0:58.080368397 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:0:58.232925942 DEBUG (3): RECEIVED
+0:0:58.232925942 DEBUG (3): DV: advert from 4, seq number: 10
+0:0:58.232925942 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:0:58.232925942 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:0:58.232925942 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:0.431640901 DEBUG (2): DV: distanceVectorTimer fired
+0:1:0.431640901 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:0.431640901 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:0.431640901 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:0.431640901 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:0.431640901 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:0.431640901 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:0.431640901 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:0.431640901 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:0.431640901 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:0.431640901 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:0.709244019 DEBUG (3): RECEIVED
+0:1:0.709244019 DEBUG (3): DV: advert from 2, seq number: 13
+0:1:0.709244019 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:0.709244019 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:0.709244019 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:0.709244019 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:0.709244019 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:0.709244019 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:0.855484238 DEBUG (3): RECEIVED
+0:1:0.855484238 DEBUG (3): DV: advert from 2, seq number: 13
+0:1:0.855484238 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:0.855484238 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:0.855484238 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:0.863281393 DEBUG (1): DV: distanceVectorTimer fired
+0:1:0.863281393 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:0.863281393 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:0.863281393 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:0.863281393 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:0.863281393 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:1.062896816 DEBUG (2): RECEIVED
+0:1:1.062896816 DEBUG (2): DV: advert from 1, seq number: 11
+0:1:1.062896816 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:1.062896816 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:1.062896816 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:1.062896816 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:1.062896816 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:1.062896816 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:1.067199838 DEBUG (2): RECEIVED
+0:1:1.067199838 DEBUG (2): DV: advert from 1, seq number: 11
+0:1:1.067199838 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:1.067199838 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:1.067199838 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:1.109756719 DEBUG (1): RECEIVED
+0:1:1.109756719 DEBUG (1): DV: advert from 2, seq number: 13
+0:1:1.109756719 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:1.109756719 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:1.109756719 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:1.109756719 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:1.109756719 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:1.109756719 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:1.298889400 DEBUG (1): RECEIVED
+0:1:1.298889400 DEBUG (1): DV: advert from 2, seq number: 13
+0:1:1.298889400 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:1.298889400 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:1.298889400 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:2.234375409 DEBUG (3): DV: distanceVectorTimer fired
+0:1:2.234375409 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:2.234375409 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:2.234375409 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:2.234375409 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:2.234375409 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:2.234375409 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:2.234375409 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:2.234375409 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:2.234375409 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:2.234375409 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:2.284943025 DEBUG (4): RECEIVED
+0:1:2.284943025 DEBUG (4): DV: advert from 3, seq number: 11
+0:1:2.284943025 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:2.284943025 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:2.284943025 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:2.284943025 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:2.284943025 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:2.284943025 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:2.329101919 DEBUG (4): RECEIVED
+0:1:2.329101919 DEBUG (4): DV: advert from 3, seq number: 11
+0:1:2.329101919 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:2.329101919 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:2.329101919 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:2.656250543 DEBUG (4): DV: distanceVectorTimer fired
+0:1:2.656250543 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:2.656250543 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:2.656250543 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:2.656250543 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:2.656250543 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:2.659698886 DEBUG (2): RECEIVED
+0:1:2.659698886 DEBUG (2): DV: advert from 3, seq number: 11
+0:1:2.659698886 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:2.659698886 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:2.659698886 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:2.840042615 DEBUG (3): RECEIVED
+0:1:2.840042615 DEBUG (3): DV: advert from 4, seq number: 11
+0:1:2.840042615 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:2.840042615 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:2.840042615 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:2.840042615 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:2.840042615 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:2.840042615 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:3.109131391 DEBUG (3): RECEIVED
+0:1:3.109131391 DEBUG (3): DV: advert from 4, seq number: 11
+0:1:3.109131391 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:3.109131391 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:3.109131391 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:4.399414339 DEBUG (2): DV: distanceVectorTimer fired
+0:1:4.399414339 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:4.399414339 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:4.399414339 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:4.399414339 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:4.399414339 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:4.399414339 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:4.399414339 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:4.399414339 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:4.399414339 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:4.399414339 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:4.639724994 DEBUG (3): RECEIVED
+0:1:4.639724994 DEBUG (3): DV: advert from 2, seq number: 14
+0:1:4.639724994 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:4.639724994 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:4.639724994 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:4.639724994 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:4.639724994 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:4.639724994 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:4.919220210 DEBUG (3): RECEIVED
+0:1:4.919220210 DEBUG (3): DV: advert from 2, seq number: 14
+0:1:4.919220210 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:4.919220210 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:4.919220210 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:4.980835228 DEBUG (1): RECEIVED
+0:1:4.980835228 DEBUG (1): DV: advert from 2, seq number: 14
+0:1:4.980835228 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:4.980835228 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:4.980835228 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:4.980835228 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:4.980835228 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:4.980835228 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:5.264404527 DEBUG (1): RECEIVED
+0:1:5.264404527 DEBUG (1): DV: advert from 2, seq number: 14
+0:1:5.264404527 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:5.264404527 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:5.264404527 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:5.528320455 DEBUG (1): DV: distanceVectorTimer fired
+0:1:5.528320455 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:5.528320455 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:5.528320455 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:5.528320455 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:5.528320455 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:5.765075777 DEBUG (2): RECEIVED
+0:1:5.765075777 DEBUG (2): DV: advert from 1, seq number: 12
+0:1:5.765075777 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:5.765075777 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:5.765075777 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:5.765075777 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:5.765075777 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:5.765075777 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:5.991073705 DEBUG (2): RECEIVED
+0:1:5.991073705 DEBUG (2): DV: advert from 1, seq number: 12
+0:1:5.991073705 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:5.991073705 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:5.991073705 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:7.013672284 DEBUG (3): DV: distanceVectorTimer fired
+0:1:7.013672284 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:7.013672284 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:7.013672284 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:7.013672284 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:7.013672284 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:7.013672284 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:7.013672284 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:7.013672284 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:7.013672284 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:7.013672284 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:7.312439333 DEBUG (4): RECEIVED
+0:1:7.312439333 DEBUG (4): DV: advert from 3, seq number: 12
+0:1:7.312439333 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:7.312439333 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:7.312439333 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:7.312439333 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:7.312439333 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:7.312439333 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:7.470703668 DEBUG (4): DV: distanceVectorTimer fired
+0:1:7.470703668 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:7.470703668 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:7.470703668 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:7.470703668 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:7.470703668 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:7.558426301 DEBUG (4): RECEIVED
+0:1:7.558426301 DEBUG (4): DV: advert from 3, seq number: 12
+0:1:7.558426301 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:7.558426301 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:7.558426301 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:7.769302749 DEBUG (2): RECEIVED
+0:1:7.769302749 DEBUG (2): DV: advert from 3, seq number: 12
+0:1:7.769302749 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:7.769302749 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:7.769302749 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:7.769302749 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:7.769302749 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:7.769302749 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:7.889832043 DEBUG (3): RECEIVED
+0:1:7.889832043 DEBUG (3): DV: advert from 4, seq number: 12
+0:1:7.889832043 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:7.889832043 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:7.889832043 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:8.037903207 DEBUG (2): RECEIVED
+0:1:8.037903207 DEBUG (2): DV: advert from 3, seq number: 12
+0:1:8.037903207 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:8.037903207 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:8.037903207 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:8.367187776 DEBUG (2): DV: distanceVectorTimer fired
+0:1:8.367187776 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:8.367187776 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:8.367187776 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:8.367187776 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:8.367187776 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:8.367187776 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:8.367187776 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:8.367187776 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:8.367187776 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:8.367187776 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:8.519073758 DEBUG (3): RECEIVED
+0:1:8.519073758 DEBUG (3): DV: advert from 2, seq number: 15
+0:1:8.519073758 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:8.519073758 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:8.519073758 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:8.519073758 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:8.519073758 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:8.519073758 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:8.757202381 DEBUG (3): RECEIVED
+0:1:8.757202381 DEBUG (3): DV: advert from 2, seq number: 15
+0:1:8.757202381 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:8.757202381 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:8.757202381 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:8.862716907 DEBUG (1): RECEIVED
+0:1:8.862716907 DEBUG (1): DV: advert from 2, seq number: 15
+0:1:8.862716907 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:8.862716907 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:8.862716907 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:8.862716907 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:8.862716907 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:8.862716907 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:9.066849021 DEBUG (1): RECEIVED
+0:1:9.066849021 DEBUG (1): DV: advert from 2, seq number: 15
+0:1:9.066849021 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:9.066849021 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:9.066849021 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:10.193359518 DEBUG (1): DV: distanceVectorTimer fired
+0:1:10.193359518 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:10.193359518 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:10.193359518 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:10.193359518 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:10.193359518 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:10.376403930 DEBUG (2): RECEIVED
+0:1:10.376403930 DEBUG (2): DV: advert from 1, seq number: 13
+0:1:10.376403930 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:10.376403930 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:10.376403930 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:10.376403930 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:10.376403930 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:10.376403930 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:10.535537842 DEBUG (2): RECEIVED
+0:1:10.535537842 DEBUG (2): DV: advert from 1, seq number: 13
+0:1:10.535537842 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:10.535537842 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:10.535537842 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:11.792969159 DEBUG (3): DV: distanceVectorTimer fired
+0:1:11.792969159 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:11.792969159 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:11.792969159 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:11.792969159 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:11.792969159 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:11.792969159 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:11.792969159 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:11.792969159 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:11.792969159 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:11.792969159 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:11.820480748 DEBUG (4): RECEIVED
+0:1:11.820480748 DEBUG (4): DV: advert from 3, seq number: 13
+0:1:11.820480748 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:11.820480748 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:11.820480748 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:11.820480748 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:11.820480748 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:11.820480748 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:12.079086666 DEBUG (4): RECEIVED
+0:1:12.079086666 DEBUG (4): DV: advert from 3, seq number: 13
+0:1:12.079086666 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:12.079086666 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:12.079086666 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:12.170639402 DEBUG (2): RECEIVED
+0:1:12.170639402 DEBUG (2): DV: advert from 3, seq number: 13
+0:1:12.170639402 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:12.170639402 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:12.170639402 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:12.170639402 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:12.170639402 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:12.170639402 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:12.285156793 DEBUG (4): DV: distanceVectorTimer fired
+0:1:12.285156793 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:12.285156793 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:12.285156793 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:12.285156793 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:12.285156793 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:12.334961214 DEBUG (2): DV: distanceVectorTimer fired
+0:1:12.334961214 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:12.334961214 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:12.334961214 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:12.334961214 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:12.334961214 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:12.334961214 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:12.334961214 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:12.334961214 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:12.334961214 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:12.334961214 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:12.386444467 DEBUG (2): RECEIVED
+0:1:12.386444467 DEBUG (2): DV: advert from 3, seq number: 13
+0:1:12.386444467 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:12.386444467 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:12.386444467 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:12.492584739 DEBUG (3): RECEIVED
+0:1:12.492584739 DEBUG (3): DV: advert from 4, seq number: 13
+0:1:12.492584739 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:12.492584739 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:12.492584739 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:12.492584739 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:12.492584739 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:12.492584739 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:12.494369769 DEBUG (3): RECEIVED
+0:1:12.494369769 DEBUG (3): DV: advert from 2, seq number: 16
+0:1:12.494369769 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:12.494369769 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:12.494369769 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:12.494369769 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:12.494369769 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:12.494369769 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:12.634079485 DEBUG (3): RECEIVED
+0:1:12.634079485 DEBUG (3): DV: advert from 4, seq number: 13
+0:1:12.634079485 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:12.634079485 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:12.634079485 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:12.663147247 DEBUG (3): RECEIVED
+0:1:12.663147247 DEBUG (3): DV: advert from 2, seq number: 16
+0:1:12.663147247 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:12.663147247 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:12.663147247 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:12.755707046 DEBUG (1): RECEIVED
+0:1:12.755707046 DEBUG (1): DV: advert from 2, seq number: 16
+0:1:12.755707046 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:12.755707046 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:12.755707046 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:12.755707046 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:12.755707046 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:12.755707046 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:12.990585566 DEBUG (1): RECEIVED
+0:1:12.990585566 DEBUG (1): DV: advert from 2, seq number: 16
+0:1:12.990585566 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:12.990585566 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:12.990585566 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:14.858398580 DEBUG (1): DV: distanceVectorTimer fired
+0:1:14.858398580 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:14.858398580 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:14.858398580 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:14.858398580 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:14.858398580 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:15.119125456 DEBUG (2): RECEIVED
+0:1:15.119125456 DEBUG (2): DV: advert from 1, seq number: 14
+0:1:15.119125456 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:15.119125456 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:15.119125456 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:15.119125456 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:15.119125456 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:15.119125456 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:15.164001595 DEBUG (2): RECEIVED
+0:1:15.164001595 DEBUG (2): DV: advert from 1, seq number: 14
+0:1:15.164001595 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:15.164001595 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:15.164001595 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:16.302734651 DEBUG (2): DV: distanceVectorTimer fired
+0:1:16.302734651 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:16.302734651 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:16.302734651 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:16.302734651 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:16.302734651 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:16.302734651 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:16.302734651 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:16.302734651 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:16.302734651 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:16.302734651 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:16.447448959 DEBUG (3): RECEIVED
+0:1:16.447448959 DEBUG (3): DV: advert from 2, seq number: 17
+0:1:16.447448959 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:16.447448959 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:16.447448959 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:16.447448959 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:16.447448959 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:16.447448959 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:16.479309307 DEBUG (3): RECEIVED
+0:1:16.479309307 DEBUG (3): DV: advert from 2, seq number: 17
+0:1:16.479309307 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:16.479309307 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:16.479309307 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:16.565490951 DEBUG (1): RECEIVED
+0:1:16.565490951 DEBUG (1): DV: advert from 2, seq number: 17
+0:1:16.565490951 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:16.565490951 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:16.565490951 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:16.565490951 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:16.565490951 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:16.565490951 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:16.572266034 DEBUG (3): DV: distanceVectorTimer fired
+0:1:16.572266034 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:16.572266034 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:16.572266034 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:16.572266034 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:16.572266034 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:16.572266034 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:16.572266034 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:16.572266034 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:16.572266034 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:16.572266034 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:16.662582757 DEBUG (4): RECEIVED
+0:1:16.662582757 DEBUG (4): DV: advert from 3, seq number: 14
+0:1:16.662582757 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:16.662582757 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:16.662582757 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:16.662582757 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:16.662582757 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:16.662582757 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:16.689041386 DEBUG (1): RECEIVED
+0:1:16.689041386 DEBUG (1): DV: advert from 2, seq number: 17
+0:1:16.689041386 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:16.689041386 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:16.689041386 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:16.870102291 DEBUG (4): RECEIVED
+0:1:16.870102291 DEBUG (4): DV: advert from 3, seq number: 14
+0:1:16.870102291 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:16.870102291 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:16.870102291 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:16.960190226 DEBUG (2): RECEIVED
+0:1:16.960190226 DEBUG (2): DV: advert from 3, seq number: 14
+0:1:16.960190226 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:16.960190226 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:16.960190226 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:16.960190226 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:16.960190226 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:16.960190226 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:17.099609918 DEBUG (4): DV: distanceVectorTimer fired
+0:1:17.099609918 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:17.099609918 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:17.099609918 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:17.099609918 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:17.099609918 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:17.103775414 DEBUG (2): RECEIVED
+0:1:17.103775414 DEBUG (2): DV: advert from 3, seq number: 14
+0:1:17.103775414 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:17.103775414 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:17.103775414 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:17.279922983 DEBUG (3): RECEIVED
+0:1:17.279922983 DEBUG (3): DV: advert from 4, seq number: 14
+0:1:17.279922983 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:17.279922983 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:17.279922983 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:17.279922983 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:17.279922983 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:17.279922983 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:17.290344744 DEBUG (3): RECEIVED
+0:1:17.290344744 DEBUG (3): DV: advert from 4, seq number: 14
+0:1:17.290344744 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:17.290344744 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:17.290344744 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:19.523437643 DEBUG (1): DV: distanceVectorTimer fired
+0:1:19.523437643 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:19.523437643 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:19.523437643 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:19.523437643 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:19.523437643 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:19.728576750 DEBUG (2): RECEIVED
+0:1:19.728576750 DEBUG (2): DV: advert from 1, seq number: 15
+0:1:19.728576750 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:19.728576750 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:19.728576750 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:19.728576750 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:19.728576750 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:19.728576750 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:19.963302729 DEBUG (2): RECEIVED
+0:1:19.963302729 DEBUG (2): DV: advert from 1, seq number: 15
+0:1:19.963302729 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:19.963302729 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:19.963302729 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:20.270508089 DEBUG (2): DV: distanceVectorTimer fired
+0:1:20.270508089 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:20.270508089 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:20.270508089 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:20.270508089 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:20.270508089 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:20.270508089 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:20.270508089 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:20.270508089 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:20.270508089 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:20.270508089 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:20.505386607 DEBUG (3): RECEIVED
+0:1:20.505386607 DEBUG (3): DV: advert from 2, seq number: 18
+0:1:20.505386607 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:20.505386607 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:20.505386607 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:20.505386607 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:20.505386607 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:20.505386607 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:20.758941850 DEBUG (3): RECEIVED
+0:1:20.758941850 DEBUG (3): DV: advert from 2, seq number: 18
+0:1:20.758941850 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:20.758941850 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:20.758941850 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:20.774902610 DEBUG (1): RECEIVED
+0:1:20.774902610 DEBUG (1): DV: advert from 2, seq number: 18
+0:1:20.774902610 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:20.774902610 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:20.774902610 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:20.774902610 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:20.774902610 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:20.774902610 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:21.017166364 DEBUG (1): RECEIVED
+0:1:21.017166364 DEBUG (1): DV: advert from 2, seq number: 18
+0:1:21.017166364 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:21.017166364 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:21.017166364 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:21.351562909 DEBUG (3): DV: distanceVectorTimer fired
+0:1:21.351562909 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:21.351562909 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:21.351562909 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:21.351562909 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:21.351562909 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:21.351562909 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:21.351562909 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:21.351562909 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:21.351562909 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:21.351562909 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:21.593963996 DEBUG (4): RECEIVED
+0:1:21.593963996 DEBUG (4): DV: advert from 3, seq number: 15
+0:1:21.593963996 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:21.593963996 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:21.593963996 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:21.593963996 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:21.593963996 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:21.593963996 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:21.847885499 DEBUG (4): RECEIVED
+0:1:21.847885499 DEBUG (4): DV: advert from 3, seq number: 15
+0:1:21.847885499 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:21.847885499 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:21.847885499 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:21.914063043 DEBUG (4): DV: distanceVectorTimer fired
+0:1:21.914063043 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:21.914063043 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:21.914063043 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:21.914063043 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:21.914063043 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:22.107544324 DEBUG (2): RECEIVED
+0:1:22.107544324 DEBUG (2): DV: advert from 3, seq number: 15
+0:1:22.107544324 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:22.107544324 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:22.107544324 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:22.107544324 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:22.107544324 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:22.107544324 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:22.180069480 DEBUG (3): RECEIVED
+0:1:22.180069480 DEBUG (3): DV: advert from 4, seq number: 15
+0:1:22.180069480 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:22.180069480 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:22.180069480 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:22.180069480 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:22.180069480 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:22.180069480 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:22.211517821 DEBUG (3): RECEIVED
+0:1:22.211517821 DEBUG (3): DV: advert from 4, seq number: 15
+0:1:22.211517821 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:22.211517821 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:22.211517821 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:22.249390049 DEBUG (2): RECEIVED
+0:1:22.249390049 DEBUG (2): DV: advert from 3, seq number: 15
+0:1:22.249390049 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:22.249390049 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:22.249390049 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:24.188476705 DEBUG (1): DV: distanceVectorTimer fired
+0:1:24.188476705 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:24.188476705 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:24.188476705 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:24.188476705 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:24.188476705 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:24.215210055 DEBUG (2): RECEIVED
+0:1:24.215210055 DEBUG (2): DV: advert from 1, seq number: 16
+0:1:24.215210055 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:24.215210055 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:24.215210055 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:24.215210055 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:24.215210055 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:24.215210055 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:24.238281526 DEBUG (2): DV: distanceVectorTimer fired
+0:1:24.238281526 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:24.238281526 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:24.238281526 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:24.238281526 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:24.238281526 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:24.238281526 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:24.238281526 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:24.238281526 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:24.238281526 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:24.238281526 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:24.258774044 DEBUG (3): RECEIVED
+0:1:24.258774044 DEBUG (3): DV: advert from 2, seq number: 19
+0:1:24.258774044 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:24.258774044 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:24.258774044 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:24.258774044 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:24.258774044 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:24.258774044 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:24.486801280 DEBUG (2): RECEIVED
+0:1:24.486801280 DEBUG (2): DV: advert from 1, seq number: 16
+0:1:24.486801280 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:24.486801280 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:24.486801280 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:24.546661619 DEBUG (3): RECEIVED
+0:1:24.546661619 DEBUG (3): DV: advert from 2, seq number: 19
+0:1:24.546661619 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:24.546661619 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:24.546661619 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:24.634613250 DEBUG (1): RECEIVED
+0:1:24.634613250 DEBUG (1): DV: advert from 2, seq number: 19
+0:1:24.634613250 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:24.634613250 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:24.634613250 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:24.634613250 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:24.634613250 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:24.634613250 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:24.862747436 DEBUG (1): RECEIVED
+0:1:24.862747436 DEBUG (1): DV: advert from 2, seq number: 19
+0:1:24.862747436 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:24.862747436 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:24.862747436 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:26.130859784 DEBUG (3): DV: distanceVectorTimer fired
+0:1:26.130859784 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:26.130859784 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:26.130859784 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:26.130859784 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:26.130859784 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:26.130859784 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:26.130859784 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:26.130859784 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:26.130859784 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:26.130859784 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:26.183914522 DEBUG (4): RECEIVED
+0:1:26.183914522 DEBUG (4): DV: advert from 3, seq number: 16
+0:1:26.183914522 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:26.183914522 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:26.183914522 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:26.183914522 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:26.183914522 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:26.183914522 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:26.251861947 DEBUG (4): RECEIVED
+0:1:26.251861947 DEBUG (4): DV: advert from 3, seq number: 16
+0:1:26.251861947 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:26.251861947 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:26.251861947 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:26.406570812 DEBUG (2): RECEIVED
+0:1:26.406570812 DEBUG (2): DV: advert from 3, seq number: 16
+0:1:26.406570812 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:26.406570812 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:26.406570812 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:26.406570812 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:26.406570812 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:26.406570812 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:26.648605737 DEBUG (2): RECEIVED
+0:1:26.648605737 DEBUG (2): DV: advert from 3, seq number: 16
+0:1:26.648605737 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:26.648605737 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:26.648605737 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:26.728516168 DEBUG (4): DV: distanceVectorTimer fired
+0:1:26.728516168 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:26.728516168 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:26.728516168 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:26.728516168 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:26.728516168 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:26.955658474 DEBUG (3): RECEIVED
+0:1:26.955658474 DEBUG (3): DV: advert from 4, seq number: 16
+0:1:26.955658474 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:26.955658474 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:26.955658474 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:26.955658474 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:26.955658474 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:26.955658474 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:27.242004897 DEBUG (3): RECEIVED
+0:1:27.242004897 DEBUG (3): DV: advert from 4, seq number: 16
+0:1:27.242004897 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:27.242004897 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:27.242004897 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:28.206054964 DEBUG (2): DV: distanceVectorTimer fired
+0:1:28.206054964 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:28.206054964 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:28.206054964 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:28.206054964 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:28.206054964 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:28.206054964 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:28.206054964 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:28.206054964 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:28.206054964 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:28.206054964 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:28.218521343 DEBUG (3): RECEIVED
+0:1:28.218521343 DEBUG (3): DV: advert from 2, seq number: 20
+0:1:28.218521343 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:28.218521343 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:28.218521343 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:28.218521343 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:28.218521343 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:28.218521343 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:28.239944683 DEBUG (3): RECEIVED
+0:1:28.239944683 DEBUG (3): DV: advert from 2, seq number: 20
+0:1:28.239944683 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:28.239944683 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:28.239944683 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:28.461975361 DEBUG (1): RECEIVED
+0:1:28.461975361 DEBUG (1): DV: advert from 2, seq number: 20
+0:1:28.461975361 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:28.461975361 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:28.461975361 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:28.461975361 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:28.461975361 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:28.461975361 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:28.630356096 DEBUG (1): RECEIVED
+0:1:28.630356096 DEBUG (1): DV: advert from 2, seq number: 20
+0:1:28.630356096 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:28.630356096 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:28.630356096 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:28.853515788 DEBUG (1): DV: distanceVectorTimer fired
+0:1:28.853515788 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:28.853515788 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:28.853515788 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:28.853515788 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:28.853515788 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:29.123382691 DEBUG (2): RECEIVED
+0:1:29.123382691 DEBUG (2): DV: advert from 1, seq number: 17
+0:1:29.123382691 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:29.123382691 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:29.123382691 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:29.123382691 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:29.123382691 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:29.123382691 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:29.370147806 DEBUG (2): RECEIVED
+0:1:29.370147806 DEBUG (2): DV: advert from 1, seq number: 17
+0:1:29.370147806 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:29.370147806 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:29.370147806 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:30.910156659 DEBUG (3): DV: distanceVectorTimer fired
+0:1:30.910156659 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:30.910156659 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:30.910156659 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:30.910156659 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:30.910156659 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:30.910156659 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:30.910156659 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:30.910156659 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:30.910156659 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:30.910156659 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:31.188690570 DEBUG (4): RECEIVED
+0:1:31.188690570 DEBUG (4): DV: advert from 3, seq number: 17
+0:1:31.188690570 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:31.188690570 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:31.188690570 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:31.188690570 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:31.188690570 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:31.188690570 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:31.311905285 DEBUG (4): RECEIVED
+0:1:31.311905285 DEBUG (4): DV: advert from 3, seq number: 17
+0:1:31.311905285 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:31.311905285 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:31.311905285 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:31.541183850 DEBUG (2): RECEIVED
+0:1:31.541183850 DEBUG (2): DV: advert from 3, seq number: 17
+0:1:31.541183850 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:31.541183850 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:31.541183850 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:31.541183850 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:31.541183850 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:31.541183850 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:31.542969293 DEBUG (4): DV: distanceVectorTimer fired
+0:1:31.542969293 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:31.542969293 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:31.542969293 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:31.542969293 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:31.542969293 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:31.594879640 DEBUG (3): RECEIVED
+0:1:31.594879640 DEBUG (3): DV: advert from 4, seq number: 17
+0:1:31.594879640 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:31.594879640 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:31.594879640 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:31.594879640 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:31.594879640 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:31.594879640 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:31.603256550 DEBUG (2): RECEIVED
+0:1:31.603256550 DEBUG (2): DV: advert from 3, seq number: 17
+0:1:31.603256550 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:31.603256550 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:31.603256550 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:31.607758056 DEBUG (3): RECEIVED
+0:1:31.607758056 DEBUG (3): DV: advert from 4, seq number: 17
+0:1:31.607758056 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:31.607758056 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:31.607758056 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:32.173828401 DEBUG (2): DV: distanceVectorTimer fired
+0:1:32.173828401 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:32.173828401 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:32.173828401 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:32.173828401 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:32.173828401 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:32.173828401 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:32.173828401 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:32.173828401 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:32.173828401 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:32.173828401 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:32.216247780 DEBUG (3): RECEIVED
+0:1:32.216247780 DEBUG (3): DV: advert from 2, seq number: 21
+0:1:32.216247780 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:32.216247780 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:32.216247780 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:32.216247780 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:32.216247780 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:32.216247780 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:32.324508912 DEBUG (3): RECEIVED
+0:1:32.324508912 DEBUG (3): DV: advert from 2, seq number: 21
+0:1:32.324508912 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:32.324508912 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:32.324508912 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:32.491699456 DEBUG (1): RECEIVED
+0:1:32.491699456 DEBUG (1): DV: advert from 2, seq number: 21
+0:1:32.491699456 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:32.491699456 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:32.491699456 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:32.491699456 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:32.491699456 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:32.491699456 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:32.625076528 DEBUG (1): RECEIVED
+0:1:32.625076528 DEBUG (1): DV: advert from 2, seq number: 21
+0:1:32.625076528 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:32.625076528 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:32.625076528 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:33.518554830 DEBUG (1): DV: distanceVectorTimer fired
+0:1:33.518554830 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:33.518554830 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:33.518554830 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:33.518554830 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:33.518554830 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:33.712188838 DEBUG (2): RECEIVED
+0:1:33.712188838 DEBUG (2): DV: advert from 1, seq number: 18
+0:1:33.712188838 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:33.712188838 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:33.712188838 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:33.712188838 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:33.712188838 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:33.712188838 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:33.901077379 DEBUG (2): RECEIVED
+0:1:33.901077379 DEBUG (2): DV: advert from 1, seq number: 18
+0:1:33.901077379 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:33.901077379 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:33.901077379 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:35.689453534 DEBUG (3): DV: distanceVectorTimer fired
+0:1:35.689453534 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:35.689453534 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:35.689453534 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:35.689453534 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:35.689453534 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:35.689453534 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:35.689453534 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:35.689453534 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:35.689453534 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:35.689453534 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:35.827606555 DEBUG (4): RECEIVED
+0:1:35.827606555 DEBUG (4): DV: advert from 3, seq number: 18
+0:1:35.827606555 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:35.827606555 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:35.827606555 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:35.827606555 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:35.827606555 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:35.827606555 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:35.911987662 DEBUG (4): RECEIVED
+0:1:35.911987662 DEBUG (4): DV: advert from 3, seq number: 18
+0:1:35.911987662 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:35.911987662 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:35.911987662 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:35.959320440 DEBUG (2): RECEIVED
+0:1:35.959320440 DEBUG (2): DV: advert from 3, seq number: 18
+0:1:35.959320440 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:35.959320440 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:35.959320440 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:35.959320440 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:35.959320440 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:35.959320440 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:36.082321533 DEBUG (2): RECEIVED
+0:1:36.082321533 DEBUG (2): DV: advert from 3, seq number: 18
+0:1:36.082321533 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:36.082321533 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:36.082321533 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:36.141601839 DEBUG (2): DV: distanceVectorTimer fired
+0:1:36.141601839 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:36.141601839 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:36.141601839 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:36.141601839 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:36.141601839 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:36.141601839 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:36.141601839 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:36.141601839 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:36.141601839 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:36.141601839 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:36.180526958 DEBUG (3): RECEIVED
+0:1:36.180526958 DEBUG (3): DV: advert from 2, seq number: 22
+0:1:36.180526958 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:36.180526958 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:36.180526958 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:36.180526958 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:36.180526958 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:36.180526958 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:36.194793933 DEBUG (3): RECEIVED
+0:1:36.194793933 DEBUG (3): DV: advert from 2, seq number: 22
+0:1:36.194793933 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:36.194793933 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:36.194793933 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:36.357422418 DEBUG (4): DV: distanceVectorTimer fired
+0:1:36.357422418 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:36.357422418 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:36.357422418 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:36.357422418 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:36.357422418 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:36.373047144 DEBUG (1): RECEIVED
+0:1:36.373047144 DEBUG (1): DV: advert from 2, seq number: 22
+0:1:36.373047144 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:36.373047144 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:36.373047144 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:36.373047144 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:36.373047144 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:36.373047144 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:36.494782032 DEBUG (3): RECEIVED
+0:1:36.494782032 DEBUG (3): DV: advert from 4, seq number: 18
+0:1:36.494782032 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:36.494782032 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:36.494782032 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:36.494782032 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:36.494782032 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:36.494782032 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:36.663269300 DEBUG (1): RECEIVED
+0:1:36.663269300 DEBUG (1): DV: advert from 2, seq number: 22
+0:1:36.663269300 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:36.663269300 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:36.663269300 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:36.785950210 DEBUG (3): RECEIVED
+0:1:36.785950210 DEBUG (3): DV: advert from 4, seq number: 18
+0:1:36.785950210 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:36.785950210 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:36.785950210 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:37.253479553 DEBUG (1): Routing table of node 1:
+0:1:37.253479553 DEBUG (1): Dest	NextHop	Cost	State
+0:1:37.253479553 DEBUG (1): 1	1	0	VALID
+0:1:37.253479553 DEBUG (1): 2	2	1	VALID
+0:1:37.253479553 DEBUG (1): 3	2	2	VALID
+0:1:37.253479553 DEBUG (1): 4	2	3	VALID
+0:1:38.183593893 DEBUG (1): DV: distanceVectorTimer fired
+0:1:38.183593893 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:38.183593893 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:38.183593893 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:38.183593893 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:38.183593893 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:38.366409436 DEBUG (2): RECEIVED
+0:1:38.366409436 DEBUG (2): DV: advert from 1, seq number: 19
+0:1:38.366409436 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:38.366409436 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:38.366409436 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:38.366409436 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:38.366409436 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:38.366409436 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:38.388488906 DEBUG (2): RECEIVED
+0:1:38.388488906 DEBUG (2): DV: advert from 1, seq number: 19
+0:1:38.388488906 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:38.388488906 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:38.388488906 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:40.002930231 DEBUG (2): Routing table of node 2:
+0:1:40.002930231 DEBUG (2): Dest	NextHop	Cost	State
+0:1:40.002930231 DEBUG (2): 2	2	0	VALID
+0:1:40.002930231 DEBUG (2): 3	3	1	VALID
+0:1:40.002930231 DEBUG (2): 1	1	1	VALID
+0:1:40.002930231 DEBUG (2): 4	3	2	VALID
+0:1:40.109375276 DEBUG (2): DV: distanceVectorTimer fired
+0:1:40.109375276 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:40.109375276 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:40.109375276 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:40.109375276 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:40.109375276 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:40.109375276 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:40.109375276 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:40.109375276 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:40.109375276 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:40.109375276 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:40.122818241 DEBUG (3): RECEIVED
+0:1:40.122818241 DEBUG (3): DV: advert from 2, seq number: 23
+0:1:40.122818241 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:40.122818241 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:40.122818241 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:40.122818241 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:40.122818241 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:40.122818241 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:40.227401963 DEBUG (3): RECEIVED
+0:1:40.227401963 DEBUG (3): DV: advert from 2, seq number: 23
+0:1:40.227401963 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:40.227401963 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:40.227401963 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:40.349731685 DEBUG (1): RECEIVED
+0:1:40.349731685 DEBUG (1): DV: advert from 2, seq number: 23
+0:1:40.349731685 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:40.349731685 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:40.349731685 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:40.349731685 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:40.349731685 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:40.349731685 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:40.378906479 DEBUG (1): RECEIVED
+0:1:40.378906479 DEBUG (1): DV: advert from 2, seq number: 23
+0:1:40.378906479 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:40.378906479 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:40.378906479 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:40.468750409 DEBUG (3): DV: distanceVectorTimer fired
+0:1:40.468750409 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:40.468750409 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:40.468750409 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:40.468750409 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:40.468750409 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:40.468750409 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:40.468750409 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:40.468750409 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:40.468750409 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:40.468750409 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:40.751037988 DEBUG (4): RECEIVED
+0:1:40.751037988 DEBUG (4): DV: advert from 3, seq number: 19
+0:1:40.751037988 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:40.751037988 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:40.751037988 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:40.751037988 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:40.751037988 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:40.751037988 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:40.885406859 DEBUG (4): RECEIVED
+0:1:40.885406859 DEBUG (4): DV: advert from 3, seq number: 19
+0:1:40.885406859 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:40.885406859 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:40.885406859 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:40.955170045 DEBUG (2): RECEIVED
+0:1:40.955170045 DEBUG (2): DV: advert from 3, seq number: 19
+0:1:40.955170045 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:40.955170045 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:40.955170045 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:40.955170045 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:40.955170045 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:40.955170045 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:41.171875543 DEBUG (4): DV: distanceVectorTimer fired
+0:1:41.171875543 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:41.171875543 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:41.171875543 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:41.171875543 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:41.171875543 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:41.179703138 DEBUG (2): RECEIVED
+0:1:41.179703138 DEBUG (2): DV: advert from 3, seq number: 19
+0:1:41.179703138 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:41.179703138 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:41.179703138 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:41.361481236 DEBUG (3): RECEIVED
+0:1:41.361481236 DEBUG (3): DV: advert from 4, seq number: 19
+0:1:41.361481236 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:41.361481236 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:41.361481236 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:41.361481236 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:41.361481236 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:41.361481236 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:41.439255263 DEBUG (3): RECEIVED
+0:1:41.439255263 DEBUG (3): DV: advert from 4, seq number: 19
+0:1:41.439255263 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:41.439255263 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:41.439255263 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:42.390625173 DEBUG (3): Routing table of node 3:
+0:1:42.390625173 DEBUG (3): Dest	NextHop	Cost	State
+0:1:42.390625173 DEBUG (3): 3	3	0	VALID
+0:1:42.390625173 DEBUG (3): 4	4	1	VALID
+0:1:42.390625173 DEBUG (3): 2	2	1	VALID
+0:1:42.390625173 DEBUG (3): 1	2	2	VALID
+0:1:42.848632955 DEBUG (1): DV: distanceVectorTimer fired
+0:1:42.848632955 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:42.848632955 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:42.848632955 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:42.848632955 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:42.848632955 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:43.054184047 DEBUG (2): RECEIVED
+0:1:43.054184047 DEBUG (2): DV: advert from 1, seq number: 20
+0:1:43.054184047 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:43.054184047 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:43.054184047 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:43.054184047 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:43.054184047 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:43.054184047 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:43.333480928 DEBUG (2): RECEIVED
+0:1:43.333480928 DEBUG (2): DV: advert from 1, seq number: 20
+0:1:43.333480928 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:43.333480928 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:43.333480928 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:44.077148714 DEBUG (2): DV: distanceVectorTimer fired
+0:1:44.077148714 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:44.077148714 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:44.077148714 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:44.077148714 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:44.077148714 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:44.077148714 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:44.077148714 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:44.077148714 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:44.077148714 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:44.077148714 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:44.145050286 DEBUG (3): RECEIVED
+0:1:44.145050286 DEBUG (3): DV: advert from 2, seq number: 24
+0:1:44.145050286 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:44.145050286 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:44.145050286 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:44.145050286 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:44.145050286 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:44.145050286 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:44.577133442 DEBUG (1): RECEIVED
+0:1:44.577133442 DEBUG (1): DV: advert from 2, seq number: 24
+0:1:44.577133442 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:44.577133442 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:44.577133442 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:44.577133442 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:44.577133442 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:44.577133442 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:44.789688381 DEBUG (1): RECEIVED
+0:1:44.789688381 DEBUG (1): DV: advert from 2, seq number: 24
+0:1:44.789688381 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:44.789688381 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:44.789688381 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:44.878906527 DEBUG (4): Routing table of node 4:
+0:1:44.878906527 DEBUG (4): Dest	NextHop	Cost	State
+0:1:44.878906527 DEBUG (4): 4	4	0	VALID
+0:1:44.878906527 DEBUG (4): 3	3	1	VALID
+0:1:44.878906527 DEBUG (4): 2	3	2	VALID
+0:1:44.878906527 DEBUG (4): 1	3	3	VALID
+0:1:45.248047284 DEBUG (3): DV: distanceVectorTimer fired
+0:1:45.248047284 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:45.248047284 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:45.248047284 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:45.248047284 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:45.248047284 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:45.248047284 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:45.248047284 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:45.248047284 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:45.248047284 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:45.248047284 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:45.441193008 DEBUG (4): RECEIVED
+0:1:45.441193008 DEBUG (4): DV: advert from 3, seq number: 20
+0:1:45.441193008 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:45.441193008 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:45.441193008 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:45.441193008 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:45.441193008 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:45.441193008 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:45.697052366 DEBUG (4): RECEIVED
+0:1:45.697052366 DEBUG (4): DV: advert from 3, seq number: 20
+0:1:45.697052366 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:45.697052366 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:45.697052366 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:45.745758432 DEBUG (2): RECEIVED
+0:1:45.745758432 DEBUG (2): DV: advert from 3, seq number: 20
+0:1:45.745758432 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:45.745758432 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:45.745758432 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:45.745758432 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:45.745758432 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:45.745758432 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:45.901596459 DEBUG (2): RECEIVED
+0:1:45.901596459 DEBUG (2): DV: advert from 3, seq number: 20
+0:1:45.901596459 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:45.901596459 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:45.901596459 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:45.986328668 DEBUG (4): DV: distanceVectorTimer fired
+0:1:45.986328668 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:45.986328668 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:45.986328668 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:45.986328668 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:45.986328668 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:46.276398246 DEBUG (3): RECEIVED
+0:1:46.276398246 DEBUG (3): DV: advert from 4, seq number: 20
+0:1:46.276398246 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:46.276398246 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:46.276398246 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:46.276398246 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:46.276398246 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:46.276398246 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:47.513672018 DEBUG (1): DV: distanceVectorTimer fired
+0:1:47.513672018 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:47.513672018 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:47.513672018 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:47.513672018 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:47.513672018 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:47.651855579 DEBUG (2): RECEIVED
+0:1:47.651855579 DEBUG (2): DV: advert from 1, seq number: 21
+0:1:47.651855579 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:47.651855579 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:47.651855579 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:47.651855579 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:47.651855579 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:47.651855579 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:47.702148539 DEBUG (2): RECEIVED
+0:1:47.702148539 DEBUG (2): DV: advert from 1, seq number: 21
+0:1:47.702148539 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:47.702148539 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:47.702148539 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:48.044922151 DEBUG (2): DV: distanceVectorTimer fired
+0:1:48.044922151 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:48.044922151 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:48.044922151 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:48.044922151 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:48.044922151 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:48.044922151 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:48.044922151 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:48.044922151 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:48.044922151 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:48.044922151 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:48.193527456 DEBUG (3): RECEIVED
+0:1:48.193527456 DEBUG (3): DV: advert from 2, seq number: 25
+0:1:48.193527456 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:48.193527456 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:48.193527456 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:48.193527456 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:48.193527456 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:48.193527456 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:48.354233013 DEBUG (3): RECEIVED
+0:1:48.354233013 DEBUG (3): DV: advert from 2, seq number: 25
+0:1:48.354233013 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:48.354233013 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:48.354233013 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:48.489441186 DEBUG (1): RECEIVED
+0:1:48.489441186 DEBUG (1): DV: advert from 2, seq number: 25
+0:1:48.489441186 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:48.489441186 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:48.489441186 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:48.489441186 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:48.489441186 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:48.489441186 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:48.572952530 DEBUG (1): RECEIVED
+0:1:48.572952530 DEBUG (1): DV: advert from 2, seq number: 25
+0:1:48.572952530 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:48.572952530 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:48.572952530 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:50.027344159 DEBUG (3): DV: distanceVectorTimer fired
+0:1:50.027344159 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:50.027344159 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:50.027344159 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:50.027344159 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:50.027344159 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:50.027344159 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:50.027344159 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:50.027344159 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:50.027344159 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:50.027344159 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:50.172562010 DEBUG (4): RECEIVED
+0:1:50.172562010 DEBUG (4): DV: advert from 3, seq number: 21
+0:1:50.172562010 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:50.172562010 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:50.172562010 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:50.172562010 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:50.172562010 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:50.172562010 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:50.233658198 DEBUG (4): RECEIVED
+0:1:50.233658198 DEBUG (4): DV: advert from 3, seq number: 21
+0:1:50.233658198 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:50.233658198 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:50.233658198 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:50.384857585 DEBUG (2): RECEIVED
+0:1:50.384857585 DEBUG (2): DV: advert from 3, seq number: 21
+0:1:50.384857585 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:50.384857585 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:50.384857585 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:50.384857585 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:50.384857585 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:50.384857585 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:50.800781793 DEBUG (4): DV: distanceVectorTimer fired
+0:1:50.800781793 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:50.800781793 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:50.800781793 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:50.800781793 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:50.800781793 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:50.927368696 DEBUG (3): RECEIVED
+0:1:50.927368696 DEBUG (3): DV: advert from 4, seq number: 21
+0:1:50.927368696 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:50.927368696 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:50.927368696 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:50.927368696 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:50.927368696 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:50.927368696 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:50.985275765 DEBUG (3): RECEIVED
+0:1:50.985275765 DEBUG (3): DV: advert from 4, seq number: 21
+0:1:50.985275765 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:50.985275765 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:50.985275765 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:52.012695589 DEBUG (2): DV: distanceVectorTimer fired
+0:1:52.012695589 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:52.012695589 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:52.012695589 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:52.012695589 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:52.012695589 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:52.012695589 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:52.012695589 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:52.012695589 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:52.012695589 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:52.012695589 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:52.170944466 DEBUG (3): RECEIVED
+0:1:52.170944466 DEBUG (3): DV: advert from 2, seq number: 26
+0:1:52.170944466 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:52.170944466 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:52.170944466 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:52.170944466 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:52.170944466 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:52.170944466 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:52.178711080 DEBUG (1): DV: distanceVectorTimer fired
+0:1:52.178711080 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:52.178711080 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:52.178711080 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:52.178711080 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:52.178711080 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:52.210220426 DEBUG (2): RECEIVED
+0:1:52.210220426 DEBUG (2): DV: advert from 1, seq number: 22
+0:1:52.210220426 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:52.210220426 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:52.210220426 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:52.210220426 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:52.210220426 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:52.210220426 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:52.361145278 DEBUG (3): RECEIVED
+0:1:52.361145278 DEBUG (3): DV: advert from 2, seq number: 26
+0:1:52.361145278 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:52.361145278 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:52.361145278 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:52.383346685 DEBUG (2): RECEIVED
+0:1:52.383346685 DEBUG (2): DV: advert from 1, seq number: 22
+0:1:52.383346685 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:52.383346685 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:52.383346685 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
+0:1:52.438781977 DEBUG (1): RECEIVED
+0:1:52.438781977 DEBUG (1): DV: advert from 2, seq number: 26
+0:1:52.438781977 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:52.438781977 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:52.438781977 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:52.438781977 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:52.438781977 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:52.438781977 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:52.536621314 DEBUG (1): RECEIVED
+0:1:52.536621314 DEBUG (1): DV: advert from 2, seq number: 26
+0:1:52.536621314 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:52.536621314 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:52.536621314 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:54.806641034 DEBUG (3): DV: distanceVectorTimer fired
+0:1:54.806641034 DEBUG (3): DV: to 4  tuple dest 3 cost 0
+0:1:54.806641034 DEBUG (3): DV: to 4  tuple dest 4 cost 16 (poison reverse)
+0:1:54.806641034 DEBUG (3): DV: to 4  tuple dest 2 cost 1
+0:1:54.806641034 DEBUG (3): DV: to 4  tuple dest 1 cost 2
+0:1:54.806641034 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 4)
+0:1:54.806641034 DEBUG (3): DV: to 2  tuple dest 3 cost 0
+0:1:54.806641034 DEBUG (3): DV: to 2  tuple dest 4 cost 1
+0:1:54.806641034 DEBUG (3): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:54.806641034 DEBUG (3): DV: to 2  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:54.806641034 DEBUG (3): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:55.044144084 DEBUG (4): RECEIVED
+0:1:55.044144084 DEBUG (4): DV: advert from 3, seq number: 22
+0:1:55.044144084 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:55.044144084 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:55.044144084 DEBUG (4): DV: got tuple dest 2 nextHop 3 cost 2
+0:1:55.044144084 DEBUG (4): DV: after tuple: route to 2 via 3 cost 2 (backup via 0 cost 16)
+0:1:55.044144084 DEBUG (4): DV: got tuple dest 1 nextHop 3 cost 3
+0:1:55.044144084 DEBUG (4): DV: after tuple: route to 1 via 3 cost 3 (backup via 0 cost 16)
+0:1:55.136185064 DEBUG (4): RECEIVED
+0:1:55.136185064 DEBUG (4): DV: advert from 3, seq number: 22
+0:1:55.136185064 DEBUG (4): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:55.136185064 DEBUG (4): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:55.136185064 DEBUG (4): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:55.321121619 DEBUG (2): RECEIVED
+0:1:55.321121619 DEBUG (2): DV: advert from 3, seq number: 22
+0:1:55.321121619 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:55.321121619 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:55.321121619 DEBUG (2): DV: got tuple dest 4 nextHop 3 cost 2
+0:1:55.321121619 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:55.321121619 DEBUG (2): DV: got tuple dest 1 nextHop 3 cost 16
+0:1:55.321121619 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:55.523361575 DEBUG (2): RECEIVED
+0:1:55.523361575 DEBUG (2): DV: advert from 3, seq number: 22
+0:1:55.523361575 DEBUG (2): DV: got tuple dest 3 nextHop 3 cost 1
+0:1:55.523361575 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:55.523361575 DEBUG (2): DV: got tuple dest 0 nextHop 3 cost 16
+0:1:55.615234918 DEBUG (4): DV: distanceVectorTimer fired
+0:1:55.615234918 DEBUG (4): DV: to 3  tuple dest 4 cost 0
+0:1:55.615234918 DEBUG (4): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:55.615234918 DEBUG (4): DV: to 3  tuple dest 2 cost 16 (poison reverse) due to next hop
+0:1:55.615234918 DEBUG (4): DV: to 3  tuple dest 1 cost 16 (poison reverse) due to next hop
+0:1:55.615234918 DEBUG (4): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:55.643250043 DEBUG (3): RECEIVED
+0:1:55.643250043 DEBUG (3): DV: advert from 4, seq number: 22
+0:1:55.643250043 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:55.643250043 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:55.643250043 DEBUG (3): DV: got tuple dest 2 nextHop 4 cost 16
+0:1:55.643250043 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:55.643250043 DEBUG (3): DV: got tuple dest 1 nextHop 4 cost 16
+0:1:55.643250043 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:55.693237813 DEBUG (3): RECEIVED
+0:1:55.693237813 DEBUG (3): DV: advert from 4, seq number: 22
+0:1:55.693237813 DEBUG (3): DV: got tuple dest 4 nextHop 4 cost 1
+0:1:55.693237813 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:55.693237813 DEBUG (3): DV: got tuple dest 0 nextHop 4 cost 16
+0:1:55.980469026 DEBUG (2): DV: distanceVectorTimer fired
+0:1:55.980469026 DEBUG (2): DV: to 3  tuple dest 2 cost 0
+0:1:55.980469026 DEBUG (2): DV: to 3  tuple dest 3 cost 16 (poison reverse)
+0:1:55.980469026 DEBUG (2): DV: to 3  tuple dest 1 cost 1
+0:1:55.980469026 DEBUG (2): DV: to 3  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:55.980469026 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 3)
+0:1:55.980469026 DEBUG (2): DV: to 1  tuple dest 2 cost 0
+0:1:55.980469026 DEBUG (2): DV: to 1  tuple dest 3 cost 1
+0:1:55.980469026 DEBUG (2): DV: to 1  tuple dest 1 cost 16 (poison reverse)
+0:1:55.980469026 DEBUG (2): DV: to 1  tuple dest 4 cost 2
+0:1:55.980469026 DEBUG (2): DV: sending a FULL packet of 4 tuples (advert for 1)
+0:1:56.025726580 DEBUG (3): RECEIVED
+0:1:56.025726580 DEBUG (3): DV: advert from 2, seq number: 27
+0:1:56.025726580 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:56.025726580 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:56.025726580 DEBUG (3): DV: got tuple dest 1 nextHop 2 cost 2
+0:1:56.025726580 DEBUG (3): DV: after tuple: route to 1 via 2 cost 2 (backup via 0 cost 16)
+0:1:56.025726580 DEBUG (3): DV: got tuple dest 4 nextHop 2 cost 16
+0:1:56.025726580 DEBUG (3): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+0:1:56.098617789 DEBUG (3): RECEIVED
+0:1:56.098617789 DEBUG (3): DV: advert from 2, seq number: 27
+0:1:56.098617789 DEBUG (3): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:56.098617789 DEBUG (3): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:56.098617789 DEBUG (3): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:56.287414784 DEBUG (1): RECEIVED
+0:1:56.287414784 DEBUG (1): DV: advert from 2, seq number: 27
+0:1:56.287414784 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:56.287414784 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:56.287414784 DEBUG (1): DV: got tuple dest 3 nextHop 2 cost 2
+0:1:56.287414784 DEBUG (1): DV: after tuple: route to 3 via 2 cost 2 (backup via 0 cost 16)
+0:1:56.287414784 DEBUG (1): DV: got tuple dest 4 nextHop 2 cost 3
+0:1:56.287414784 DEBUG (1): DV: after tuple: route to 4 via 2 cost 3 (backup via 0 cost 16)
+0:1:56.322647350 DEBUG (1): RECEIVED
+0:1:56.322647350 DEBUG (1): DV: advert from 2, seq number: 27
+0:1:56.322647350 DEBUG (1): DV: got tuple dest 2 nextHop 2 cost 1
+0:1:56.322647350 DEBUG (1): DV: after tuple: route to 2 via 2 cost 1 (backup via 0 cost 16)
+0:1:56.322647350 DEBUG (1): DV: got tuple dest 0 nextHop 2 cost 16
+0:1:56.843750143 DEBUG (1): DV: distanceVectorTimer fired
+0:1:56.843750143 DEBUG (1): DV: to 2  tuple dest 1 cost 0
+0:1:56.843750143 DEBUG (1): DV: to 2  tuple dest 2 cost 16 (poison reverse)
+0:1:56.843750143 DEBUG (1): DV: to 2  tuple dest 3 cost 16 (poison reverse) due to next hop
+0:1:56.843750143 DEBUG (1): DV: to 2  tuple dest 4 cost 16 (poison reverse) due to next hop
+0:1:56.843750143 DEBUG (1): DV: sending a FULL packet of 4 tuples (advert for 2)
+0:1:56.960464565 DEBUG (2): RECEIVED
+0:1:56.960464565 DEBUG (2): DV: advert from 1, seq number: 23
+0:1:56.960464565 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:56.960464565 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:56.960464565 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 16
+0:1:56.960464565 DEBUG (2): DV: after tuple: route to 3 via 3 cost 1 (backup via 0 cost 16)
+0:1:56.960464565 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:56.960464565 DEBUG (2): DV: after tuple: route to 4 via 3 cost 2 (backup via 0 cost 16)
+0:1:57.091125611 DEBUG (2): RECEIVED
+0:1:57.091125611 DEBUG (2): DV: advert from 1, seq number: 23
+0:1:57.091125611 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:57.091125611 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:57.091125611 DEBUG (2): DV: got tuple dest 0 nextHop 1 cost 16
