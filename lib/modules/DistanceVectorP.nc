@@ -38,10 +38,6 @@ implementation {
         //Blank intentionally to help with delay
     }
 
-    command bool DistanceVector.getRoute(uint16_t dest, uint16_t *nextHop, uint8_t *cost) {
-        dbg(ROUTING_CHANNEL, "DV: getRoute(%hu) called\n", dest);
-        return FALSE;
-    }
 
     
     
@@ -81,6 +77,24 @@ implementation {
     tupleRoute tupleOfRoutes[4]; // Will constantly change as the code runs
     tupleRoute bestTuple[1];
     bool routingTableInitialized = FALSE;//added
+
+    command bool DistanceVector.getRoute(uint16_t dest, uint16_t *nextHop, uint8_t *cost) {
+        uint16_t i = 0;
+        for(i = 0; i < NEIGHBORS; i++) {
+            if(fTable[i].addressDestination == 0) {
+                break;
+            }
+            if(fTable[i].addressDestination == dest) {
+                if(fTable[i].costDestination >=16 || fTable[i].addressNextHop == 0) {
+                    return FALSE;
+                }
+                *nextHop = fTable[i].addressNextHop;
+                *cost = (uint8_t) fTable[i].costDestination;
+                return TRUE;
+            }
+        }
+        return FALSE;
+    }
     
     command void DistanceVector.receivedTuple(pack* myMsg){
         tupleRoute received[MAXTuples];
