@@ -26,7 +26,7 @@ implementation {
         dbg(ROUTING_CHANNEL, "DV: start (stub)\n");
         //To let neighbor discovery finish executing its initial run through ideally
         call delayTimer.startOneShot(5000); // have an event
-        call fTableTimer.startOneShot(12000);
+        // call fTableTimer.startOneShot(12000);
     }
     
     event void fTableTimer.fired(){
