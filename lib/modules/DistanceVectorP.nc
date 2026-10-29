@@ -44,9 +44,6 @@ implementation {
         call maintTimer.startPeriodic(1000); //check table once per second
     }
 
-
-    
-    
     //To navigate to all nodes
     typedef struct {
         //Both costs need to be 16, so keep that in mind
@@ -56,7 +53,9 @@ implementation {
         uint16_t backupAddressNextHop; 
         uint16_t backupCostDestination;
         uint32_t lastRefresh;
-        uint32_t backupRefresh; 
+        uint32_t backupRefresh;
+        uint32_t withdrawStart;
+
     } forwardingTable;
     
     //Just an array to reference direct neighbors
@@ -66,8 +65,6 @@ implementation {
         uint16_t sequenceNumberReceived;
         uint8_t active;
     } directNeighbors;
-    
-    
     
     typedef nx_struct tupleRoute{
         nx_uint16_t address;
@@ -79,6 +76,7 @@ implementation {
     #define NEIGHBORS 256 // Value to account for TinyOS' non dynamic memory allocation feature
     #define ROUTE_TIMEOUT_MS 30000
     #define SEQ_WINDOW 3
+    #define WITHDRAW_MS 30000
     
     uint16_t totalNeighbors = 1;
     forwardingTable fTable[NEIGHBORS];
@@ -91,7 +89,8 @@ implementation {
         uint16_t i = 0;
         for(i = 0; i < NEIGHBORS; i++) {
             if(fTable[i].addressDestination == 0) {
-                break;
+                //break;
+                continue;
             }
             if(fTable[i].addressDestination == dest) {
                 if(fTable[i].costDestination >=16 || fTable[i].addressNextHop == 0) {
@@ -209,6 +208,9 @@ implementation {
             }
             //New dest to add to the table
             if(fTablePosition == 0){
+                if(cost >= 16){
+                    continue;   //INFINITY for a destination that do not know must not create an entry
+                }
                 for(k = 0; k < NEIGHBORS; k++){
                     if(fTable[k].addressDestination == 0){
                         fTablePosition = k;
@@ -273,7 +275,6 @@ implementation {
         }
     }
 
-    
     command void DistanceVector.printTable() {
         //Prints Forwarding Table
         uint16_t i = 0;
@@ -282,7 +283,8 @@ implementation {
 
         for(i = 0; i < NEIGHBORS; i++){
             if(fTable[i].addressDestination == 0){
-                i = NEIGHBORS;
+                //i = NEIGHBORS;
+                continue;
             } else {
                 if(fTable[i].costDestination < 16){
                     dbg(ROUTING_CHANNEL, "%hu\t%hu\t%hu\tVALID\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination);
@@ -323,12 +325,12 @@ implementation {
 
         sendPackage.protocol = PROTOCOL_ROUTINGPING;
  
-
         for(i = 0; i < NEIGHBORS; i++){
             uint16_t addressCurrent = fTable[i].addressDestination;
             if(addressCurrent == 0){
                 // All neighbors appended
-                i = NEIGHBORS;
+                //i = NEIGHBORS;
+                continue;
                
             } else if(addressCurrent == dest) {
                 // If the best route is back through the node requesting best route
@@ -338,7 +340,6 @@ implementation {
                 dbg(ROUTING_CHANNEL, "DV: to %hu  tuple dest %hu cost 16 (poison reverse)\n", dest, addressCurrent);
                 tuplesFilled++;
 
-                
             } else if(fTable[i].addressNextHop == dest){
                 //If the best route is back through the node requesting best route
                 tupleOfRoutes[tuplesFilled].address = addressCurrent;
@@ -380,7 +381,6 @@ implementation {
 
 
     }
-
 
     //Request links, and then update (advertisement)
     command void DistanceVector.requestLinks(){
@@ -677,8 +677,6 @@ command void DistanceVector.fillNeighbors(uint16_t node) {
     //When its called, it will cause the node to alter all routes which require this node which is now down
     // This is purely for if its direct neighbor to a route that went down
 
-
-
     event void NeighborTable.neighborUp(uint16_t addr) {
         dbg(ROUTING_CHANNEL, "DV: neighborUp %hu\n", addr);
     }
@@ -694,10 +692,10 @@ command void DistanceVector.fillNeighbors(uint16_t node) {
 
         for(i = 0; i < NEIGHBORS; i++){
             if(fTable[i].addressDestination == 0) {
-                continue;                                              // unused slot
+                continue;  // unused slot
             }
             if(fTable[i].addressDestination == TOS_NODE_ID) {
-                continue;                                              // the self-route never expires
+                continue; // the self-route never expires
             }
 
             // A backup that its neighbor stopped confirming is no longer trustworthy
@@ -719,10 +717,35 @@ command void DistanceVector.fillNeighbors(uint16_t node) {
                 else {
                     dbg(ROUTING_CHANNEL, "DV: route to %hu via %hu EXPIRED (not refreshed for %lu ms), now unreachable\n", fTable[i].addressDestination, fTable[i].addressNextHop, (now - fTable[i].lastRefresh));
                     fTable[i].addressNextHop = 0;
-                    fTable[i].costDestination = 16;                    // advertised as 16 from now on
+                    fTable[i].costDestination = 16; // advertised as 16 from now on
                 }
             }
         }
+        if(fTable[i].costDestination < 16) {
+                if(fTable[i].withdrawStart != 0) {
+                    // a finite route is back : cancel the withdrawal
+                    dbg(ROUTING_CHANNEL, "DV: withdrawal of route to %hu cancelled, usable again via %hu cost %hu\n", fTable[i].addressDestination, fTable[i].addressNextHop, fTable[i].costDestination);
+                    fTable[i].withdrawStart = 0;
+                }
+            } 
+            else {
+                if(fTable[i].withdrawStart == 0) {
+                    // it just became unreachable: start the window ONCE
+                    fTable[i].withdrawStart = (now == 0) ? 1 : now;
+                    dbg(ROUTING_CHANNEL, "DV: route to %hu is unreachable, still advertised as 16 for %d ms\n", fTable[i].addressDestination, WITHDRAW_MS);
+                } 
+                else if((now - fTable[i].withdrawStart) > WITHDRAW_MS) {
+                    dbg(ROUTING_CHANNEL, "DV: withdrawn route to %hu reclaimed (unreachable for %lu ms)\n", fTable[i].addressDestination, (now - fTable[i].withdrawStart));
+                    fTable[i].addressDestination = 0;                  
+                    fTable[i].addressNextHop = 0;
+                    fTable[i].costDestination = 16;
+                    fTable[i].backupAddressNextHop = 0;
+                    fTable[i].backupCostDestination = 16;
+                    fTable[i].lastRefresh = 0;
+                    fTable[i].backupRefresh = 0;
+                    fTable[i].withdrawStart = 0;
+                }
+            }
     }
     event void triggerTimer.fired() {}
 }

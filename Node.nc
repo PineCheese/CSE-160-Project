@@ -77,10 +77,15 @@ implementation{
 */
 
    event void CommandHandler.ping(uint16_t destination, uint8_t *payload){
+      uint8_t ttl = MAX_TTL;
       dbg(GENERAL_CHANNEL, "PING EVENT \n");
-      //makePack(&sendPackage, TOS_NODE_ID, destination, 0, 0, 0, payload, PACKET_MAX_PAYLOAD_SIZE);
-      //call Sender.send(sendPackage, destination);
-      //call Flood.send(destination, PROTOCOL_PING, payload);
+      if(payload[0] == 'T' && payload[1] == 'T' && payload[2] == 'L' && payload[3] >= '0' && payload[3] <= '9') {
+         ttl = payload[3] - '0';
+         if(payload[4] >= '0' && payload[4] <= '9'){
+            ttl = ttl * 10 + (payload[4] - '0');
+         }
+      }
+      
       call IP.send(destination, PROTOCOL_PING, payload);
    }
 
