@@ -105,6 +105,39 @@ At t = 120s
 0:5:40.453125277 DEBUG (1): 3	2	2	VALID
 0:5:40.453125277 DEBUG (1): 4	2	3	VALID
 
+Test 4: Poison Reverse
+Topology File Used: triangle.topo
+Python Script Used: triangle.py
+Description of Script: There is no special characteristics of the script just we are choosing to focus on the packets being sent
+itself rather than the routing table. We want to verify poison reverse works correctly. Node 1(A) is connected to Node 2(B) and Node 3
+(C) directly, and Node 2 is connected to Node 4(dest routed through B) and validating the advertisements are correct to B to illustrate 
+Poison Reverse is working. Advertisements of Node 1 to Node 2 should show infinity to reach Node 4, while the advertisement to Node 3
+should be a finite value. 16 is infinity in our code.
+Simulated Run Time: 40 seconds
+Noise Model: None
+make micaz sim
+python triangle.py > triangle.txt
+
+Expected Result:
+Advertisement to Node 2 from Node 1
+0:1:29.270034929 DEBUG (2): DV: advert from 1, seq number: 22
+0:1:29.270034929 DEBUG (2): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:29.270034929 DEBUG (2): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:29.270034929 DEBUG (2): DV: got tuple dest 3 nextHop 1 cost 2
+0:1:29.270034929 DEBUG (2): DV: after tuple: route to 3 via 1 cost 2 (backup via 0 cost 16)
+0:1:29.270034929 DEBUG (2): DV: got tuple dest 4 nextHop 1 cost 16
+0:1:29.270034929 DEBUG (2): DV: after tuple: route to 4 via 4 cost 1 (backup via 0 cost 16)
+
+Advertisement to Node 3 from Node 1
+0:1:32.355102677 DEBUG (3): DV: advert from 1, seq number: 23
+0:1:32.355102677 DEBUG (3): DV: got tuple dest 1 nextHop 1 cost 1
+0:1:32.355102677 DEBUG (3): DV: after tuple: route to 1 via 1 cost 1 (backup via 0 cost 16)
+0:1:32.355102677 DEBUG (3): DV: got tuple dest 2 nextHop 1 cost 2
+0:1:32.355102677 DEBUG (3): DV: after tuple: route to 2 via 1 cost 2 (backup via 0 cost 16)
+0:1:32.355102677 DEBUG (3): DV: got tuple dest 4 nextHop 1 cost 3
+0:1:32.355102677 DEBUG (3): DV: after tuple: route to 4 via 1 cost 3 (backup via 0 cost 16)
+
+
 Test 5: Packet Capacity
 Topology File Used: long_line.topo
 Python Script Used: pingTest.py
@@ -112,8 +145,10 @@ Description of Script: This script is intended to highlight that forwarding tabl
 processed at the destination. We wlil focus on Node 12 for this simulation primarily, even though most nodes are applicable. If
 the script works, packets should arrive at a destination with the same sequence number if they are from the same round of forwarding
 table data being sent. If its a new round, then the sequence number should increase.
-Simulated Run Time: 200 seconds
+Simulated Run Time: 240 seconds
 Noise model: None
 Commands to start program:
 make micaz sim
 python pingTest.py > long_line.txt
+
+Expected Result:
