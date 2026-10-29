@@ -139,16 +139,32 @@ Advertisement to Node 3 from Node 1
 
 
 Test 5: Packet Capacity
-Topology File Used: long_line.topo
-Python Script Used: pingTest.py
+Topology File Used: medium_line.topo
+Python Script Used: medium_line.py
 Description of Script: This script is intended to highlight that forwarding table packets can be fragmented yet will stil be 
-processed at the destination. We wlil focus on Node 12 for this simulation primarily, even though most nodes are applicable. If
+processed at the destination. We wlil focus on Node 8 for this simulation primarily, even though most nodes are applicable. If
 the script works, packets should arrive at a destination with the same sequence number if they are from the same round of forwarding
-table data being sent. If its a new round, then the sequence number should increase.
-Simulated Run Time: 240 seconds
+table data being sent. If its a new round, then the sequence number should increase. In addition, the table should not clear data purely
+because it did not arrive in a specific packet
+Simulated Run Time: 400 seconds
 Noise model: None
 Commands to start program:
 make micaz sim
-python pingTest.py > long_line.txt
+python medium_line.py > medium_line.txt
 
 Expected Result:
+Table of Node 8:
+0:4:37.236099484 DEBUG (8): Routing table of node 8:
+0:4:37.236099484 DEBUG (8): Dest	NextHop	Cost	State
+0:4:37.236099484 DEBUG (8): 8	8	0	VALID
+0:4:37.236099484 DEBUG (8): 9	9	1	VALID
+0:4:37.236099484 DEBUG (8): 7	7	1	VALID
+0:4:37.236099484 DEBUG (8): 10	9	2	VALID
+0:4:37.236099484 DEBUG (8): 6	7	2	VALID
+0:4:37.236099484 DEBUG (8): 11	9	3	VALID
+0:4:37.236099484 DEBUG (8): 5	7	3	VALID
+0:4:37.236099484 DEBUG (8): 12	9	4	VALID
+0:4:37.236099484 DEBUG (8): 4	7	4	VALID
+0:4:37.236099484 DEBUG (8): 3	7	5	VALID
+0:4:37.236099484 DEBUG (8): 2	7	6	VALID
+0:4:37.236099484 DEBUG (8): 1	7	7	VALID
