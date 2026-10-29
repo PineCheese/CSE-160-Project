@@ -61,6 +61,7 @@ implementation {
     typedef struct {
         uint16_t address;
         uint16_t sequenceNumber;
+        uint16_t sequenceNumberReceived;
         uint8_t active;
     } directNeighbors;
     
@@ -112,7 +113,8 @@ implementation {
         // if (myMsg->protocol != PROTOCOL_ROUTINGPING) {
         //     return msg;
         // }
-
+        uint16_t i = 0;
+        uint16_t nTablePosition = 0;
         uint16_t j = 0;
         uint16_t k = 0;
         uint16_t fTablePosition = 0;//change here
@@ -122,6 +124,7 @@ implementation {
         uint16_t tmpNext = 0;   // FIX 5 (used when switching to the backup)
         uint16_t tmpCost = 0;   // FIX 5
 
+        
         // FIX 2: only accept an advert that is for me, from a neighbor that is currently up
         if(myMsg->protocol != PROTOCOL_ROUTINGPING || myMsg->dest != TOS_NODE_ID){
             return;
@@ -134,11 +137,24 @@ implementation {
         if(k == NEIGHBORS){
             return;
         }
-
+        
         memcpy(received, myMsg->payload, sizeof(received));
+        //Check if its a late packet
+        for(i = 0; i < NEIGHBORS; i++){
+            if(received[0].nextHop == nTable[i].address){
+                nTablePosition = i;
+                i = NEIGHBORS;
+            }
+        }
+        if(myMsg->seq < nTable[nTablePosition].sequenceNumberReceived){
+            //Out of order sequence number
+            return;
+        } else {
+            nTable[nTablePosition].sequenceNumberReceived = myMsg->seq;
+        }
         dbg(ROUTING_CHANNEL, "RECEIVED\n");
         //Need to cycle based on amount of tuples returned, max 4 times possible
-        dbg(ROUTING_CHANNEL, "DV: advert from %hu\n", myMsg->src);
+        dbg(ROUTING_CHANNEL, "DV: advert from %hu, seq number: %hu\n", myMsg->src, nTable[nTablePosition].sequenceNumberReceived);
         for(j = 0; j < 4; j++){
             //find the spot in the 
             /*
