@@ -23,6 +23,7 @@ implementation {
             dbg(ROUTING_CHANNEL, "IP: DROP no route - src: %hu, dest: %hu, seq: %hu\n", p->src, p->dest, p->seq);
             return FAIL;
         }
+        dbg(ROUTING_CHANNEL, "IP: sending src %hu dest %hu with TTL %hhu\n", p->src, p->dest, p->TTL);
         if(call Sender.send(*p, nextHop) != SUCCESS){
             dbg(ROUTING_CHANNEL, "IP: DROP send queue full - src: %hu, dest: %hu, seq: %hu\n", p->src, p->dest, p->seq);
             return FAIL;
