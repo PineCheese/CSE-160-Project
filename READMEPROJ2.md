@@ -145,7 +145,8 @@ Description of Script: This script is intended to highlight that forwarding tabl
 processed at the destination. We wlil focus on Node 8 for this simulation primarily, even though most nodes are applicable. If
 the script works, packets should arrive at a destination with the same sequence number if they are from the same round of forwarding
 table data being sent. If its a new round, then the sequence number should increase. In addition, the table should not clear data purely
-because it did not arrive in a specific packet
+because it did not arrive in a specific packet, and lastly there will be a final packet which contains destination 0 to indicate that
+all data entries have been sent
 Simulated Run Time: 400 seconds
 Noise model: None
 Commands to start program:
@@ -168,3 +169,42 @@ Table of Node 8:
 0:4:37.236099484 DEBUG (8): 3	7	5	VALID
 0:4:37.236099484 DEBUG (8): 2	7	6	VALID
 0:4:37.236099484 DEBUG (8): 1	7	7	VALID
+
+
+Advertisement from Node 7 to Node 8:
+Packet 1:
+0:4:39.544754919 DEBUG (8): RECEIVED
+0:4:39.544754919 DEBUG (8): DV: advert from 7, seq number: 62
+0:4:39.544754919 DEBUG (8): DV: got tuple dest 7 nextHop 7 cost 1
+0:4:39.544754919 DEBUG (8): DV: after tuple: route to 7 via 7 cost 1 (backup via 0 cost 16)
+0:4:39.544754919 DEBUG (8): DV: got tuple dest 6 nextHop 7 cost 2
+0:4:39.544754919 DEBUG (8): DV: after tuple: route to 6 via 7 cost 2 (backup via 0 cost 16)
+0:4:39.544754919 DEBUG (8): DV: got tuple dest 9 nextHop 7 cost 16
+0:4:39.544754919 DEBUG (8): DV: after tuple: route to 9 via 9 cost 1 (backup via 0 cost 16)
+Packet 2:
+0:4:39.756058657 DEBUG (8): RECEIVED
+0:4:39.756058657 DEBUG (8): DV: advert from 7, seq number: 62
+0:4:39.756058657 DEBUG (8): DV: got tuple dest 5 nextHop 7 cost 3
+0:4:39.756058657 DEBUG (8): DV: after tuple: route to 5 via 7 cost 3 (backup via 0 cost 16)
+0:4:39.756058657 DEBUG (8): DV: got tuple dest 10 nextHop 7 cost 16
+0:4:39.756058657 DEBUG (8): DV: after tuple: route to 10 via 9 cost 2 (backup via 0 cost 16)
+0:4:39.756058657 DEBUG (8): DV: got tuple dest 4 nextHop 7 cost 4
+0:4:39.756058657 DEBUG (8): DV: after tuple: route to 4 via 7 cost 4 (backup via 0 cost 16)
+0:4:39.756058657 DEBUG (8): DV: got tuple dest 3 nextHop 7 cost 5
+0:4:39.756058657 DEBUG (8): DV: after tuple: route to 3 via 7 cost 5 (backup via 0 cost 16)
+Packet 3:
+0:4:39.927964191 DEBUG (8): RECEIVED
+0:4:39.927964191 DEBUG (8): DV: advert from 7, seq number: 62
+0:4:39.927964191 DEBUG (8): DV: got tuple dest 2 nextHop 7 cost 6
+0:4:39.927964191 DEBUG (8): DV: after tuple: route to 2 via 7 cost 6 (backup via 0 cost 16)
+0:4:39.927964191 DEBUG (8): DV: got tuple dest 1 nextHop 7 cost 7
+0:4:39.927964191 DEBUG (8): DV: after tuple: route to 1 via 7 cost 7 (backup via 0 cost 16)
+0:4:39.927964191 DEBUG (8): DV: got tuple dest 11 nextHop 7 cost 16
+0:4:39.927964191 DEBUG (8): DV: after tuple: route to 11 via 9 cost 3 (backup via 0 cost 16)
+0:4:39.927964191 DEBUG (8): DV: got tuple dest 12 nextHop 7 cost 16
+0:4:39.927964191 DEBUG (8): DV: after tuple: route to 12 via 9 cost 4 (backup via 0 cost 16)
+Packet 4:
+0:4:39.998185116 DEBUG (8): DV: advert from 7, seq number: 62
+0:4:39.998185116 DEBUG (8): DV: got tuple dest 7 nextHop 7 cost 1
+0:4:39.998185116 DEBUG (8): DV: after tuple: route to 7 via 7 cost 1 (backup via 0 cost 16)
+0:4:39.998185116 DEBUG (8): DV: got tuple dest 0 nextHop 7 cost 16
