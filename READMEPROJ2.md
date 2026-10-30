@@ -5,7 +5,7 @@ Description of Script: This is a simple script intended to show the costs to rea
 Simulated Run Time: 50 seconds
 Node boot sequence: All nodes boot at start, with Distance Vector Module having a built in 5 second delay when starting the program
 to allow Neighbor Discovery to discover neighbors.
-Noise model: No noise was added for this simulation
+Noise model: no_noise.txt
 Commands to start program:
 make micaz sim
 python line.py > line.txt
@@ -36,7 +36,7 @@ its new forwarding table, then add back the link between 2 and 4, which will dec
 Node boot sequence: All nodes boot at start, with Distance Vector Module having a built in 5 second delay when starting the program
 to allow Neighbor Discovery to discover neighbors.
 Simulated Run Time: 300 seconds
-Noise model: At 100 seconds the link between 2 and 4 will go down, and at 200 seconds the link will go back up
+Noise model: no_noise.txt
 Commands to start program:
 make micaz sim
 python alternate_path.py > alternate_path.txt
@@ -75,7 +75,7 @@ Python Script Used: partition.py
 Description of Script: This script is intended to show that Node 1 will mark a previously reachable node as unreachable if all possible 
 paths go down. The link between nodes 2 and 3 will go down at 40 seconds, and will come back up at 80 seconds
 Simulated Run Time: 120 seconds
-Noise model: At 40 seconds the link between 2 and 3 will go down, and at 80 seconds the link will go back up
+Noise model: no_noise.txt
 Commands to start program:
 make micaz sim
 python partition.py > partition.txt
@@ -114,7 +114,7 @@ itself rather than the routing table. We want to verify poison reverse works cor
 Poison Reverse is working. Advertisements of Node 1 to Node 2 should show infinity to reach Node 4, while the advertisement to Node 3
 should be a finite value. 16 is infinity in our code.
 Simulated Run Time: 40 seconds
-Noise Model: None
+Noise model: no_noise.txt
 make micaz sim
 python triangle.py > triangle.txt
 
@@ -148,7 +148,7 @@ table data being sent. If its a new round, then the sequence number should incre
 because it did not arrive in a specific packet, and lastly there will be a final packet which contains destination 0 to indicate that
 all data entries have been sent
 Simulated Run Time: 400 seconds
-Noise model: None
+Noise model: no_noise.txt
 Commands to start program:
 make micaz sim
 python medium_line.py > medium_line.txt
@@ -208,3 +208,22 @@ Packet 4:
 0:4:39.998185116 DEBUG (8): DV: got tuple dest 7 nextHop 7 cost 1
 0:4:39.998185116 DEBUG (8): DV: after tuple: route to 7 via 7 cost 1 (backup via 0 cost 16)
 0:4:39.998185116 DEBUG (8): DV: got tuple dest 0 nextHop 7 cost 16
+
+
+Test 5: Packet Capacity
+Topology File Used: line.topo
+Python Script Used: iplossttltest.py
+Description of Script: 
+
+Simulated Run Time: 120 seconds
+Noise model: lossy_noise.txt
+Commands to start program:
+make micaz sim
+python iplossttltest.py > outputip.txt
+
+Expiration of Packet due to small TTL
+0:3:43.683594160 DEBUG (1): IP: sending src 1 dest 4 with TTL 2
+0:3:43.683594160 DEBUG (1): Routing Packet - src: 1, dest: 4, seq: 0, next hop: 2, cost: 3
+0:3:43.735519481 DEBUG (2): IP: sending src 1 dest 4 with TTL 1
+0:3:43.735519481 DEBUG (2): Routing Packet - src: 1, dest: 4, seq: 0, next hop: 3, cost: 2
+0:3:43.950073438 DEBUG (3): IP: DROP TTL expired - src: 1, dest: 4, seq: 0
