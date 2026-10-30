@@ -2,19 +2,7 @@
 # Expected: 1->4 via 2 cost 3 and 4->1 via 3 cost 3 in the 1st and 3rd dump,
 # no route between the two halves (INF or missing) in the 2nd dump.
 # "TTL2" pings (path is 3 hops): must expire at node 3 ("IP: DROP TTL expired") and never be delivered.
-#! /usr/bin/python
-# Loss and packet lifetime test: 4-node line 1-2-3-4 (topo/line.topo, links -54 dBm), lossy radio.
-# Noise: noise/lossy_noise.txt, uniform -80..-58 dBm (created below the first time), TOSSIM seed 160.
-# Boot: bootAll (all nodes start at about the same time). On this line, runTime(1) is about 2 s of simulated time.
-#
-# Part 1  wait 25 (~50 s), dump tables; cut link 2-3, wait 25 (~50 s), dump; restore it, wait 40 (~80 s), dump.
-#         Expected: 1->4 via 2 cost 3 and 4->1 via 3 cost 3 in the 1st and 3rd dump,
-#         no route between the two halves (INF or missing) in the 2nd dump.
-# Part 2  "TTL2" pings (path is 3 hops): must expire at node 3 ("IP: DROP TTL expired") and never be delivered.
-#
-# Run:    python lossTtlTest.py > out.txt
-# Read:   grep -n "=====\|Routing table\|VALID\|INF" out.txt      (the three tables)
-#         grep "TTL expired\|PING from\|PING_REPLY" out.txt        (part 2)
+
 import os
 import sys
 from TestSim import TestSim
