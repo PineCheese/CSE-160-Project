@@ -210,7 +210,7 @@ Packet 4:
 0:4:39.998185116 DEBUG (8): DV: got tuple dest 0 nextHop 7 cost 16
 
 
-Test 5: Packet Capacity
+Test 5: Loss and Packet Lifetime
 Topology File Used: line.topo
 Python Script Used: iplossttltest.py
 Description of Script: Loss and packet lifetime test (lossTtlTest.py). This test runs on a 4-node line (1–2–3–4, links at -54 dBm) under a lossy noise model: uniform random noise from -80 to -58 dBm. It is generated with a fixed formula and a fixed TOSSIM seed, so the run is reproducible. It has two parts. First, it shows that distance vector routing recovers from missed advertisements. Then after the network converges, link 2–3 is removed and then restored. Latly, the routing tables are dumped after each phase. The expected result is that nodes 1 and 4 have routes to each other at cost 3 before the cut, have no route to each other while the link is down, and regain the same routes by themselves after the restore, with no command given. Second, it shows packet lifetime. Three pings are sent from node 1 to node 4, whose path is 3 hops, each with a starting TTL of 2. Each one must be forwarded by nodes 1 and 2 and then dropped at node 3. Node 4 never receives it, no reply is sent, and no circulation afterwards. Waiting times are in simulated time: 50s to converge, 50  after the cut, and 80 s after the restore, which covers several lost advertisement rounds since adverts go out every 3 to 5s.
