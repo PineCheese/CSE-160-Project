@@ -37,18 +37,18 @@ implementation {
         pack sendPackage;
         sendPackage.src = TOS_NODE_ID;
         sendPackage.dest = dest;
-        sendPackage.TTL = MAX_TTL;                 //change was 0
+        sendPackage.TTL = MAX_TTL;                
         sendPackage.seq = sequenceNumber;
         sequenceNumber++;                         
         sendPackage.protocol = protocol;
         
         memcpy(sendPackage.payload, payload, PACKET_MAX_PAYLOAD_SIZE);
 
-        if(dest == TOS_NODE_ID){                   //ping to myself
+        if(dest == TOS_NODE_ID){ //ping to myself
             signal IP.receive(&sendPackage);
             return SUCCESS;
         }
-        return forward(&sendPackage);              // change was Sender.send(sendPackage, AM_BROADCAST_ADDR)
+        return forward(&sendPackage); // change was Sender.send(sendPackage, AM_BROADCAST_ADDR)
     }
 
     command error_t IP.sendWithTTL(uint16_t dest, uint8_t protocol, uint8_t ttl, uint8_t *payload) {
@@ -77,7 +77,7 @@ implementation {
         if(len != sizeof(pack)){
             return msg;
         }
-        memcpy(&p, payload, sizeof(pack));         //own copy, the receive buffer is given back
+        memcpy(&p, payload, sizeof(pack));         
 
         if(p.dest == TOS_NODE_ID){
             if(p.TTL > 0){
@@ -91,7 +91,7 @@ implementation {
             dbg(ROUTING_CHANNEL, "IP: DROP TTL expired - src: %hu, dest: %hu, seq: %hu\n", p.src, p.dest, p.seq);
         } 
         else {
-            p.TTL = p.TTL - 1;                     // decrement once, never reset
+            p.TTL = p.TTL - 1;                   
             forward(&p);
         }
         return msg;
