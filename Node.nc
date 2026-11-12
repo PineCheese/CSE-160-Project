@@ -29,6 +29,8 @@ module Node{
 
    uses interface DistanceVector;
    uses interface IP;
+
+   uses interface TCP;
 }
 
 implementation{
@@ -118,6 +120,10 @@ implementation{
             dbg(GENERAL_CHANNEL, "PING_REPLY from %hhu: %s\n", myMsg -> src, myMsg -> payload);
             break;
 
+         case PROTOCOL_TCP:
+            call TCP.receive(myMsg);
+            break;
+
          default:
             dbg(GENERAL_CHANNEL, "Unknown protocol %hhu from %hhu\n", myMsg -> protocol, myMsg -> src);
       }
@@ -154,15 +160,6 @@ implementation{
           
       }
    }
-
-   // event void DistanceVector.fillNeighbors(pack *myMsg){
-   //    switch(myMsg->protocol){
-   //       case PROTOCOL_ROUTINGNEIGHBOR:
-
-   //    }
-   // }
-
-   // event void DistanceVector.
 
    event void CommandHandler.printNeighbors(){
       call NDiscovery.printNeighbors();

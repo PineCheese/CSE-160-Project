@@ -8,8 +8,8 @@ implementation {
     components TCPP;
     TCP = TCPP.TCP;
 
-    components DistanceVectorC;
-    TCP.DistanceVector -> DistanceVectorC;
+    components IPC;
+    TCPP.IP -> IPC;
 
     components new TimerMilliC() as slidingWindowInTimer;
     TCPP.slidingWindowInTimer -> slidingWindowInTimer;
