@@ -221,6 +221,22 @@ Commands to start program:
 make micaz sim
 python iplossttltest.py > outputip.txt
 
+Route going down
+0:1:58.654297181 DEBUG (2): Routing table of node 2:
+0:1:58.654297181 DEBUG (2): Dest	NextHop	Cost	State
+0:1:58.654297181 DEBUG (2): 2	2	0	VALID
+0:1:58.654297181 DEBUG (2): 3	-	INF	UNREACHABLE
+0:1:58.654297181 DEBUG (2): 1	1	1	VALID
+0:1:58.654297181 DEBUG (2): 4	-	INF	UNREACHABLE
+
+Route Back Up:
+0:3:31.583984518 DEBUG (2): Routing table of node 2:
+0:3:31.583984518 DEBUG (2): Dest	NextHop	Cost	State
+0:3:31.583984518 DEBUG (2): 2	2	0	VALID
+0:3:31.583984518 DEBUG (2): 3	3	1	VALID
+0:3:31.583984518 DEBUG (2): 1	1	1	VALID
+0:3:31.583984518 DEBUG (2): 4	3	2	VALID
+
 Expiration of Packet due to small TTL
 0:3:43.683594160 DEBUG (1): IP: sending src 1 dest 4 with TTL 2
 0:3:43.683594160 DEBUG (1): Routing Packet - src: 1, dest: 4, seq: 0, next hop: 2, cost: 3
