@@ -10,4 +10,10 @@ implementation {
 
     components DistanceVectorC;
     TCP.DistanceVector -> DistanceVectorC;
+
+    components new TimerMilliC() as slidingWindowInTimer;
+    TCPP.slidingWindowInTimer -> slidingWindowInTimer;
+
+    components new TimerMilliC() as slidingWindowOutTimer;
+    TCPP.slidingWindowOutTimer -> slidingWindowOutTimer;
 }

@@ -18,6 +18,10 @@ module TCPP {
     uses interface Timer<TMilli> as distanceVectorTimer;
     uses interface Timer<TMilli> as delayTimer;
     uses interface Timer<TMilli> as fTableTimer;
+
+    uses interface Timer<TMilli> as slidingWindowInTimer;
+    uses interface Timer<TMilli> as slidingWindowOutTimer;
+
     uses interface Random;
 }
 
@@ -47,10 +51,42 @@ implementation {
         uint8_t inPeerWindow;
     } reachableAddresses;
 
+    typedef struct {
+        uint8_t sequenceNumberSecondLast;
+        uint8_t sequenceNumberLast;
+        uint8_t active;
+    } slidingWindow;
+
     #define NODES 256 
+    #define WINDOW 10
 
     location reachableAddresses[NODES];
+    slidingWindowOut slidingWindow[WINDOW];
+    slidingWindowIn slidingWindow[WINDOW];
 
+
+    //These are called repeatedly, if they have the same sequence number, then it means that they have not sent out a packet
+    event void slidingWindowInTimer.fired(){
+        uint8_t i = 0;
+        for(i = 0; i < WINDOW; i++){
+            if(slidingWindowIn[i].sequenceNumberSecondLast == slidingWindowIn[i].sequenceNumberLast && slidingWindowIn[i].active == 1){
+                //Need to call for a refire
+            } else {
+                slidingWindowIn[i].sequenceNumberSecondLast = slidingWindowIn[i].sequenceNumberLast;
+            }
+        }
+    }
+
+    event void slidingWindowOutTimer.fired(){
+        uint8_t i = 0;
+        for(i = 0; i < WINDOW; i++){
+            if(slidingWindowOut[i].sequenceNumberSecondLast == slidingWindowOut[i].sequenceNumberLast && slidingWindowOut[i].active == 1){
+                //Need to call for a refire
+            } else {
+                slidingWindowOut[i].sequenceNumberSecondLast = slidingWindowOut[i].sequenceNumberLast;
+            }
+        }
+    }
 
     //Specifically to forward packets
     error_t forward(pack *p) {
@@ -112,7 +148,7 @@ implementation {
                 location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
                 send(FIN ACK);
             } else if(FIN ACK){
-
+                slidingWindowInTimer.stop();
             }
 
         } 
