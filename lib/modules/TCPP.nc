@@ -280,6 +280,9 @@ implementation {
                 location[srcIndex].outOldestUnAckByte = 1;
                 // Fill in the packets with numbers, then send the data
                 for(i = 0; i < WINDOW; i++){
+                    printByte[i].first = (i * (PACKETBYTES - 2)) + 1;
+                    printByte[i].last = ((i + 1) * (PACKETBYTES - 2));
+                    printByte[i].active = 0;
                     for(j = 2; j < PACKETBYTES; j++){
                         packetInfo[j] = (i * (PACKETBYTES - 2)) + j - 1;
                         location[srcIndex].outUnsentByte = packetInfo[j] + 1;
@@ -371,6 +374,7 @@ implementation {
                 //Means successfully got back
                 uint8_t startingByte = packetInfo[2];
                 uint8_t index = 0;
+                uint8_t indexPrint = 0;
                 uint8_t i = 0;
 
                 for(i = 0; i < WINDOW; i++ ){
@@ -379,6 +383,17 @@ implementation {
                         i = NODES;
                     }
                 }
+
+                for(i = 0; i < WINDOW; i++){
+                    if(printByte[i].first == startingByte){
+                        indexPrint = 0;
+                        i = NODES;
+                    }
+                }
+
+                //Print the received bytes before doing more opperations
+                printByte[indexPrint].active = 1;
+                call TCP.printBytesAvailable(p.src);
 
                 //Shift all nodes which come after it in the data forwards, and make sure to clean the data
                 for(i = index; i < WINDOW - 1; i++){
@@ -394,6 +409,21 @@ implementation {
                 }
 
                 location[srcIndex].outOldestUnAckByte = slidingWindowOut[i].sequenceNumberLast; 
+
+                //Get index of first available print byte position
+                for(i = 0; i < WINDOW; i++){
+                    if(printByte[i].first == 0){
+                        indexPrint = i;
+                        i = WINDOW;
+                    }
+                }
+                //Temp solution for assuming divisible by 8, will need to change this later
+                printByte[indexPrint].first = location[srcIndex].outUnsentByte + 1;
+                printByte[indexPrint].last = printByte[indexPrint].first + 8;
+                printByte[indexPrint].active = 0;
+
+                //Send out a new value
+
                 for(i = 2; i < PACKETBYTES; i++){
                     packetInfo[j] = location[srcIndex].outUnsentByte + j - 1;
                 }
