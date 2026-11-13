@@ -119,6 +119,22 @@ implementation {
         return SUCCESS;
     }
 
+    //This is supposed to be the starting send function called by test cases in order to get the loop going
+    command error_t TCP.startingSend(uint16_t dest){
+        packetInfo[0] = 1;
+        packetInfo[0] = 0;
+        //Tell sliding window variable that a packet is out at the moment, we will have to keep track locally that the packet is supposed to be a SYN
+        //even though it shouldnt be byte 1, this is effectively a temp solution for time being
+        slidingWindowOut[0].sequenceNumberSecondLast = 0;
+        slidingWindowOut[0].sequenceNumberLast = 1;
+        slidingWindowOut[0].active = 1;
+        slidingWindowOut[0].retryAttemptsRemaining = 3;
+        //Start periodic callbacks
+        slidingWindowOutTimer.startPeriodic(2000);
+
+        call TCP.send(dest, 15);
+    }
+
     //Send a packet
     command error_t TCP.send(uint16_t dest, uint8_t TTL){
         
@@ -162,6 +178,7 @@ implementation {
                 location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
                 packetInfo[0] = 1;
                 packetInfo[1] = 2;
+                
 
                 send(p.src, 15);
             //If received SYN ACK
@@ -169,6 +186,13 @@ implementation {
                 location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
                 packetInfo[0] = 2;
                 packetInfo[1] = 0;
+
+                //Got a response back so need to stop the timer and clear the fields
+                slidingWindowOutTimer.stop();
+                slidingWindowOut[0].sequenceNumberSecondLast = 0;
+                slidingWindowOut[0].sequenceNumberLast = 0;
+                slidingWindowOut[0].active = 0;
+                slidingWindowOut[0].retryAttemptsRemaining = 0;
 
             // If received ACK
             } else if(p[[0] == 2]){
