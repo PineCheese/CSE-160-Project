@@ -62,18 +62,25 @@ implementation {
 
     //This is just a temp solution
     typedef struct {
-        uint8_t byteOfData;
+        uint16_t byteOfData;
     } byteOfData;
+
+    typedef struct {
+        uint16_t first;
+        uint16_t last;
+    } printingBytes;
 
     #define NODES 256 
     //Move to a higher number later as right now its stop and wait
     #define WINDOW 1
-    #define PACKETBYTES 20
+    //Sends 8 bytes of data at once only
+    #define PACKETBYTES 10
 
     location reachableAddresses[NODES];
     slidingWindowOut slidingWindow[WINDOW];
-    slidingWindowIn slidingWindow[WINDOW]; // Only a variable which tracks outstanding bytes
+    slidingWindowIn slidingWindow[WINDOW]; // Only a variable which tracks the 4 highest bytes its received so far
     packetInfo byteOfData[PACKETBYTES];
+    printByte printingBytes[WINDOW];
 
 
     //These are called repeatedly, if they have the same sequence number, then it means that they have not sent out a packet
@@ -165,6 +172,48 @@ implementation {
 
     }
 
+    command void TCP.printBytesAvailable(uint16_t dest){
+        //Find index in table
+        uint8_t i = 0;
+        uint8_t j = 0;
+        uint8_t srcIndex = 0;
+        for(i = 0; i < NODES; i++){
+            if(p.src = location[i].inQueuedBytes){
+                srcIndex = i;
+                i = NODES;
+            }
+        }
+
+        for(i = 0; i < WINDOW; i++){
+            if(location[srcIndex].inQueuedByte == printByte[i].first){
+                dbg(TCP_CHANNEL,"Reading Data:");
+                //Go through and print based on how many bytes were sent over
+                for(j = 0; j < (printByte[i].last - printByte[i].first + 1); j++){
+                    if(printByte[i].first == printByte[i].last){
+                        dbg{TCP_CHANNEL,"%hu",printByte[i].first};
+                    } else {
+
+                        if(printByte[i].first + j != 0){
+                            dbg(TCP_CHANNEL,"%hu,"printByte[i].first + j);
+                            location[i].inQueuedBytes = printByte[i].first + j + 1;
+                        } else {
+                            j = printByte[i].last - printByte[i].first + 1;
+                        }
+                    }
+                }
+                dbg(TCP_CHANNEL,"\n");
+                //Shift everything down one
+                for(j = 1; j < WINDOW; j++){
+                    printByte[j - 1].first = printByte[j].first;
+                    printByte[j].last = printByte[j].last;
+                }
+                i--;
+            } else {
+                i = WINDOW;
+            }
+        }
+    }
+
     //Receive a packet
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
         pack p;
@@ -244,8 +293,66 @@ implementation {
             } else if(p[0] == 2 && p[1] == 4){
                 uint8_t i = 0;
                 uint8_t j = 0;
+                uint16_t tempByte = 0;
+                uint16_t initialByte = p[2];
                 packetInfo[0] = 2;
                 packetInfo[1] = 5;
+                //Copy the packet received into the packet being sent back
+                for(i = 2; i < PACKETBYTES; i++){
+                    packetInfo[i] = p[i];
+                }
+
+                for(i = 0; i < WINDOW; i++){
+                    if(initialByte == printByte[i].first){
+                        j = 1; // Means it was a resend of a packet
+                    }
+                }
+
+                if(j == 1){
+
+                    // call TCP.send(p.src, 15); // Just resend ack nothing special
+                } else {
+                    uint16_t lastByte = 0;
+                    //Not on the list
+                    printByte[0].first = initialByte // Will always be bigger than index 0 as a given
+                    //Case where only one byte was sent at the end
+                    if(p[3] == 0){
+                        printByte[0].last = initialByte;
+                    } else {
+                        //Where multiple bytes were sent
+                        lastByte = 3;
+                        //Get largest byte sent
+                        for(i = 4; i < PACKETBYTES; i++){
+                            if(p[i] == 0){
+                                i = PACKETBYTES;
+                            } else {
+                                lastByte = i;
+                            }
+                        }
+                    }
+                    printByte[i].last = p[lastByte];
+
+                    //Move such that its storing the biggest bytes
+                    for(i = 1; i < WINDOW; i++){
+                        if(printByte[i].first < printByte[i - 1].first){
+                            tempByte = printByte[i].first;
+                            printByte[i].first = printByte[i-1].first;
+                            printByte[i-1].first = tempByte;
+                            tempByte = printByte[i].last;
+                            printByte[i].last = printByte[i-1].last;
+                            printByte[i-1].last = tempByte;
+                        }
+                    }
+
+                    call TCP.printBytesAvailable(p.src);
+
+                    //Need to use active variable to say what should be printed
+                    //Keep track of most recent printed out byte, and ifs the expected next byte, then print it out only
+                    //Need to do it based on most recent printed out byte, and keep that tracked, rather than modulus
+                    // Also need to store the last byte send in the package, can be the second last number
+
+                    // call TCP.send(p.src, 15);
+                }
 
                 //Since received, just communicate back the information, worry about flow control later
                 call TCP.send(p.src, 15);
