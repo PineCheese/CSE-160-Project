@@ -68,6 +68,7 @@ implementation {
     typedef struct {
         uint16_t first;
         uint16_t last;
+        uint8_t active;
     } printingBytes;
 
     #define NODES 256 
@@ -185,7 +186,8 @@ implementation {
         }
 
         for(i = 0; i < WINDOW; i++){
-            if(location[srcIndex].inQueuedByte == printByte[i].first){
+            //Active only matters on sending node, as to when it wont always be 1
+            if(location[srcIndex].inQueuedByte == printByte[i].first && printByte[i].active == 1){
                 dbg(TCP_CHANNEL,"Reading Data:");
                 //Go through and print based on how many bytes were sent over
                 for(j = 0; j < (printByte[i].last - printByte[i].first + 1); j++){
@@ -205,7 +207,11 @@ implementation {
                 //Shift everything down one
                 for(j = 1; j < WINDOW; j++){
                     printByte[j - 1].first = printByte[j].first;
-                    printByte[j].last = printByte[j].last;
+                    printByte[j - 1].last = printByte[j].last;
+                    printByte[j - 1].active = printByte[j].active;
+                    printByte[j].first = 0;
+                    printByte[j].last = 0;
+                    printByte[j].active = 0;
                 }
                 i--;
             } else {
@@ -315,6 +321,7 @@ implementation {
                     uint16_t lastByte = 0;
                     //Not on the list
                     printByte[0].first = initialByte // Will always be bigger than index 0 as a given
+                    printByte[0].active = 1;
                     //Case where only one byte was sent at the end
                     if(p[3] == 0){
                         printByte[0].last = initialByte;
@@ -341,6 +348,9 @@ implementation {
                             tempByte = printByte[i].last;
                             printByte[i].last = printByte[i-1].last;
                             printByte[i-1].last = tempByte;
+                            tempByte = printByte[i].active;
+                            printByte[i].active = printByte[i-1].active;
+                            printByte[i-1].active = tempByte;
                         }
                     }
 
