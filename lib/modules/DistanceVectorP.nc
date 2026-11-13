@@ -460,6 +460,7 @@ command void DistanceVector.fillNeighbors(uint16_t node) {
     uint16_t i;
     uint16_t emptyIndex = NEIGHBORS;
     uint16_t fTableIndex = NEIGHBORS;
+    call TCP.fillNeighbors(node);
 
     // Initialize the routing table only once
     if (!routingTableInitialized) {

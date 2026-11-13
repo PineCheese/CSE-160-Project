@@ -72,22 +72,23 @@ implementation {
 
     location reachableAddresses[NODES];
     slidingWindowOut slidingWindow[WINDOW];
-    slidingWindowIn slidingWindow[WINDOW];
+    slidingWindowIn slidingWindow[WINDOW]; // Only a variable which tracks outstanding bytes
     packetInfo byteOfData[PACKETBYTES];
 
 
     //These are called repeatedly, if they have the same sequence number, then it means that they have not sent out a packet
-    event void slidingWindowInTimer.fired(){
-        uint8_t i = 0;
-        for(i = 0; i < WINDOW; i++){
-            if(slidingWindowIn[i].sequenceNumberSecondLast == slidingWindowIn[i].sequenceNumberLast && slidingWindowIn[i].active == 1 && slidingWindowIn[i].retryAttemptsRemaining > 0){
-                //Need to call for a refire
-                slidingWindowIn[i].retryAttemptsRemaining = slidingWindowIn[i].retryAttemptsRemaining - 1;
-            } else {
-                slidingWindowIn[i].sequenceNumberSecondLast = slidingWindowIn[i].sequenceNumberLast;
-            }
-        }
-    }
+    //Commented out since I realized only the original sender should have a timer anyways
+    // event void slidingWindowInTimer.fired(){
+    //     uint8_t i = 0;
+    //     for(i = 0; i < WINDOW; i++){
+    //         if(slidingWindowIn[i].sequenceNumberSecondLast == slidingWindowIn[i].sequenceNumberLast && slidingWindowIn[i].active == 1 && slidingWindowIn[i].retryAttemptsRemaining > 0){
+    //             //Need to call for a refire
+    //             slidingWindowIn[i].retryAttemptsRemaining = slidingWindowIn[i].retryAttemptsRemaining - 1;
+    //         } else {
+    //             slidingWindowIn[i].sequenceNumberSecondLast = slidingWindowIn[i].sequenceNumberLast;
+    //         }
+    //     }
+    // }
 
     event void slidingWindowOutTimer.fired(){
         uint8_t i = 0;
@@ -118,6 +119,18 @@ implementation {
         dbg(ROUTING_CHANNEL, "Routing Packet - src: %hu, dest: %hu, seq: %hu, next hop: %hu, cost: %hhu\n", p->src, p->dest, p->seq, nextHop, cost);
         
         return SUCCESS;
+    }
+
+    //Get nodes which can be candidates for potentially having packets sent
+    command void TCP.fillNeighbors(uint16_t node){
+        uint16_t i = 0;
+        for(i = 0; i < NODES; i++){
+            if(location[i].address != 0){
+                location[i].address = node;
+                i = NODES;
+            }
+        }
+
     }
 
     //This is supposed to be the starting send function called by test cases in order to get the loop going
@@ -155,10 +168,17 @@ implementation {
     //Receive a packet
     event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
         pack p;
+        uint8_t destination = 0;
+        uint8_t i = 0;
         if(len != sizeof(pack)){
             return msg;
         }
         memcpy(&p, payload, sizeof(pack));         
+        for(i = 0; i < NODES; i++){
+            if(location[i] == p.src ){
+                destination = i;
+            }
+        }
 
         if(p.dest == TOS_NODE_ID){
             //For if packet is designated for this part
@@ -180,11 +200,11 @@ implementation {
                 packetInfo[0] = 1;
                 packetInfo[1] = 2;
 
-                slidingWindowIn[0].sequenceNumberSecondLast = 0;
-                slidingWindowIn[0].sequenceNumberLast = 1;
+                // slidingWindowIn[0].sequenceNumberSecondLast = 0;
+                // slidingWindowIn[0].sequenceNumberLast = 1;
                 slidingWindowOut[0].active = 1;
                 slidingWindowOut[0].retryAttemptsRemaining = 3;
-                slidingWindowInTimer.startPeriodic(500);
+                // slidingWindowInTimer.startPeriodic(500);
 
                 call TCP.send(p.src, 15);
             //If received SYN ACK
@@ -202,16 +222,19 @@ implementation {
                 slidingWindowOut[0].active = 0;
                 slidingWindowOut[0].retryAttemptsRemaining = 0;
 
+                location[srcIndex].outOldestUnAckByte = 1;
                 // Fill in the packets with numbers, then send the data
                 for(i = 0; i < WINDOW; i++){
                     for(j = 2; j < PACKETBYTES; j++){
                         packetInfo[j] = (i * (PACKETBYTES - 2)) + j - 1;
+                        location[srcIndex].outUnsentByte = packetInfo[j] + 1;
                     }
+                    //Reminder its only the first byte of each message which is being saved
                     slidingWindowOut[i].sequenceNumberLast = (i * (PACKETBYTES - 2)) + 1;
                     slidingWindowOut[i].active = 1;
                     slidingWindowOut[i].retryAttemptsRemaining = 3;
 
-                    //Need a way to update oldestunacknowledgedbyte, which requires getting a reachable address table
+                    
                     call TCP.send(p.dest, 15);
 
                 }
@@ -219,10 +242,46 @@ implementation {
 
             // If received ACK, from initial sender
             } else if(p[0] == 2 && p[1] == 4){
+                uint8_t i = 0;
+                uint8_t j = 0;
+                packetInfo[0] = 2;
+                packetInfo[1] = 5;
 
+                //Since received, just communicate back the information, worry about flow control later
+                call TCP.send(p.src, 15);
             // If received ACK from the receiver
             } else if(p[0] == 2 && p[1] == 5){
-                
+                //Means successfully got back
+                uint8_t startingByte = packetInfo[2];
+                uint8_t index = 0;
+                uint8_t i = 0;
+
+                for(i = 0; i < WINDOW; i++ ){
+                    if(slidingWindowOut[i].sequenceNumberLast == startingByte){
+                        index = i;
+                        i = NODES;
+                    }
+                }
+
+                //Shift all nodes which come after it in the data forwards, and make sure to clean the data
+                for(i = index; i < WINDOW - 1; i++){
+                    slidingWindowOut[i].sequenceNumberSecondLast = slidingWindowOut[i + 1].sequenceNumberSecondLast;
+                    slidingWindowOut[i].sequenceNumberLast = slidingWindowOut[i + 1].sequenceNumberLast;
+                    slidingWindowOut[i].retryAttemptsRemaining = slidingWindowOut[i + 1].retryAttemptsRemaining;
+                    slidingWindowOut[i].active = slidingWindowOut[i + 1].active;
+
+                    slidingWindowOut[i + 1].sequenceNumberSecondLast = 0;
+                    slidingWindowOut[i + 1].sequenceNumberLast = 0;
+                    slidingWindowOut[i + 1].retryAttemptsRemaining = 0;
+                    slidingWindowOut[i + 1].active = 0;
+                }
+
+                location[srcIndex].outOldestUnAckByte = slidingWindowOut[i].sequenceNumberLast; 
+                for(i = 2; i < PACKETBYTES; i++){
+                    packetInfo[j] = location[srcIndex].outUnsentByte + j - 1;
+                }
+
+                call TCP.send(p.src, 15);
             //If received FIN
             } else if(p[0] == 3){
 
@@ -232,7 +291,7 @@ implementation {
                 send(p.src,15);
             //If received FIN ACK
             } else if(p[0] == 3 && p[1] == 2){
-                slidingWindowInTimer.stop();
+                // slidingWindowInTimer.stop();
             }
 
         } 
