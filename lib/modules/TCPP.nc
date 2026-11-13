@@ -30,6 +30,7 @@ implementation {
     //Need to add more variables here to account for sliding window
     typedef struct {
         uint16_t address;
+        //Sequence number needs to count bytes, might need to just remove sequenceNumber and use one of the below variables
         uint8_t sequenceNumber;
         uint8_t wrapAround;
         uint8_t sequenceNumberReceived;
@@ -54,23 +55,33 @@ implementation {
     typedef struct {
         uint8_t sequenceNumberSecondLast;
         uint8_t sequenceNumberLast;
+        uint8_t retryAttemptsRemaining;
         uint8_t active;
     } slidingWindow;
 
+
+    //This is just a temp solution
+    typedef struct {
+        uint8_t byteOfData;
+    } byteOfData;
+
     #define NODES 256 
-    #define WINDOW 10
+    //Move to a higher number later as right now its stop and wait
+    #define WINDOW 1
 
     location reachableAddresses[NODES];
     slidingWindowOut slidingWindow[WINDOW];
     slidingWindowIn slidingWindow[WINDOW];
+    packetInfo byteOfData[20];
 
 
     //These are called repeatedly, if they have the same sequence number, then it means that they have not sent out a packet
     event void slidingWindowInTimer.fired(){
         uint8_t i = 0;
         for(i = 0; i < WINDOW; i++){
-            if(slidingWindowIn[i].sequenceNumberSecondLast == slidingWindowIn[i].sequenceNumberLast && slidingWindowIn[i].active == 1){
+            if(slidingWindowIn[i].sequenceNumberSecondLast == slidingWindowIn[i].sequenceNumberLast && slidingWindowIn[i].active == 1 && slidingWindowIn[i].retryAttemptsRemaining > 0){
                 //Need to call for a refire
+                slidingWindowIn[i].retryAttemptsRemaining = slidingWindowIn[i].retryAttemptsRemaining - 1;
             } else {
                 slidingWindowIn[i].sequenceNumberSecondLast = slidingWindowIn[i].sequenceNumberLast;
             }
@@ -80,8 +91,9 @@ implementation {
     event void slidingWindowOutTimer.fired(){
         uint8_t i = 0;
         for(i = 0; i < WINDOW; i++){
-            if(slidingWindowOut[i].sequenceNumberSecondLast == slidingWindowOut[i].sequenceNumberLast && slidingWindowOut[i].active == 1){
+            if(slidingWindowOut[i].sequenceNumberSecondLast == slidingWindowOut[i].sequenceNumberLast && slidingWindowOut[i].active == 1 && slidingWindowOut[i].retryAttemptsRemaining > 0){
                 //Need to call for a refire
+                slidingWindowOut[i].retryAttemptsRemaining = slidingWindowOut[i].retryAttemptsRemaining - 1;
             } else {
                 slidingWindowOut[i].sequenceNumberSecondLast = slidingWindowOut[i].sequenceNumberLast;
             }
@@ -94,11 +106,11 @@ implementation {
         uint8_t cost = 0;
 
         if(!call DistanceVector.getRoute(p->dest, &nextHop, &cost)){
-            dbg(ROUTING_CHANNEL, "IP: DROP no route - src: %hu, dest: %hu, seq: %hu\n", p->src, p->dest, p->seq);
+            dbg(ROUTING_CHANNEL, "TCP: DROP no route - src: %hu, dest: %hu, seq: %hu\n", p->src, p->dest, p->seq);
             return FAIL;
         }
         if(call Sender.send(*p, nextHop) != SUCCESS){
-            dbg(ROUTING_CHANNEL, "IP: DROP send queue full - src: %hu, dest: %hu, seq: %hu\n", p->src, p->dest, p->seq);
+            dbg(ROUTING_CHANNEL, "TCP: DROP send queue full - src: %hu, dest: %hu, seq: %hu\n", p->src, p->dest, p->seq);
             return FAIL;
         }
         
@@ -108,8 +120,16 @@ implementation {
     }
 
     //Send a packet
-    command error_t TCP.send(uint16_t dest){
-        // ************* Need a way to get flags to be attached to a packet
+    command error_t TCP.send(uint16_t dest, uint8_t TTL){
+        
+        pack sendPackage;
+        sendPackage.src = TOS_NODE_ID;
+        sendPackage.dest = dest;
+        sendPackage.TTL = TTL;
+
+        memcpy(sendPackage.payload, packetInfo, 20);
+        //Assumes direct neighbor for now, need to change***
+        call Sender.send(sendPackage, dest);
         
         
 
@@ -135,19 +155,33 @@ implementation {
                     i = NODES;
                 }
             }
-            //SYN
-            if(SYN){
-                location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
-                send(SYN ACK);
-            } else if(SYN ACK){
-                location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
-                send(SYN ACK);
-            } else if(ACK){
+            //Null (0), SYN (1), ACK (2), FIN (3)
 
-            } else if(FIN){
+            //If received SYN
+            if(p[0] == 1 && p[1] == 0){
                 location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
-                send(FIN ACK);
-            } else if(FIN ACK){
+                packetInfo[0] = 1;
+                packetInfo[1] = 2;
+
+                send(p.src, 15);
+            //If received SYN ACK
+            } else if(p[0] == 1 && p[1] == 0){
+                location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
+                packetInfo[0] = 2;
+                packetInfo[1] = 0;
+
+            // If received ACK
+            } else if(p[[0] == 2]){
+
+            //If received FIN
+            } else if(p[0] == 3){
+
+                location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
+                packetInfo[0] = 3;
+                packetInfo[1] = 2;
+                send(p.src,15);
+            //If received FIN ACK
+            } else if(p[0] == 3 && p[1] == 2){
                 slidingWindowInTimer.stop();
             }
 
