@@ -72,7 +72,7 @@ implementation {
     location reachableAddresses[NODES];
     slidingWindowOut slidingWindow[WINDOW];
     slidingWindowIn slidingWindow[WINDOW];
-    packetInfo byteOfData[20];
+    packetInfo byteOfData[12];
 
 
     //These are called repeatedly, if they have the same sequence number, then it means that they have not sent out a packet
