@@ -68,11 +68,12 @@ implementation {
     #define NODES 256 
     //Move to a higher number later as right now its stop and wait
     #define WINDOW 1
+    #define PACKETBYTES 20
 
     location reachableAddresses[NODES];
     slidingWindowOut slidingWindow[WINDOW];
     slidingWindowIn slidingWindow[WINDOW];
-    packetInfo byteOfData[12];
+    packetInfo byteOfData[PACKETBYTES];
 
 
     //These are called repeatedly, if they have the same sequence number, then it means that they have not sent out a packet
@@ -130,7 +131,7 @@ implementation {
         slidingWindowOut[0].active = 1;
         slidingWindowOut[0].retryAttemptsRemaining = 3;
         //Start periodic callbacks
-        slidingWindowOutTimer.startPeriodic(2000);
+        slidingWindowOutTimer.startPeriodic(500);
 
         call TCP.send(dest, 15);
     }
@@ -171,32 +172,57 @@ implementation {
                     i = NODES;
                 }
             }
-            //Null (0), SYN (1), ACK (2), FIN (3)
+            //Null (0), SYN (1), ACK (2), FIN (3), Starting that the node is sending the data intially (4), Stating that the node is confirming the data was received and communicating back to the node (5)
 
             //If received SYN
             if(p[0] == 1 && p[1] == 0){
                 location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
                 packetInfo[0] = 1;
                 packetInfo[1] = 2;
-                
 
-                send(p.src, 15);
+                slidingWindowIn[0].sequenceNumberSecondLast = 0;
+                slidingWindowIn[0].sequenceNumberLast = 1;
+                slidingWindowOut[0].active = 1;
+                slidingWindowOut[0].retryAttemptsRemaining = 3;
+                slidingWindowInTimer.startPeriodic(500);
+
+                call TCP.send(p.src, 15);
             //If received SYN ACK
             } else if(p[0] == 1 && p[1] == 0){
+                uint8_t i = 0;
+                uint8_t j = 0;
                 location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
                 packetInfo[0] = 2;
-                packetInfo[1] = 0;
+                packetInfo[1] = 4;
 
-                //Got a response back so need to stop the timer and clear the fields
+                //Got a response back so need to stop the timer and clear the fields, then restart timer again as we are properly sending information
                 slidingWindowOutTimer.stop();
                 slidingWindowOut[0].sequenceNumberSecondLast = 0;
                 slidingWindowOut[0].sequenceNumberLast = 0;
                 slidingWindowOut[0].active = 0;
                 slidingWindowOut[0].retryAttemptsRemaining = 0;
 
-            // If received ACK
-            } else if(p[[0] == 2]){
+                // Fill in the packets with numbers, then send the data
+                for(i = 0; i < WINDOW; i++){
+                    for(j = 2; j < PACKETBYTES; j++){
+                        packetInfo[j] = (i * (PACKETBYTES - 2)) + j - 1;
+                    }
+                    slidingWindowOut[i].sequenceNumberLast = (i * (PACKETBYTES - 2)) + 1;
+                    slidingWindowOut[i].active = 1;
+                    slidingWindowOut[i].retryAttemptsRemaining = 3;
 
+                    //Need a way to update oldestunacknowledgedbyte, which requires getting a reachable address table
+                    call TCP.send(p.dest, 15);
+
+                }
+                slidingWindowOutTimer.startPeriodic(500);
+
+            // If received ACK, from initial sender
+            } else if(p[0] == 2 && p[1] == 4){
+
+            // If received ACK from the receiver
+            } else if(p[0] == 2 && p[1] == 5){
+                
             //If received FIN
             } else if(p[0] == 3){
 
