@@ -5,458 +5,571 @@
 module TCPP {
     provides interface TCP;
 
-    uses interface Receive;
-    uses interface SimpleSend as Sender;
-    uses interface DistanceVector;
-    uses interface AMPacket;
-    uses interface NeighborTable;
-
-    uses interface Timer<TMilli> as updateTimer;
-    uses interface Timer<TMilli> as sendTimer;
-    uses interface Timer<TMilli> as maintTimer;
-    uses interface Timer<TMilli> as triggerTimer;
-    uses interface Timer<TMilli> as distanceVectorTimer;
-    uses interface Timer<TMilli> as delayTimer;
-    uses interface Timer<TMilli> as fTableTimer;
-
-    uses interface Timer<TMilli> as slidingWindowInTimer;
+    uses interface IP;
     uses interface Timer<TMilli> as slidingWindowOutTimer;
-
-    uses interface Random;
 }
 
 implementation {
 
-    //Need to add more variables here to account for sliding window
+    // Keep constants in named definitions: header widths, maximum data length, connection-table
+    // size, buffer capacities, sender window, retry interval, retry limit, and closing-state retention.
+    #define NODES 8 // connection slots
+    #define WINDOW 1 // data segments allowed outstanding: 1 = stop and wait. Raise it for sliding window.
+    #define TRACKED (NODES * (WINDOW + 1)) // per connection: window data segments plus one control segment (SYN, SYN-ACK or FIN)
+    #define BUFFER_SIZE 128
+    #define TICK_MS 250              
+    #define RTO_TICKS 10 // retransmission timeout
+    #define MAX_RETRIES 5 // dead peer fails after about 12.5s
+    #define TIME_WAIT_TICKS 60 // closing state kept 15 s, longer than the retry window
+    #define ISN_CLIENT 100 // fixed initial sequence numbers, one per direction
+    #define ISN_SERVER 300
+
+    // packet info layout (20 bytes = PACKET_MAX_PAYLOAD_SIZE)
+    #define F_SRCPORT 0
+    #define F_DESTPORT 1
+    #define F_FLAGS 2
+    #define F_SEQ 3                 
+    #define F_ACK 5                  
+    #define F_WINDOW 7              
+    #define F_LEN 8                  
+    #define F_DATA 9                 
+    #define MAX_DATA (PACKET_MAX_PAYLOAD_SIZE - F_DATA) // 11 data bytes per segment
+
+    // flags: SYN-ACK = SYN | ACK
+    #define FLAG_SYN 0x01
+    #define FLAG_ACK 0x02
+    #define FLAG_FIN 0x04
+    #define FLAG_DATA 0x08
+
+    // states
+    #define ST_CLOSED 0
+    #define ST_LISTEN 1
+    #define ST_SYN_SENT 2
+    #define ST_SYN_RCVD 3
+    #define ST_ESTABLISHED 4
+    #define ST_FIN_SENT 5            
+    #define ST_FIN_WAIT 6            
+    #define ST_LAST_ACK 7            
+    #define ST_TIME_WAIT 8           
+
     typedef struct {
-        uint16_t address;
-        //Sequence number needs to count bytes, might need to just remove sequenceNumber and use one of the below variables
-        uint8_t sequenceNumber;
-        uint8_t wrapAround;
-        uint8_t sequenceNumberReceived;
-        uint8_t wrapAroundReceived;
+        uint16_t address;                 
+        uint8_t state;
+        uint8_t localPort;
+        uint8_t remotePort;
+        uint8_t opener; // 1 = this node opened the connection (the client)
+        uint16_t sendBase; // sequence number of the first data byte we send (initial number + 1)
+        uint16_t sequenceNumberReceived; // next byte expected from the peer: the cumulative ACK we send
+        uint16_t inBase; // sequence number of the peer's first data byte
 
-        //Need variables like these for each direction
-        uint8_t outOldestUnAckByte;
-        uint8_t outUnsentByte;
-        uint8_t outQueuedByte;
-        uint8_t outRetainedByte;
-        uint8_t outSenderLimit;
-        uint8_t outPeerWindow;
+        // variables for the sending direction
+        uint16_t outOldestUnAckByte;      
+        uint16_t outUnsentByte;           
+        uint16_t outQueuedByte;          
+        uint16_t outRetainedByte;        
+        uint16_t outSenderLimit;          
+        uint16_t outPeerWindow; // latest window the peer advertised (not obeyed until flow control)
 
-        uint8_t inOldestUnAckByte;
-        uint8_t inUnsentByte;
-        uint8_t inQueuedByte;
-        uint8_t inRetainedByte;
-        uint8_t inSenderLimit;
-        uint8_t inPeerWindow;
+        uint16_t ackedBytes;              
+        uint16_t consumedBytes;           
+        uint16_t mismatches; // consumed bytes that did not equal k mod 256
+        uint8_t closeCountdown; // ticks left in TIME_WAIT
     } reachableAddresses;
 
+    // One entry per segment that is waiting for an ACK. The timer counts its countdown down, so the wait is always
+    // the full timeout, and an ACK switches the entry off, so an acknowledged segment is never resent.
     typedef struct {
-        uint8_t sequenceNumberSecondLast;
-        uint8_t sequenceNumberLast;
+        uint8_t connection; // index into location
+        uint8_t flags; // what to resend: SYN, SYN|ACK, FIN or DATA
+        uint16_t sequenceNumber;          
+        uint8_t len; // data bytes
+        uint8_t countdown; // ticks left before it is resent
         uint8_t retryAttemptsRemaining;
         uint8_t active;
     } slidingWindow;
 
+    reachableAddresses location[NODES];
+    slidingWindow slidingWindowOut[TRACKED];
+    uint8_t packetInfo[PACKET_MAX_PAYLOAD_SIZE];
+    bool initialized = FALSE;
 
-    //This is just a temp solution
-    typedef struct {
-        uint16_t byteOfData;
-    } byteOfData;
+    void put16(uint8_t *b, uint8_t at, uint16_t v) {
+        b[at] = (uint8_t) (v >> 8);
+        b[at + 1] = (uint8_t) (v & 0xFF);
+    }
 
-    typedef struct {
-        uint16_t first;
-        uint16_t last;
-        uint8_t active;
-    } printingBytes;
+    uint16_t get16(uint8_t *b, uint8_t at) {
+        return (((uint16_t) b[at]) << 8) | b[at + 1];
+    }
 
-    #define NODES 256 
-    //Move to a higher number later as right now its stop and wait
-    #define WINDOW 1
-    //Sends 8 bytes of data at once only
-    #define PACKETBYTES 10
+    // Start the timer the first time transport is used
+    void ensureInit() {
+        if (initialized) {
+            return;
+        }
+        initialized = TRUE;
+        call slidingWindowOutTimer.startPeriodic(TICK_MS);
+    }
 
-    location reachableAddresses[NODES];
-    slidingWindowOut slidingWindow[WINDOW];
-    slidingWindowIn slidingWindow[WINDOW]; // Only a variable which tracks the 4 highest bytes its received so far
-    packetInfo byteOfData[PACKETBYTES];
-    printByte printingBytes[WINDOW];
+    void logConn(uint8_t c, char *what) {
+        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu %s state=%hhu sendUna=%hu sendNext=%hu recvNext=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, what, location[c].state, location[c].outOldestUnAckByte, location[c].outUnsentByte, location[c].sequenceNumberReceived);
+    }
 
+    // Accepted, acknowledged and consumed are three different totals
+    void logProgress(uint8_t c) {
+        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu PROGRESS accepted=%hu acked=%hu consumed=%hu mismatches=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, location[c].outQueuedByte, location[c].ackedBytes, location[c].consumedBytes, location[c].mismatches);
+    }
 
-    //These are called repeatedly, if they have the same sequence number, then it means that they have not sent out a packet
-    //Commented out since I realized only the original sender should have a timer anyways
-    // event void slidingWindowInTimer.fired(){
-    //     uint8_t i = 0;
-    //     for(i = 0; i < WINDOW; i++){
-    //         if(slidingWindowIn[i].sequenceNumberSecondLast == slidingWindowIn[i].sequenceNumberLast && slidingWindowIn[i].active == 1 && slidingWindowIn[i].retryAttemptsRemaining > 0){
-    //             //Need to call for a refire
-    //             slidingWindowIn[i].retryAttemptsRemaining = slidingWindowIn[i].retryAttemptsRemaining - 1;
-    //         } else {
-    //             slidingWindowIn[i].sequenceNumberSecondLast = slidingWindowIn[i].sequenceNumberLast;
-    //         }
-    //     }
-    // }
+    void freeConnection(uint8_t c) {
+        uint8_t t = 0;
+        for (t = 0; t < TRACKED; t++) {
+            if (slidingWindowOut[t].active == 1 && slidingWindowOut[t].connection == c) {
+                slidingWindowOut[t].active = 0;
+            }
+        }
+        location[c].state = ST_CLOSED;
+    }
 
-    event void slidingWindowOutTimer.fired(){
+    // A connection is matched for this node, the local port, the remote node and the remote port
+    uint8_t findConnection(uint8_t localPort, uint16_t remoteAddress, uint8_t remotePort) {
         uint8_t i = 0;
-        for(i = 0; i < WINDOW; i++){
-            if(slidingWindowOut[i].sequenceNumberSecondLast == slidingWindowOut[i].sequenceNumberLast && slidingWindowOut[i].active == 1 && slidingWindowOut[i].retryAttemptsRemaining > 0){
-                //Need to call for a refire
-                slidingWindowOut[i].retryAttemptsRemaining = slidingWindowOut[i].retryAttemptsRemaining - 1;
-            } else {
-                slidingWindowOut[i].sequenceNumberSecondLast = slidingWindowOut[i].sequenceNumberLast;
+        for (i = 0; i < NODES; i++){
+            if (location[i].state != ST_CLOSED && location[i].state != ST_LISTEN && location[i].localPort == localPort && location[i].address == remoteAddress && location[i].remotePort == remotePort){
+                return i;
+            }
+        }
+        return NODES;
+    }
+
+    uint8_t findListener(uint8_t localPort) {
+        uint8_t i = 0;
+        for (i = 0; i < NODES; i++) {
+            if (location[i].state == ST_LISTEN && location[i].localPort == localPort){
+                return i;
+            }
+        }
+        return NODES;
+    }
+
+    uint8_t allocateConnection() {
+        uint8_t i = 0;
+        for(i = 0; i < NODES; i++) {
+            if(location[i].state == ST_CLOSED) {
+                memset(&location[i], 0, sizeof(reachableAddresses)); // every field starts at 0
+                return i;
+            }
+        }
+        return NODES;
+    }
+
+    // Full project: BUFFER_SIZE minus the bytes received but not yet consumed.
+    uint8_t advertisedWindow(uint8_t c) {
+        return BUFFER_SIZE;
+    }
+
+    // data bytes are generated here: byte k of the stream is k mod 256, so a retransmission rebuilds the same bytes.
+    error_t sendSegment(uint8_t c, uint8_t flags, uint16_t seq, uint16_t ack, uint8_t len) {
+        uint8_t j = 0;
+        uint16_t k = 0;
+        
+        memset(packetInfo, 0, PACKET_MAX_PAYLOAD_SIZE);
+        
+        packetInfo[F_SRCPORT] = location[c].localPort;
+        packetInfo[F_DESTPORT] = location[c].remotePort;
+        packetInfo[F_FLAGS] = flags;
+        
+        put16(packetInfo, F_SEQ, seq);
+        put16(packetInfo, F_ACK, ack);
+        
+        packetInfo[F_WINDOW] = advertisedWindow(c);
+        packetInfo[F_LEN] = len;
+        
+        if (flags & FLAG_DATA) {
+            k = seq - location[c].sendBase;
+            for(j = 0; j < len; j++) {
+                packetInfo[F_DATA + j] = (uint8_t) ((k + j) & 0xFF);
+            }
+        }
+        return call IP.sendWithTTL(location[c].address, PROTOCOL_TCP, MAX_TTL, packetInfo);
+    }
+
+    // start watching a segment that needs an ACK
+    void track(uint8_t c, uint8_t flags, uint16_t seq, uint8_t len) {
+        uint8_t t = 0;
+        for (t = 0; t < TRACKED; t++) {
+            if (slidingWindowOut[t].active == 0) {
+                slidingWindowOut[t].connection = c;
+                slidingWindowOut[t].flags = flags;
+                slidingWindowOut[t].sequenceNumber = seq;
+                slidingWindowOut[t].len = len;
+                slidingWindowOut[t].countdown = RTO_TICKS;
+                slidingWindowOut[t].retryAttemptsRemaining = MAX_RETRIES;
+                slidingWindowOut[t].active = 1;
+                return;
+            }
+        }
+        logConn(c, "no free tracking entry");
+    }
+
+    // Send a SYN, SYN-ACK, FIN or DATA segment and watch it. A pure Ack is never retransmitted.
+    void sendTracked(uint8_t c, uint8_t flags, uint16_t seq, uint16_t ack, uint8_t len) {
+        sendSegment(c, flags, seq, ack, len);
+        track(c, flags, seq, len);
+    }
+
+    // A valid cumulative ACK switches off every watched segment it covers
+    void ackTracked(uint8_t c, uint16_t ack) {
+        uint8_t t = 0;
+        uint16_t used = 0;
+        for (t = 0; t < TRACKED; t++) {
+            if (slidingWindowOut[t].active == 1 && slidingWindowOut[t].connection == c) {
+                used = (slidingWindowOut[t].flags & (FLAG_SYN | FLAG_FIN)) ? 1 : slidingWindowOut[t].len;
+                if (slidingWindowOut[t].sequenceNumber + used <= ack) {
+                    slidingWindowOut[t].active = 0;
+                }
             }
         }
     }
 
-    //Specifically to forward packets
-    error_t forward(pack *p) {
-        uint16_t nextHop = 0;
-        uint8_t cost = 0;
+    uint8_t outstandingData(uint8_t c) {
+        uint8_t t = 0;
+        uint8_t n = 0;
+        for (t = 0; t < TRACKED; t++) {
+            if(slidingWindowOut[t].active == 1 && slidingWindowOut[t].connection == c && (slidingWindowOut[t].flags & FLAG_DATA)){
+                n = n + 1;
+            }
+        }
+        return n;
+    }
 
-        if(!call DistanceVector.getRoute(p->dest, &nextHop, &cost)){
-            dbg(ROUTING_CHANNEL, "TCP: DROP no route - src: %hu, dest: %hu, seq: %hu\n", p->src, p->dest, p->seq);
+    // Mid review: only WINDOW (1) segments outstanding.
+    // Full project: also keep outstanding bytes within the peer's advertised window (outPeerWindow).
+    bool windowAllows(uint8_t c, uint8_t len) {
+        return outstandingData(c) < WINDOW;
+    }
+
+    // The one retransmission function: runs only when an active entry's countdown reached 0
+    void resend(uint8_t t) {
+        uint8_t c = slidingWindowOut[t].connection;
+        if (slidingWindowOut[t].retryAttemptsRemaining == 0) {
+            logConn(c, "FAILED: retries exhausted, connection released");
+            freeConnection(c);
+            return;
+        }
+        slidingWindowOut[t].retryAttemptsRemaining = slidingWindowOut[t].retryAttemptsRemaining - 1;
+        slidingWindowOut[t].countdown = RTO_TICKS;
+        logConn(c, "RETRANSMIT");
+        // Mid review: stop-and-wait has only one outstanding.
+        sendSegment(c, slidingWindowOut[t].flags, slidingWindowOut[t].sequenceNumber, location[c].sequenceNumberReceived, slidingWindowOut[t].len);
+    }
+
+    // send the next data segment if the window allows, then send the FIN once every byte is acknowledged
+    void advanceSender(uint8_t c) {
+        uint16_t left = 0;
+        uint8_t len = 0;
+        if (location[c].state != ST_ESTABLISHED || location[c].opener != 1) {
+            return;
+        }
+        if (location[c].outQueuedByte < location[c].outSenderLimit) {
+            left = location[c].outSenderLimit - location[c].outQueuedByte;
+            len = (left > MAX_DATA) ? MAX_DATA : (uint8_t) left;
+            if (!windowAllows(c, len)) {
+                return;
+            }
+            sendTracked(c, FLAG_DATA, location[c].outUnsentByte, location[c].sequenceNumberReceived, len);
+            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu DATA_TX seq=%hu len=%hhu outstanding=%hu peerWnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, location[c].outUnsentByte, len, location[c].outRetainedByte + len, location[c].outPeerWindow);
+            
+            location[c].outUnsentByte = location[c].outUnsentByte + len;
+            location[c].outQueuedByte = location[c].outQueuedByte + len;
+            location[c].outRetainedByte = location[c].outRetainedByte + len;
+        } else if (location[c].outRetainedByte == 0) {
+            logProgress(c);
+            sendTracked(c, FLAG_FIN, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+            location[c].outUnsentByte = location[c].outUnsentByte + 1;
+            location[c].state = ST_FIN_SENT;
+            logConn(c, "FIN_TX");
+        }
+    }
+
+    // One tick: count every watched segment down, and the closing state
+    event void slidingWindowOutTimer.fired() {
+        uint8_t i = 0;
+        for (i = 0; i < TRACKED; i++) {
+            if (slidingWindowOut[i].active == 1) {
+                if (slidingWindowOut[i].countdown > 0) {
+                    slidingWindowOut[i].countdown = slidingWindowOut[i].countdown - 1;
+                }
+                if (slidingWindowOut[i].countdown == 0) {
+                    resend(i);
+                }
+            }
+        }
+        for (i = 0; i < NODES; i++) {
+            if(location[i].state == ST_TIME_WAIT) {
+                if (location[i].closeCountdown > 0) {
+                    location[i].closeCountdown = location[i].closeCountdown - 1;
+                }
+                if (location[i].closeCountdown == 0) {
+                    logConn(i, "TIME_WAIT over, connection released");
+                    freeConnection(i);
+                }
+            }
+        }
+    }
+
+    // start listening on a port, listener stays after a connection is created.
+    command error_t TCP.listen(uint8_t localPort) {
+        uint8_t c = 0;
+        ensureInit();
+        if (findListener(localPort) != NODES) {
             return FAIL;
         }
-        if(call Sender.send(*p, nextHop) != SUCCESS){
-            dbg(ROUTING_CHANNEL, "TCP: DROP send queue full - src: %hu, dest: %hu, seq: %hu\n", p->src, p->dest, p->seq);
+        c = allocateConnection();
+        if (c == NODES) {
             return FAIL;
         }
+        location[c].state = ST_LISTEN;
+        location[c].localPort = localPort;
         
-        dbg(ROUTING_CHANNEL, "Routing Packet - src: %hu, dest: %hu, seq: %hu, next hop: %hu, cost: %hhu\n", p->src, p->dest, p->seq, nextHop, cost);
-        
+        dbg(TRANSPORT_CHANNEL, "node %hu LISTEN on port %hhu\n", TOS_NODE_ID, localPort);
         return SUCCESS;
     }
 
-    //Get nodes which can be candidates for potentially having packets sent
-    command void TCP.fillNeighbors(uint16_t node){
-        uint16_t i = 0;
-        for(i = 0; i < NODES; i++){
-            if(location[i].address != 0){
-                location[i].address = node;
-                i = NODES;
-            }
+    // The client side: open a connection and send `bytes` test bytes once it is established
+    command error_t TCP.startingSend(uint16_t dest, uint8_t srcPort, uint8_t destPort, uint16_t bytes) {
+        uint8_t c = 0;
+        ensureInit();
+        if (findConnection(srcPort, dest, destPort) != NODES) {
+            return FAIL;
         }
-
+        c = allocateConnection();
+        if (c == NODES) {
+            return FAIL;
+        }
+        location[c].address = dest;
+        location[c].localPort = srcPort;
+        location[c].remotePort = destPort;
+        location[c].state = ST_SYN_SENT;
+        location[c].opener = 1;
+        location[c].sendBase = ISN_CLIENT + 1;
+        location[c].outOldestUnAckByte = ISN_CLIENT;
+        location[c].outUnsentByte = ISN_CLIENT + 1; // the SYN uses one sequence number
+        location[c].outSenderLimit = bytes;
+        location[c].outPeerWindow = BUFFER_SIZE;
+        
+        sendTracked(c, FLAG_SYN, ISN_CLIENT, 0, 0);
+        logConn(c, "SYN_TX");
+        return SUCCESS;
     }
 
-    //This is supposed to be the starting send function called by test cases in order to get the loop going
-    command error_t TCP.startingSend(uint16_t dest){
-        packetInfo[0] = 1;
-        packetInfo[0] = 0;
-        //Tell sliding window variable that a packet is out at the moment, we will have to keep track locally that the packet is supposed to be a SYN
-        //even though it shouldnt be byte 1, this is effectively a temp solution for time being
-        slidingWindowOut[0].sequenceNumberSecondLast = 0;
-        slidingWindowOut[0].sequenceNumberLast = 1;
-        slidingWindowOut[0].active = 1;
-        slidingWindowOut[0].retryAttemptsRemaining = 3;
-        //Start periodic callbacks
-        slidingWindowOutTimer.startPeriodic(500);
-
-        call TCP.send(dest, 15);
-    }
-
-    //Send a packet
-    command error_t TCP.send(uint16_t dest, uint8_t TTL){
-        
-        pack sendPackage;
-        sendPackage.src = TOS_NODE_ID;
-        sendPackage.dest = dest;
-        sendPackage.TTL = TTL;
-
-        memcpy(sendPackage.payload, packetInfo, 20);
-        //Assumes direct neighbor for now, need to change***
-        call Sender.send(sendPackage, dest);
-        
-        
-
-    }
-
-    command void TCP.printBytesAvailable(uint16_t dest){
-        //Find index in table
-        uint8_t i = 0;
+    // A TCP packet for THIS node arrives from IP (Node.nc passes it here). IP has already routed and relayed it.
+    command error_t TCP.receive(pack *package){
+        uint8_t seg[PACKET_MAX_PAYLOAD_SIZE];
+        uint8_t flags = 0;
+        uint8_t srcPort = 0;
+        uint8_t destPort = 0;
+        uint8_t len = 0;
+        uint8_t c = 0;
         uint8_t j = 0;
-        uint8_t srcIndex = 0;
-        for(i = 0; i < NODES; i++){
-            if(p.src = location[i].inQueuedBytes){
-                srcIndex = i;
-                i = NODES;
-            }
+        uint16_t seq = 0;
+        uint16_t ack = 0;
+        uint16_t remote = 0;
+        uint16_t k = 0;
+
+        ensureInit();
+        memcpy(seg, package->payload, PACKET_MAX_PAYLOAD_SIZE);        
+        
+        remote = package->src;
+        srcPort = seg[F_SRCPORT];
+        destPort = seg[F_DESTPORT];
+        flags = seg[F_FLAGS];
+        seq = get16(seg, F_SEQ);
+        ack = get16(seg, F_ACK);
+        len = seg[F_LEN];
+        
+        if(len > MAX_DATA) {
+            dbg(TRANSPORT_CHANNEL, "IGNORED malformed segment from %hu: flags=%hhu len=%hhu\n", remote, flags, len);
+            return FAIL;
         }
 
-        for(i = 0; i < WINDOW; i++){
-            //Active only matters on sending node, as to when it wont always be 1
-            if(location[srcIndex].inQueuedByte == printByte[i].first && printByte[i].active == 1){
-                dbg(TCP_CHANNEL,"Reading Data:");
-                //Go through and print based on how many bytes were sent over
-                for(j = 0; j < (printByte[i].last - printByte[i].first + 1); j++){
-                    if(printByte[i].first == printByte[i].last){
-                        dbg{TCP_CHANNEL,"%hu",printByte[i].first};
-                    } else {
-
-                        if(printByte[i].first + j != 0){
-                            dbg(TCP_CHANNEL,"%hu,"printByte[i].first + j);
-                            location[i].inQueuedBytes = printByte[i].first + j + 1;
-                        } else {
-                            j = printByte[i].last - printByte[i].first + 1;
-                        }
-                    }
+        c = findConnection(destPort, remote, srcPort);
+        if (c == NODES) {
+            // No such connection: only a SYN for a listening port may create one
+            if ((flags & FLAG_SYN) && !(flags & FLAG_ACK) && findListener(destPort) != NODES) {
+                c = allocateConnection();
+                if (c == NODES) {
+                    dbg(TRANSPORT_CHANNEL, "IGNORED SYN from %hu: connection table full\n", remote);
+                    return SUCCESS;
                 }
-                dbg(TCP_CHANNEL,"\n");
-                //Shift everything down one
-                for(j = 1; j < WINDOW; j++){
-                    printByte[j - 1].first = printByte[j].first;
-                    printByte[j - 1].last = printByte[j].last;
-                    printByte[j - 1].active = printByte[j].active;
-                    printByte[j].first = 0;
-                    printByte[j].last = 0;
-                    printByte[j].active = 0;
-                }
-                i--;
-            } else {
-                i = WINDOW;
+                location[c].address = remote;
+                location[c].localPort = destPort;
+                location[c].remotePort = srcPort;
+                location[c].state = ST_SYN_RCVD;
+                location[c].sendBase = ISN_SERVER + 1;
+                location[c].outOldestUnAckByte = ISN_SERVER;
+                location[c].outUnsentByte = ISN_SERVER + 1;            
+                location[c].outPeerWindow = BUFFER_SIZE;
+                location[c].sequenceNumberReceived = seq + 1;          
+                location[c].inBase = seq + 1;
+                
+                logConn(c, "SYN_RX, connection allocated");
+                sendTracked(c, FLAG_SYN | FLAG_ACK, ISN_SERVER, location[c].sequenceNumberReceived, 0);
+                logConn(c, "SYN_ACK_TX");
+            } 
+            else {
+                dbg(TRANSPORT_CHANNEL, "IGNORED segment from %hu:%hhu to port %hhu, no connection\n", remote, srcPort, destPort);
             }
-        }
-    }
-
-    //Receive a packet
-    event message_t* Receive.receive(message_t* msg, void* payload, uint8_t len) {
-        pack p;
-        uint8_t destination = 0;
-        uint8_t i = 0;
-        if(len != sizeof(pack)){
-            return msg;
-        }
-        memcpy(&p, payload, sizeof(pack));         
-        for(i = 0; i < NODES; i++){
-            if(location[i] == p.src ){
-                destination = i;
-            }
+            return SUCCESS;
         }
 
-        if(p.dest == TOS_NODE_ID){
-            //For if packet is designated for this part
-
-            //Find spot in table
-            uint8_t i = 0;
-            uint8_t srcIndex = 0;
-            for(i = 0; i < NODES; i++){
-                if(p.src = location[i]){
-                    srcIndex = i;
-                    i = NODES;
+        switch(location[c].state){
+            case ST_SYN_SENT:
+                if ((flags & FLAG_SYN) && (flags & FLAG_ACK) && ack == location[c].outUnsentByte) {
+                    ackTracked(c, ack);
+                    location[c].outOldestUnAckByte = ack;
+                    location[c].sequenceNumberReceived = seq + 1;
+                    location[c].inBase = seq + 1;
+                    location[c].state = ST_ESTABLISHED;
+                    logConn(c, "SYN_ACK_RX, ESTABLISHED");
+                    sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                    logConn(c, "ACK_TX handshake");
+                    advanceSender(c);
+                } 
+                else {
+                    dbg(TRANSPORT_CHANNEL, "IGNORED segment in SYN_SENT from %hu: flags=%hhu\n", remote, flags);
                 }
-            }
-            //Null (0), SYN (1), ACK (2), FIN (3), Starting that the node is sending the data intially (4), Stating that the node is confirming the data was received and communicating back to the node (5)
+                break;
 
-            //If received SYN
-            if(p[0] == 1 && p[1] == 0){
-                location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
-                packetInfo[0] = 1;
-                packetInfo[1] = 2;
-
-                // slidingWindowIn[0].sequenceNumberSecondLast = 0;
-                // slidingWindowIn[0].sequenceNumberLast = 1;
-                slidingWindowOut[0].active = 1;
-                slidingWindowOut[0].retryAttemptsRemaining = 3;
-                // slidingWindowInTimer.startPeriodic(500);
-
-                call TCP.send(p.src, 15);
-            //If received SYN ACK
-            } else if(p[0] == 1 && p[1] == 0){
-                uint8_t i = 0;
-                uint8_t j = 0;
-                location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
-                packetInfo[0] = 2;
-                packetInfo[1] = 4;
-
-                //Got a response back so need to stop the timer and clear the fields, then restart timer again as we are properly sending information
-                slidingWindowOutTimer.stop();
-                slidingWindowOut[0].sequenceNumberSecondLast = 0;
-                slidingWindowOut[0].sequenceNumberLast = 0;
-                slidingWindowOut[0].active = 0;
-                slidingWindowOut[0].retryAttemptsRemaining = 0;
-
-                location[srcIndex].outOldestUnAckByte = 1;
-                // Fill in the packets with numbers, then send the data
-                for(i = 0; i < WINDOW; i++){
-                    printByte[i].first = (i * (PACKETBYTES - 2)) + 1;
-                    printByte[i].last = ((i + 1) * (PACKETBYTES - 2));
-                    printByte[i].active = 0;
-                    for(j = 2; j < PACKETBYTES; j++){
-                        packetInfo[j] = (i * (PACKETBYTES - 2)) + j - 1;
-                        location[srcIndex].outUnsentByte = packetInfo[j] + 1;
-                    }
-                    //Reminder its only the first byte of each message which is being saved
-                    slidingWindowOut[i].sequenceNumberLast = (i * (PACKETBYTES - 2)) + 1;
-                    slidingWindowOut[i].active = 1;
-                    slidingWindowOut[i].retryAttemptsRemaining = 3;
-
-                    
-                    call TCP.send(p.dest, 15);
-
+            case ST_SYN_RCVD:
+                if ((flags & FLAG_SYN) && !(flags & FLAG_ACK)) {
+                    // a repeated SYN: repeat the answer, never allocate again
+                    sendSegment(c, FLAG_SYN | FLAG_ACK, ISN_SERVER, location[c].sequenceNumberReceived, 0);
+                    logConn(c, "SYN_RX duplicate, SYN_ACK_TX again");
+                } 
+                else if(flags == FLAG_ACK && ack == location[c].outUnsentByte) {
+                    ackTracked(c, ack);
+                    location[c].outOldestUnAckByte = ack;
+                    location[c].state = ST_ESTABLISHED;
+                    logConn(c, "ACK_RX, ESTABLISHED");
+                } 
+                else {
+                    dbg(TRANSPORT_CHANNEL, "IGNORED segment in SYN_RCVD from %hu: flags=%hhu (data before setup is dropped, the client resends it)\n", remote, flags);
                 }
-                slidingWindowOutTimer.startPeriodic(500);
+                break;
 
-            // If received ACK, from initial sender
-            } else if(p[0] == 2 && p[1] == 4){
-                uint8_t i = 0;
-                uint8_t j = 0;
-                uint16_t tempByte = 0;
-                uint16_t initialByte = p[2];
-                packetInfo[0] = 2;
-                packetInfo[1] = 5;
-                //Copy the packet received into the packet being sent back
-                for(i = 2; i < PACKETBYTES; i++){
-                    packetInfo[i] = p[i];
-                }
-
-                for(i = 0; i < WINDOW; i++){
-                    if(initialByte == printByte[i].first){
-                        j = 1; // Means it was a resend of a packet
-                    }
-                }
-
-                if(j == 1){
-
-                    // call TCP.send(p.src, 15); // Just resend ack nothing special
-                } else {
-                    uint16_t lastByte = 0;
-                    //Not on the list
-                    printByte[0].first = initialByte // Will always be bigger than index 0 as a given
-                    printByte[0].active = 1;
-                    //Case where only one byte was sent at the end
-                    if(p[3] == 0){
-                        printByte[0].last = initialByte;
-                    } else {
-                        //Where multiple bytes were sent
-                        lastByte = 3;
-                        //Get largest byte sent
-                        for(i = 4; i < PACKETBYTES; i++){
-                            if(p[i] == 0){
-                                i = PACKETBYTES;
-                            } else {
-                                lastByte = i;
+            case ST_ESTABLISHED:
+                if ((flags & FLAG_SYN) && (flags & FLAG_ACK)) {
+                    // handshake ACK was lost, the peer repeats its SYN-ACK: answer again
+                    sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                    logConn(c, "SYN_ACK_RX duplicate, ACK_TX again");
+                } 
+                else if (flags & FLAG_SYN) {
+                    sendSegment(c, FLAG_SYN | FLAG_ACK, location[c].sendBase - 1, location[c].sequenceNumberReceived, 0);
+                    logConn(c, "SYN_RX duplicate, SYN_ACK_TX again");
+                } 
+                else if (flags & FLAG_DATA) {
+                    // receiver: accept only the next expected byte, and answer data segment with an ACK
+                    if (seq == location[c].sequenceNumberReceived) {
+                        k = seq - location[c].inBase;
+                        for (j = 0; j < len; j++) {
+                            if (seg[F_DATA + j] != (uint8_t) ((k + j) & 0xFF)) {
+                                location[c].mismatches = location[c].mismatches + 1;
                             }
                         }
+                        location[c].consumedBytes = location[c].consumedBytes + len;
+                        location[c].sequenceNumberReceived = seq + len;
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu DATA_RX seq=%hu len=%hhu first=%hhu last=%hhu consumed=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, seq, len, seg[F_DATA], seg[F_DATA + len - 1], location[c].consumedBytes);
+                    } 
+                    else {
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu DATA_RX discarded seq=%hu expected=%hu (duplicate or out of order)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, seq, location[c].sequenceNumberReceived);
                     }
-                    printByte[i].last = p[lastByte];
-
-                    //Move such that its storing the biggest bytes
-                    for(i = 1; i < WINDOW; i++){
-                        if(printByte[i].first < printByte[i - 1].first){
-                            tempByte = printByte[i].first;
-                            printByte[i].first = printByte[i-1].first;
-                            printByte[i-1].first = tempByte;
-                            tempByte = printByte[i].last;
-                            printByte[i].last = printByte[i-1].last;
-                            printByte[i-1].last = tempByte;
-                            tempByte = printByte[i].active;
-                            printByte[i].active = printByte[i-1].active;
-                            printByte[i-1].active = tempByte;
-                        }
+                    sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                    dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu ACK_TX ack=%hu wnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, location[c].sequenceNumberReceived, advertisedWindow(c));
+                } 
+                else if(flags == FLAG_ACK) {
+                    // sender: a valid ACK covers new data. Old, duplicate or too-big ACKs are ignored. Never ACK an ACK.
+                    if (ack > location[c].outOldestUnAckByte && ack <= location[c].outUnsentByte) {
+                        ackTracked(c, ack);
+                        location[c].ackedBytes = location[c].ackedBytes + (ack - location[c].outOldestUnAckByte);
+                        location[c].outRetainedByte = location[c].outRetainedByte - (ack - location[c].outOldestUnAckByte);
+                        location[c].outOldestUnAckByte = ack;
+                        location[c].outPeerWindow = seg[F_WINDOW];
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu ACK_RX ack=%hu acked=%hu outstanding=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, ack, location[c].ackedBytes, location[c].outRetainedByte);
+                        advanceSender(c);
+                    } 
+                    else {
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu ACK_RX ignored ack=%hu (old, duplicate or beyond what was sent)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, ack);
                     }
-
-                    call TCP.printBytesAvailable(p.src);
-
-                    //Need to use active variable to say what should be printed
-                    //Keep track of most recent printed out byte, and ifs the expected next byte, then print it out only
-                    //Need to do it based on most recent printed out byte, and keep that tracked, rather than modulus
-                    // Also need to store the last byte send in the package, can be the second last number
-
-                    // call TCP.send(p.src, 15);
-                }
-
-                //Since received, just communicate back the information, worry about flow control later
-                call TCP.send(p.src, 15);
-            // If received ACK from the receiver
-            } else if(p[0] == 2 && p[1] == 5){
-                //Means successfully got back
-                uint8_t startingByte = packetInfo[2];
-                uint8_t index = 0;
-                uint8_t indexPrint = 0;
-                uint8_t i = 0;
-
-                for(i = 0; i < WINDOW; i++ ){
-                    if(slidingWindowOut[i].sequenceNumberLast == startingByte){
-                        index = i;
-                        i = NODES;
-                    }
-                }
-
-                for(i = 0; i < WINDOW; i++){
-                    if(printByte[i].first == startingByte){
-                        indexPrint = 0;
-                        i = NODES;
+                } 
+                else if (flags & FLAG_FIN) {
+                    if (seq == location[c].sequenceNumberReceived) {
+                        location[c].sequenceNumberReceived = seq + 1;
+                        sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        logConn(c, "FIN_RX, ACK_TX");
+                        logProgress(c);
+                        // nothing is left to send, so send our FIN now
+                        sendTracked(c, FLAG_FIN, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        location[c].outUnsentByte = location[c].outUnsentByte + 1;
+                        location[c].state = ST_LAST_ACK;
+                        logConn(c, "FIN_TX");
+                    } 
+                    else {
+                        // an early FIN must not skip missing data: ask again for what is missing
+                        sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        logConn(c, "FIN_RX early, ACK_TX of what is expected");
                     }
                 }
+                break;
 
-                //Print the received bytes before doing more opperations
-                printByte[indexPrint].active = 1;
-                call TCP.printBytesAvailable(p.src);
-
-                //Shift all nodes which come after it in the data forwards, and make sure to clean the data
-                for(i = index; i < WINDOW - 1; i++){
-                    slidingWindowOut[i].sequenceNumberSecondLast = slidingWindowOut[i + 1].sequenceNumberSecondLast;
-                    slidingWindowOut[i].sequenceNumberLast = slidingWindowOut[i + 1].sequenceNumberLast;
-                    slidingWindowOut[i].retryAttemptsRemaining = slidingWindowOut[i + 1].retryAttemptsRemaining;
-                    slidingWindowOut[i].active = slidingWindowOut[i + 1].active;
-
-                    slidingWindowOut[i + 1].sequenceNumberSecondLast = 0;
-                    slidingWindowOut[i + 1].sequenceNumberLast = 0;
-                    slidingWindowOut[i + 1].retryAttemptsRemaining = 0;
-                    slidingWindowOut[i + 1].active = 0;
+            case ST_FIN_SENT:
+                if (flags == FLAG_ACK && ack == location[c].outUnsentByte) {
+                    ackTracked(c, ack);
+                    location[c].outOldestUnAckByte = ack;
+                    location[c].state = ST_FIN_WAIT;
+                    logConn(c, "ACK_RX of our FIN, waiting for the peer's FIN");
+                } 
+                else {
+                    dbg(TRANSPORT_CHANNEL, "IGNORED segment in FIN_SENT from %hu: flags=%hhu\n", remote, flags);
                 }
+                break;
 
-                location[srcIndex].outOldestUnAckByte = slidingWindowOut[i].sequenceNumberLast; 
-
-                //Get index of first available print byte position
-                for(i = 0; i < WINDOW; i++){
-                    if(printByte[i].first == 0){
-                        indexPrint = i;
-                        i = WINDOW;
+            case ST_FIN_WAIT:
+            case ST_TIME_WAIT:
+                if (flags & FLAG_FIN) {
+                    if (seq == location[c].sequenceNumberReceived) {
+                        location[c].sequenceNumberReceived = seq + 1;
+                        sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        location[c].state = ST_TIME_WAIT;
+                        location[c].closeCountdown = TIME_WAIT_TICKS;
+                        logConn(c, "FIN_RX, final ACK_TX, TIME_WAIT");
+                    } 
+                    else if (seq + 1 == location[c].sequenceNumberReceived) {
+                        // a duplicate of a FIN 
+                        sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        logConn(c, "FIN_RX duplicate, ACK_TX again");
                     }
                 }
-                //Temp solution for assuming divisible by 8, will need to change this later
-                printByte[indexPrint].first = location[srcIndex].outUnsentByte + 1;
-                printByte[indexPrint].last = printByte[indexPrint].first + 8;
-                printByte[indexPrint].active = 0;
+                break;
 
-                //Send out a new value
-
-                for(i = 2; i < PACKETBYTES; i++){
-                    packetInfo[j] = location[srcIndex].outUnsentByte + j - 1;
+            case ST_LAST_ACK:
+                if (flags == FLAG_ACK && ack == location[c].outUnsentByte) {
+                    ackTracked(c, ack);
+                    logConn(c, "final ACK_RX, connection closed");
+                    freeConnection(c);
+                } 
+                else if(flags & FLAG_FIN) {
+                    // ACK of the client's FIN was lost acknowledge again
+                    sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                    logConn(c, "FIN_RX duplicate, ACK_TX again");
                 }
+                break;
 
-                call TCP.send(p.src, 15);
-            //If received FIN
-            } else if(p[0] == 3){
-
-                location[srcIndex].sequenceNumberReceived = location[srcIndex].sequenceNumberReceived + 1;
-                packetInfo[0] = 3;
-                packetInfo[1] = 2;
-                send(p.src,15);
-            //If received FIN ACK
-            } else if(p[0] == 3 && p[1] == 2){
-                // slidingWindowInTimer.stop();
-            }
-
-        } 
-        else if(p.TTL <= 1){
-            dbg(ROUTING_CHANNEL, "TCP: DROP TTL expired - src: %hu, dest: %hu, seq: %hu\n", p.src, p.dest, p.seq);
-        } 
-        else {
-            p.TTL = p.TTL - 1;  
-            //Forward is temp for now, logic is still relatively the same ig                 
-            forward(&p);
+            default:
+                break;
         }
-        return msg;
-
-
-
-        // if(len == sizeof(pack)){
-        //     call DistanceVector.receivedTuple((pack*) payload);
-        // }
-        return msg;
+        return SUCCESS;
     }
+
+    // Node.nc hands TCP packets to TCP.receive, so IP's own event is ignored here
+    event void IP.receive(pack *myMsg){ }
 }

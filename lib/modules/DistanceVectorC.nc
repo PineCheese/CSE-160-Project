@@ -38,7 +38,4 @@ implementation {
 
     components RandomC as Random;
     DistanceVectorP.Random -> Random;
-
-    components TCPC;
-    DistanceVectorP.TCP -> TCPC.TCP;
 }

@@ -11,9 +11,6 @@ implementation {
     components IPC;
     TCPP.IP -> IPC;
 
-    components new TimerMilliC() as slidingWindowInTimer;
-    TCPP.slidingWindowInTimer -> slidingWindowInTimer;
-
     components new TimerMilliC() as slidingWindowOutTimer;
     TCPP.slidingWindowOutTimer -> slidingWindowOutTimer;
 }
