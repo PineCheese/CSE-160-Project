@@ -178,7 +178,7 @@ implementation{
    }
 
    event void CommandHandler.setTestClient(){
-      call TCP.startingSend(4, 10, 20, 40); // connect to node 4 port 20 from port 10 and sends 40 bytes
+      call TCP.startingSend(4, 10, 20, 300); // connect to node 4 port 20 from port 10 and sends 40 bytes
    }
 
    event void CommandHandler.setAppServer(){}

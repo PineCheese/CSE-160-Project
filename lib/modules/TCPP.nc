@@ -62,6 +62,8 @@ implementation {
         uint16_t sequenceNumberReceived; // next byte expected from the peer: the cumulative ACK we send
         uint16_t inBase; // sequence number of the peer's first data byte
 
+        uint8_t wrap; //Whenever it reaches 255 bytes this increments by one
+
         // variables for the sending direction
         uint16_t outOldestUnAckByte;      
         uint16_t outUnsentByte;           
@@ -112,12 +114,14 @@ implementation {
     }
 
     void logConn(uint8_t c, char *what) {
-        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu %s state=%hhu sendUna=%hu sendNext=%hu recvNext=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, what, location[c].state, location[c].outOldestUnAckByte, location[c].outUnsentByte, location[c].sequenceNumberReceived);
+        uint32_t currentTime = call slidingWindowOutTimer.getNow();
+        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u %s state=%hhu sendUna=%hu sendNext=%hu recvNext=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, what, location[c].state, location[c].outOldestUnAckByte, location[c].outUnsentByte, location[c].sequenceNumberReceived);
     }
 
     // Accepted, acknowledged and consumed are three different totals
     void logProgress(uint8_t c) {
-        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu PROGRESS accepted=%hu acked=%hu consumed=%hu mismatches=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, location[c].outQueuedByte, location[c].ackedBytes, location[c].consumedBytes, location[c].mismatches);
+        uint32_t currentTime = call slidingWindowOutTimer.getNow();
+        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u PROGRESS accepted=%hu acked=%hu consumed=%hu mismatches=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].outQueuedByte, location[c].ackedBytes, location[c].consumedBytes, location[c].mismatches);
     }
 
     void freeConnection(uint8_t c) {
@@ -267,6 +271,7 @@ implementation {
     void advanceSender(uint8_t c) {
         uint16_t left = 0;
         uint8_t len = 0;
+        uint32_t currentTime = call slidingWindowOutTimer.getNow();
         if (location[c].state != ST_ESTABLISHED || location[c].opener != 1) {
             return;
         }
@@ -277,7 +282,7 @@ implementation {
                 return;
             }
             sendTracked(c, FLAG_DATA, location[c].outUnsentByte, location[c].sequenceNumberReceived, len);
-            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu DATA_TX seq=%hu len=%hhu outstanding=%hu peerWnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, location[c].outUnsentByte, len, location[c].outRetainedByte + len, location[c].outPeerWindow);
+            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u DATA_TX seq=%hu len=%hhu outstanding=%hu peerWnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].outUnsentByte, len, location[c].outRetainedByte + len, location[c].outPeerWindow);
             
             location[c].outUnsentByte = location[c].outUnsentByte + len;
             location[c].outQueuedByte = location[c].outQueuedByte + len;
@@ -375,6 +380,7 @@ implementation {
         uint16_t ack = 0;
         uint16_t remote = 0;
         uint16_t k = 0;
+        uint32_t currentTime = call slidingWindowOutTimer.getNow();
 
         ensureInit();
         memcpy(seg, package->payload, PACKET_MAX_PAYLOAD_SIZE);        
@@ -482,20 +488,24 @@ implementation {
                         dbg(TRANSPORT_CHANNEL, "Reading Data:");
                         for(o = 0; o < len; o++){
                             if(len != MAX_DATA && o + 1 == len){
-                                dbg_clear(TRANSPORT_CHANNEL, "%hu", seg[F_DATA + o]);
+                                dbg_clear(TRANSPORT_CHANNEL, "%hu", (location[c].wrap * 256) + seg[F_DATA + o]);
                             } else {
 
-                                dbg_clear(TRANSPORT_CHANNEL, "%hu,", seg[F_DATA + o]);
+                                dbg_clear(TRANSPORT_CHANNEL, "%hu,", (location[c].wrap * 256) + seg[F_DATA + o]);
+                            }
+                            //Prepare for a wraparound of the data
+                            if(seg[F_DATA + o] == 255){
+                                location[c].wrap = location[c].wrap + 1;
                             }
                         }
                         dbg_clear(TRANSPORT_CHANNEL, "\n");
-                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu DATA_RX seq=%hu len=%hhu first=%hhu last=%hhu consumed=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, seq, len, seg[F_DATA], seg[F_DATA + len - 1], location[c].consumedBytes);
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u DATA_RX seq=%hu len=%hhu first=%hhu last=%hhu consumed=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, seq, len, seg[F_DATA], seg[F_DATA + len - 1], location[c].consumedBytes);
                     } 
                     else {
-                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu DATA_RX discarded seq=%hu expected=%hu (duplicate or out of order)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, seq, location[c].sequenceNumberReceived);
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u DATA_RX discarded seq=%hu expected=%hu (duplicate or out of order)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, seq, location[c].sequenceNumberReceived);
                     }
                     sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
-                    dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu ACK_TX ack=%hu wnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, location[c].sequenceNumberReceived, advertisedWindow(c));
+                    dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u ACK_TX ack=%hu wnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].sequenceNumberReceived, advertisedWindow(c));
                 } 
                 else if(flags == FLAG_ACK) {
                     // sender: a valid ACK covers new data. Old, duplicate or too-big ACKs are ignored. Never ACK an ACK.
@@ -505,11 +515,11 @@ implementation {
                         location[c].outRetainedByte = location[c].outRetainedByte - (ack - location[c].outOldestUnAckByte);
                         location[c].outOldestUnAckByte = ack;
                         location[c].outPeerWindow = seg[F_WINDOW];
-                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu ACK_RX ack=%hu acked=%hu outstanding=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, ack, location[c].ackedBytes, location[c].outRetainedByte);
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u ACK_RX ack=%hu acked=%hu outstanding=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, ack, location[c].ackedBytes, location[c].outRetainedByte);
                         advanceSender(c);
                     } 
                     else {
-                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu ACK_RX ignored ack=%hu (old, duplicate or beyond what was sent)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, ack);
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u ACK_RX ignored ack=%hu (old, duplicate or beyond what was sent)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, ack);
                     }
                 } 
                 else if (flags & FLAG_FIN) {
