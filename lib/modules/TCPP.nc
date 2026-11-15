@@ -470,6 +470,7 @@ implementation {
                 else if (flags & FLAG_DATA) {
                     // receiver: accept only the next expected byte, and answer data segment with an ACK
                     if (seq == location[c].sequenceNumberReceived) {
+                        uint8_t o = 0;
                         k = seq - location[c].inBase;
                         for (j = 0; j < len; j++) {
                             if (seg[F_DATA + j] != (uint8_t) ((k + j) & 0xFF)) {
@@ -478,6 +479,16 @@ implementation {
                         }
                         location[c].consumedBytes = location[c].consumedBytes + len;
                         location[c].sequenceNumberReceived = seq + len;
+                        dbg(TRANSPORT_CHANNEL, "Reading Data:");
+                        for(o = 0; o < len; o++){
+                            if(len != MAX_DATA && o + 1 == len){
+                                dbg_clear(TRANSPORT_CHANNEL, "%hu", seg[F_DATA + o]);
+                            } else {
+
+                                dbg_clear(TRANSPORT_CHANNEL, "%hu,", seg[F_DATA + o]);
+                            }
+                        }
+                        dbg_clear(TRANSPORT_CHANNEL, "\n");
                         dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu DATA_RX seq=%hu len=%hhu first=%hhu last=%hhu consumed=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, seq, len, seg[F_DATA], seg[F_DATA + len - 1], location[c].consumedBytes);
                     } 
                     else {
