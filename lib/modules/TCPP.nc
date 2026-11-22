@@ -63,6 +63,7 @@ implementation {
         uint16_t inBase; // sequence number of the peer's first data byte
 
         uint8_t wrap; //Whenever it reaches 255 bytes this increments by one
+        uint8_t bufferSelf; // Made it so that the node can advertise its own window, and track the other node's window in outPeerWindow
 
         // variables for the sending direction
         uint16_t outOldestUnAckByte;      
@@ -88,10 +89,12 @@ implementation {
         uint8_t countdown; // ticks left before it is resent
         uint8_t retryAttemptsRemaining;
         uint8_t active;
+        uint8_t startingData;
     } slidingWindow;
 
     reachableAddresses location[NODES];
     slidingWindow slidingWindowOut[TRACKED];
+    slidingWindow slidingWindowIn[TRACKED];
     uint8_t packetInfo[PACKET_MAX_PAYLOAD_SIZE];
     bool initialized = FALSE;
 
@@ -167,8 +170,9 @@ implementation {
     }
 
     // Full project: BUFFER_SIZE minus the bytes received but not yet consumed.
+    //Buffer Self will update on its own whenever we either receive data, or print data (receiver) or wheneer we send data (sender)
     uint8_t advertisedWindow(uint8_t c) {
-        return BUFFER_SIZE;
+        return location[c].bufferSelf;
     }
 
     // data bytes are generated here: byte k of the stream is k mod 256, so a retransmission rebuilds the same bytes.
@@ -200,7 +204,7 @@ implementation {
     // start watching a segment that needs an ACK
     void track(uint8_t c, uint8_t flags, uint16_t seq, uint8_t len) {
         uint8_t t = 0;
-        for (t = 0; t < TRACKED; t++) {
+        for(t = c * (WINDOW + 1); t < (c + 1) * (WINDOW + 1); t++){
             if (slidingWindowOut[t].active == 0) {
                 slidingWindowOut[t].connection = c;
                 slidingWindowOut[t].flags = flags;
@@ -213,6 +217,125 @@ implementation {
             }
         }
         logConn(c, "no free tracking entry");
+    }
+    
+    //Print any data bytes in order, and shift the data over, while clearing it
+    void printData(uint8_t c){
+        //Print data, o is the index in slidingWindowIn
+        uint8_t o = c * (WINDOW + 1);
+        uint8_t t = 0;
+        uint8_t start = slidingWindowIn[o].startingData;
+        uint8_t len = slidingWindowIn[o].len;
+        uint16_t seq = slidingWindowIn[o].sequenceNumber;
+        location[c].consumedBytes = location[c].consumedBytes + len;
+        location[c].sequenceNumberReceived = seq + len;
+        dbg(TRANSPORT_CHANNEL, "Reading Data:");
+        for(o = 0; o < len; o++){
+            if(len != MAX_DATA && o + 1 == len){
+                dbg_clear(TRANSPORT_CHANNEL, "%hu", (location[c].wrap * 256) + start + o);
+            } else {
+                dbg_clear(TRANSPORT_CHANNEL, "%hu,", (location[c].wrap * 256) + start + o);
+            }
+            //Prepare for a wraparound of the data
+            if(start + o == 255){
+                location[c].wrap = location[c].wrap + 1;
+            }
+        }
+        dbg_clear(TRANSPORT_CHANNEL, "\n");
+
+        //Shift over the data
+
+        for(t = c * (WINDOW + 1); t < (c + 1) * (WINDOW + 1) - 1; t++){
+            slidingWindowIn[t].active = slidingWindowIn[t + 1].active;
+            slidingWindowIn[t].flags = slidingWindowIn[t + 1].flags;
+            slidingWindowIn[t].connection = slidingWindowIn[t + 1].connection;
+            slidingWindowIn[t].len = slidingWindowIn[t + 1].len;
+            slidingWindowIn[t].sequenceNumber = slidingWindowIn[t + 1].sequenceNumber;
+        }
+        //Clear last index
+        slidingWindowIn[t].active = 0;
+        slidingWindowIn[t].flags = 0;
+        slidingWindowIn[t].connection = 0;
+        slidingWindowIn[t].len = 0;
+        slidingWindowIn[t].sequenceNumber = 0;
+        //Let the sender know it was acknowledged
+        // dbg(TRANSPORT_CHANNEL, "Acknowledging seq number: %hu\n", seq);
+        sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+
+        //If the new lowest byte is the one expected, recall this function
+        if(slidingWindowIn[c * (WINDOW + 1)].sequenceNumber == location[c].sequenceNumberReceived){
+            printData(c);
+        }
+    }
+    
+    //This is for the receiver to keep track of its own buffer
+    // ================ Might need to account for situation where the receiver is "clogged" with data that isnt next expected byte
+    void trackReceiver(uint8_t c, uint8_t flags, uint16_t seq, uint8_t len, uint8_t start) {
+        uint8_t t = 0;
+        uint8_t position = 0;
+        uint8_t stored = 0;
+        uint8_t storeEight = 0;
+        uint16_t storeSixteen = 0;
+        for(t = c * (WINDOW + 1); t < (c + 1) * (WINDOW + 1); t++){
+            if(seq == slidingWindowIn[t].sequenceNumber && slidingWindowIn[t].active == 1){
+                //Means already added to the buffer and this is a resend
+                return;
+            }
+            if (slidingWindowIn[t].active == 0) {
+                slidingWindowIn[t].connection = c;
+                slidingWindowIn[t].flags = flags;
+                slidingWindowIn[t].sequenceNumber = seq;
+                slidingWindowIn[t].len = len;
+                slidingWindowIn[t].active = 1;
+                slidingWindowIn[t].startingData = start;
+                // dbg(TRANSPORT_CHANNEL, "Added seq: %hu\n", slidingWindowIn[t].sequenceNumber);
+                position = t;
+                stored = 1;
+                t = (c + 1) * (WINDOW + 1);
+            }
+        }
+        //If the data was not stored for whatever reason
+        if(stored == 0){
+            logConn(c, "no free tracking entry");
+
+        }
+    
+        //Sort the buffer
+        for(t = position; t > (c * (WINDOW + 1)); t--){
+            if(slidingWindowIn[t - 1].sequenceNumber > slidingWindowIn[t].sequenceNumber && slidingWindowIn[t].sequenceNumber + BUFFER_SIZE > slidingWindowIn[t-1].sequenceNumber){
+                storeEight = slidingWindowIn[t].active;
+                slidingWindowIn[t].active = slidingWindowIn[t - 1].active;
+                slidingWindowIn[t-1].active = storeEight;
+
+                storeEight = slidingWindowIn[t].flags;
+                slidingWindowIn[t].flags = slidingWindowIn[t - 1].flags;
+                slidingWindowIn[t-1].flags = storeEight;
+    
+                storeEight = slidingWindowIn[t].connection;
+                slidingWindowIn[t].connection = slidingWindowIn[t - 1].connection;
+                slidingWindowIn[t-1].connection = storeEight;
+    
+                storeEight = slidingWindowIn[t].len;
+                slidingWindowIn[t].len = slidingWindowIn[t - 1].len;
+                slidingWindowIn[t-1].len = storeEight;
+
+                storeEight = slidingWindowIn[t].startingData;
+                slidingWindowIn[t].startingData = slidingWindowIn[t - 1].startingData;
+                slidingWindowIn[t-1].startingData = storeEight;
+    
+                storeSixteen = slidingWindowIn[t].sequenceNumber;
+                slidingWindowIn[t].sequenceNumber = slidingWindowIn[t - 1].sequenceNumber;
+                slidingWindowIn[t-1].sequenceNumber = storeSixteen;
+    
+            } else {
+                t = (c * (WINDOW + 1));
+            }
+        }
+    
+        //If the next byte is the one expected, then prints the data
+        if(slidingWindowIn[t].sequenceNumber == location[c].sequenceNumberReceived){
+            printData(c);
+        }
     }
 
     // Send a SYN, SYN-ACK, FIN or DATA segment and watch it. A pure Ack is never retransmitted.
@@ -361,6 +484,7 @@ implementation {
         location[c].outUnsentByte = ISN_CLIENT + 1; // the SYN uses one sequence number
         location[c].outSenderLimit = bytes;
         location[c].outPeerWindow = BUFFER_SIZE;
+        location[c].bufferSelf = BUFFER_SIZE;
         
         sendTracked(c, FLAG_SYN, ISN_CLIENT, 0, 0);
         logConn(c, "SYN_TX");
@@ -417,6 +541,8 @@ implementation {
                 location[c].outPeerWindow = BUFFER_SIZE;
                 location[c].sequenceNumberReceived = seq + 1;          
                 location[c].inBase = seq + 1;
+
+                location[c].bufferSelf = BUFFER_SIZE;
                 
                 logConn(c, "SYN_RX, connection allocated");
                 sendTracked(c, FLAG_SYN | FLAG_ACK, ISN_SERVER, location[c].sequenceNumberReceived, 0);
@@ -474,38 +600,58 @@ implementation {
                     logConn(c, "SYN_RX duplicate, SYN_ACK_TX again");
                 } 
                 else if (flags & FLAG_DATA) {
-                    // receiver: accept only the next expected byte, and answer data segment with an ACK
-                    if (seq == location[c].sequenceNumberReceived) {
-                        uint8_t o = 0;
-                        k = seq - location[c].inBase;
-                        for (j = 0; j < len; j++) {
-                            if (seg[F_DATA + j] != (uint8_t) ((k + j) & 0xFF)) {
-                                location[c].mismatches = location[c].mismatches + 1;
-                            }
-                        }
-                        location[c].consumedBytes = location[c].consumedBytes + len;
-                        location[c].sequenceNumberReceived = seq + len;
-                        dbg(TRANSPORT_CHANNEL, "Reading Data:");
-                        for(o = 0; o < len; o++){
-                            if(len != MAX_DATA && o + 1 == len){
-                                dbg_clear(TRANSPORT_CHANNEL, "%hu", (location[c].wrap * 256) + seg[F_DATA + o]);
-                            } else {
-
-                                dbg_clear(TRANSPORT_CHANNEL, "%hu,", (location[c].wrap * 256) + seg[F_DATA + o]);
-                            }
-                            //Prepare for a wraparound of the data
-                            if(seg[F_DATA + o] == 255){
-                                location[c].wrap = location[c].wrap + 1;
-                            }
-                        }
-                        dbg_clear(TRANSPORT_CHANNEL, "\n");
-                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u DATA_RX seq=%hu len=%hhu first=%hhu last=%hhu consumed=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, seq, len, seg[F_DATA], seg[F_DATA + len - 1], location[c].consumedBytes);
-                    } 
-                    else {
-                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u DATA_RX discarded seq=%hu expected=%hu (duplicate or out of order)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, seq, location[c].sequenceNumberReceived);
+                    //Need 3 received conditions
+                    if(seq == location[c].sequenceNumberReceived){
+                        //Condition 1: Received the next expected sequence number
+                        //Print it and all the outstanding data bytes
+                        //Step 1 is add to the buffer, then the buffer calls print statement
+                        //Send segment is called in the print function
+                        trackReceiver(c, flags, seq, len, seg[F_DATA]);
+                        
+                    } else if(seq > location[c].sequenceNumberReceived){
+                        //Condition 2: Received a sequence number thats bigger than expected, meaning add to the buffer, or resent if already there
+                        //No need to print at all
+                        sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        trackReceiver(c,flags,seq,len, seg[F_DATA]);
+                    } else {
+                        //Condition 3: Received a sequence number lower than current, meaning resend without doing any computations
+                        sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u ACK_TX ack=%hu wnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].sequenceNumberReceived, advertisedWindow(c));
                     }
-                    sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
-                    dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u ACK_TX ack=%hu wnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].sequenceNumberReceived, advertisedWindow(c));
+
+                    //-----------------Keeping below code as reference for now
+                    // receiver: accept only the next expected byte, and answer data segment with an ACK
+                    // if (seq == location[c].sequenceNumberReceived) {
+                    //     uint8_t o = 0;
+                    //     k = seq - location[c].inBase;
+                    //     for (j = 0; j < len; j++) {
+                    //         if (seg[F_DATA + j] != (uint8_t) ((k + j) & 0xFF)) {
+                    //             location[c].mismatches = location[c].mismatches + 1;
+                    //         }
+                    //     }
+                    //     location[c].consumedBytes = location[c].consumedBytes + len;
+                    //     location[c].sequenceNumberReceived = seq + len;
+                    //     dbg(TRANSPORT_CHANNEL, "Reading Data:");
+                    //     for(o = 0; o < len; o++){
+                    //         if(len != MAX_DATA && o + 1 == len){
+                    //             dbg_clear(TRANSPORT_CHANNEL, "%hu", (location[c].wrap * 256) + seg[F_DATA + o]);
+                    //         } else {
+
+                    //             dbg_clear(TRANSPORT_CHANNEL, "%hu,", (location[c].wrap * 256) + seg[F_DATA + o]);
+                    //         }
+                    //         //Prepare for a wraparound of the data
+                    //         if(seg[F_DATA + o] == 255){
+                    //             location[c].wrap = location[c].wrap + 1;
+                    //         }
+                    //     }
+                    //     dbg_clear(TRANSPORT_CHANNEL, "\n");
+                    //     dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u DATA_RX seq=%hu len=%hhu first=%hhu last=%hhu consumed=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, seq, len, seg[F_DATA], seg[F_DATA + len - 1], location[c].consumedBytes);
+                    // } 
+                    // else {
+                    //     dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u DATA_RX discarded seq=%hu expected=%hu (duplicate or out of order)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, seq, location[c].sequenceNumberReceived);
+                    // }
+                    // sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                    // dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu t=%u ACK_TX ack=%hu wnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].sequenceNumberReceived, advertisedWindow(c));
                 } 
                 else if(flags == FLAG_ACK) {
                     // sender: a valid ACK covers new data. Old, duplicate or too-big ACKs are ignored. Never ACK an ACK.
