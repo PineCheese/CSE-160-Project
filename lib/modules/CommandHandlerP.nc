@@ -77,6 +77,18 @@ implementation{
                 dbg(COMMAND_CHANNEL, "Command Type: Client\n");
                 signal CommandHandler.setTestServer(buff[0]);
                 break;
+            
+            case CMD_CLIENT_CLOSE:
+                signal CommandHandler.clientClose(buff[0], buff[1], buff[2]);
+                break;
+
+            case CMD_CONSUMER_PAUSE:
+                signal CommandHandler.consumerControl(buff[0], buff[1], buff[2], 1);
+                break;
+
+            case CMD_CONSUMER_RESUME:
+                signal CommandHandler.consumerControl(buff[0], buff[1], buff[2], 0);
+                break;
 
             default:
                 dbg(COMMAND_CHANNEL, "CMD_ERROR: \"%d\" does not match any known commands.\n", msg->id);

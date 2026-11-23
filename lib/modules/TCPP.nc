@@ -77,6 +77,8 @@ implementation {
         uint16_t consumedBytes;           
         uint16_t mismatches; // consumed bytes that did not equal k mod 256
         uint8_t closeCountdown; // ticks left in TIME_WAIT
+        uint8_t wantClose; // 1 = FIN may be sent once all accepted data is acknowledged
+        uint8_t paused; // 1 = test consumer paused, used by flow control 
     } reachableAddresses;
 
     // One entry per segment that is waiting for an ACK. The timer counts its countdown down, so the wait is always
@@ -418,7 +420,7 @@ implementation {
             location[c].outQueuedByte = location[c].outQueuedByte + len;
             location[c].outRetainedByte = location[c].outRetainedByte + len;
             advanceSender(c);
-        } else if (location[c].outRetainedByte == 0) {
+        } else if (location[c].outQueuedByte == location[c].outSenderLimit && location[c].outRetainedByte == 0 && location[c].wantClose) {
             logProgress(c);
             sendTracked(c, FLAG_FIN, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
             location[c].outUnsentByte = location[c].outUnsentByte + 1;
@@ -520,6 +522,7 @@ implementation {
         location[c].remotePort = destPort;
         location[c].state = ST_SYN_SENT;
         location[c].opener = 1;
+        location[c].wantClose = 1;
         location[c].sendBase = ISN_CLIENT + 1;
         location[c].outOldestUnAckByte = ISN_CLIENT;
         location[c].outUnsentByte = ISN_CLIENT + 1; // the SYN uses one sequence number
@@ -529,6 +532,34 @@ implementation {
         
         sendTracked(c, FLAG_SYN, ISN_CLIENT, 0, 0);
         logConn(c, "SYN_TX");
+        return SUCCESS;
+    }
+
+    // Stop accepting new bytes, drain what was accepted, then the FIN goes out
+    command error_t TCP.closeConnection(uint16_t dest, uint8_t srcPort, uint8_t destPort) {
+        uint8_t c = findConnection(srcPort, dest, destPort);
+        
+        if (c == NODES || location[c].opener != 1) {
+            return FAIL;
+        }
+        
+        location[c].outSenderLimit = location[c].outQueuedByte;
+        location[c].wantClose = 1;
+        logConn(c, "CLOSE requested");
+        advanceSender(c);
+        return SUCCESS;
+    }
+
+    // pause or resume a receiver connection's consumer
+    command error_t TCP.consumerControl(uint8_t localPort, uint16_t remote, uint8_t remotePort, uint8_t pause) {
+        uint8_t c = findConnection(localPort, remote, remotePort);
+        
+        if (c == NODES) {
+            return FAIL;
+        }
+        
+        location[c].paused = pause;
+        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu consumer %s\n", TOS_NODE_ID, localPort, remote, remotePort, pause ? "PAUSED" : "RESUMED");
         return SUCCESS;
     }
 

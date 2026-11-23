@@ -15,6 +15,9 @@ class TestSim:
     CMD_ROUTE_DUMP=3
     CMD_TEST_CLIENT = 4
     CMD_TEST_SERVER = 5
+    CMD_CLIENT_CLOSE = 7
+    CMD_CONSUMER_PAUSE = 8
+    CMD_CONSUMER_RESUME = 10
 
     # CHANNELS - see includes/channels.h
     COMMAND_CHANNEL="command";
@@ -119,12 +122,26 @@ class TestSim:
         self.serverPort = port
         self.sendCMD(self.CMD_TEST_SERVER, node, chr(port))
 
-    def testClient(self, node, dest = None, srcPort = 10, destPort = None, bytesCount = 1000 ):
+    def testClient(self, node, dest = None, srcPort = 10, destPort = None, bytesCount = 1024 ):
         if dest is None:
             dest = self.serverNode
         if destPort is None:
             destPort = self.serverPort
         self.sendCMD(self.CMD_TEST_CLIENT, node, chr(dest) + chr(srcPort) + chr(destPort) + self._enc16(bytesCount) )
+
+    def clientClose(self, node, dest = None, srcPort = 10, destPort = None):
+        if dest is None:
+            dest = self.serverNode
+        if destPort is None:
+            destPort = self.serverPort
+        self.sendCMD(self.CMD_CLIENT_CLOSE, node, chr(dest) + chr(srcPort) + chr(destPort))
+
+    # runs at the SERVER node: its local port, the client node, the client's port
+    def pauseConsumer(self, node, remote, remotePort = 10, localPort = 20):
+        self.sendCMD(self.CMD_CONSUMER_PAUSE, node, chr(localPort) + chr(remote) + chr(remotePort))
+
+    def resumeConsumer(self, node, remote, remotePort = 10, localPort = 20):
+        self.sendCMD(self.CMD_CONSUMER_RESUME, node, chr(localPort) + chr(remote) + chr(remotePort))
     
     # Generic Command
     def sendCMD(self, ID, dest, payloadStr):

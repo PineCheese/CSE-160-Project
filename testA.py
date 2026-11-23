@@ -24,6 +24,8 @@ def main():
     # After sending a ping, simulate a little to prevent collision.
 
     s.runTime(300);
+    s.ping(4, 1, "hi"); s.runTime(20)
+    s.ping(1, 4, "hi"); s.runTime(20)
     s.testServer(1);
     s.runTime(60);
 

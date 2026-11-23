@@ -181,6 +181,14 @@ implementation{
       call TCP.startingSend(dest, srcPort, destPort, bytes); // connect to node 4 port 20 from port 10 and sends 40 bytes
    }
 
+   event void CommandHandler.clientClose(uint16_t dest, uint8_t srcPort, uint8_t destPort){
+      call TCP.closeConnection(dest, srcPort, destPort);
+   }
+
+   event void CommandHandler.consumerControl(uint8_t localPort, uint16_t remote, uint8_t remotePort, uint8_t pause){
+      call TCP.consumerControl(localPort, remote, remotePort, pause);
+   }
+
    event void CommandHandler.setAppServer(){}
 
    event void CommandHandler.setAppClient(){}
