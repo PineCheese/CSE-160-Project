@@ -18,7 +18,7 @@ implementation {
     #define TRACKED (NODES * (WINDOW + 1)) // per connection: window data segments plus one control segment (SYN, SYN-ACK or FIN)
     #define BUFFER_SIZE 128
     #define TICK_MS 250              
-    #define RTO_TICKS 50 // retransmission timeout
+    #define RTO_TICKS 15 // retransmission timeout
     #define MAX_RETRIES 5 // dead peer fails after about 12.5s
     #define TIME_WAIT_TICKS 60 // closing state kept 15 s, longer than the retry window
     #define ISN_CLIENT 100 // fixed initial sequence numbers, one per direction
