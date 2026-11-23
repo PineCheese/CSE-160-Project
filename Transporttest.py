@@ -15,12 +15,15 @@ def main():
     s.ping(1, 4, "Hello");
     s.runTime(10);
 
-    s.sendCMD(5, 4, "server");
+    # s.sendCMD(5, 4, "server");
+    s.testServer(4);
     s.runTime(2);
 
-    s.sendCMD(4, 1, "client");
+    # s.sendCMD(4, 1, "client");
+    s.testClient(1)
 
-    s.runTime(40);
+    s.runTime(75);
+    s.testClient(3)
 
 if __name__ == '__main__':
     main()

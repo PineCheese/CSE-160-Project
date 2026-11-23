@@ -18,7 +18,7 @@ implementation {
     #define TRACKED (NODES * (WINDOW + 1)) // per connection: window data segments plus one control segment (SYN, SYN-ACK or FIN)
     #define BUFFER_SIZE 128
     #define TICK_MS 250              
-    #define RTO_TICKS 15 // retransmission timeout
+    #define RTO_TICKS 50 // retransmission timeout
     #define MAX_RETRIES 5 // dead peer fails after about 12.5s
     #define TIME_WAIT_TICKS 60 // closing state kept 15 s, longer than the retry window
     #define ISN_CLIENT 100 // fixed initial sequence numbers, one per direction
@@ -227,12 +227,13 @@ implementation {
         uint8_t start = slidingWindowIn[o].startingData;
         uint8_t len = slidingWindowIn[o].len;
         uint16_t seq = slidingWindowIn[o].sequenceNumber;
+        uint8_t flags = slidingWindowIn[o].flags;
         location[c].consumedBytes = location[c].consumedBytes + len;
         location[c].sequenceNumberReceived = seq + len;
         dbg(TRANSPORT_CHANNEL, "Reading Data:");
         for(o = 0; o < len; o++){
             uint8_t value = (uint8_t)(start + o + 1); // Cast into 8 bit to account for wrapping
-            if(len != MAX_DATA && o + 1 == len){
+            if(flags & FLAG_FIN && o + 1 == len){
                 dbg_clear(TRANSPORT_CHANNEL, "%hu", (location[c].wrap * 256) + value);
             } else {
                 dbg_clear(TRANSPORT_CHANNEL, "%hu,", (location[c].wrap * 256) + value);
@@ -391,6 +392,7 @@ implementation {
     void advanceSender(uint8_t c) {
         uint16_t left = 0;
         uint8_t len = 0;
+        uint8_t flags = FLAG_DATA;
         uint32_t currentTime = call slidingWindowOutTimer.getNow();
         if (location[c].state != ST_ESTABLISHED || location[c].opener != 1) {
             return;
@@ -398,6 +400,9 @@ implementation {
         if (location[c].outQueuedByte < location[c].outSenderLimit && location[c].outPeerWindow > 0) {
             left = location[c].outSenderLimit - location[c].outQueuedByte;
             len = (left > MAX_DATA) ? MAX_DATA : (uint8_t) left;
+            if(len != MAX_DATA){
+                flags = (flags | FLAG_FIN); // Just a way to show this last byte of data
+            }
             if(len > location[c].outPeerWindow){
                 len = location[c].outPeerWindow;
             }
@@ -406,7 +411,7 @@ implementation {
             }
 
             location[c].outPeerWindow = location[c].outPeerWindow - len; 
-            sendTracked(c, FLAG_DATA, location[c].outUnsentByte, location[c].sequenceNumberReceived, len);
+            sendTracked(c, flags, location[c].outUnsentByte, location[c].sequenceNumberReceived, len);
             dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u DATA_TX seq=%hu len=%hhu outstanding=%hu peerWnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].outUnsentByte, len, location[c].outRetainedByte + len, location[c].outPeerWindow);
             
             location[c].outUnsentByte = location[c].outUnsentByte + len;

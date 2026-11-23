@@ -173,12 +173,12 @@ implementation{
 
    event void CommandHandler.printDistanceVector(){}
 
-   event void CommandHandler.setTestServer(){
-      call TCP.listen(20); //listens on port 20
+   event void CommandHandler.setTestServer(uint8_t port){
+      call TCP.listen(port); //listens on port 20
    }
 
-   event void CommandHandler.setTestClient(){
-      call TCP.startingSend(4, 10, 20, 1000); // connect to node 4 port 20 from port 10 and sends 40 bytes
+   event void CommandHandler.setTestClient(uint16_t dest, uint8_t srcPort, uint8_t destPort, uint16_t bytes){
+      call TCP.startingSend(dest, srcPort, destPort, bytes); // connect to node 4 port 20 from port 10 and sends 40 bytes
    }
 
    event void CommandHandler.setAppServer(){}

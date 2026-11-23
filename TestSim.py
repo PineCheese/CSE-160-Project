@@ -13,6 +13,8 @@ class TestSim:
     CMD_PING = 0
     CMD_NEIGHBOR_DUMP = 1
     CMD_ROUTE_DUMP=3
+    CMD_TEST_CLIENT = 4
+    CMD_TEST_SERVER = 5
 
     # CHANNELS - see includes/channels.h
     COMMAND_CHANNEL="command";
@@ -37,6 +39,9 @@ class TestSim:
     def __init__(self):
         self.t = Tossim([])
         self.r = self.t.radio()
+
+        self.serverNode = None
+        self.serverPort = 20
 
         #Create a Command Packet
         self.msg = CommandMsg()
@@ -106,6 +111,21 @@ class TestSim:
     def runTime(self, amount):
         self.run(amount*1000)
 
+    def _enc16(self,v):
+        return chr(v // 250 + 1) + chr(v % 250 + 1)
+    
+    def testServer(self, node, port = 20):
+        self.serverNode = node
+        self.serverPort = port
+        self.sendCMD(self.CMD_TEST_SERVER, node, chr(port))
+
+    def testClient(self, node, dest = None, srcPort = 10, destPort = None, bytesCount = 1000 ):
+        if dest is None:
+            dest = self.serverNode
+        if destPort is None:
+            destPort = self.serverPort
+        self.sendCMD(self.CMD_TEST_CLIENT, node, chr(dest) + chr(srcPort) + chr(destPort) + self._enc16(bytesCount) )
+    
     # Generic Command
     def sendCMD(self, ID, dest, payloadStr):
         self.msg.set_dest(dest);
