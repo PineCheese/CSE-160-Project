@@ -30,9 +30,14 @@ def main():
     s.testServer(1, port=20);
     s.runTime(60);
 
-    # Test 6: node 2 has no server, so nobody answers the SYN
-    s.testClient(4, dest=2, bytesCount=1024);
+    # Test 4: flow control, pause the receiver mid-transfer
+    s.testClient(4, dest=1, bytesCount=1024);
+    s.runTime(5);                          
+    s.pauseConsumer(1, remote=4);         
+    s.runTime(1);                          
+    s.resumeConsumer(1, remote=4);
     s.runTime(600);
+
 
 
 if __name__ == '__main__':
