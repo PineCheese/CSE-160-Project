@@ -135,7 +135,7 @@ Simulated Run Time: 360 seconds
 Noise model: meyer-heavy.txt
 Commands to start program:
 make micaz sim
-python testB.py > testB.txt
+python testC.py > test6.txt
 
 Retry policy and cleanup
 0:3:53.166992361 DEBUG (13): conn=13:10->1:20 t=238762 SYN_TX state=2 sendUna=100 sendNext=101 recvNext=0

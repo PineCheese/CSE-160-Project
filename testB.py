@@ -8,7 +8,7 @@ def main():
     s.runTime(1);
 
     # Load the the layout of the network.
-    s.loadTopo("pizza.topo");
+    s.loadTopo("tuna-melt.topo");
 
     # Add a noise model to all of the motes.
     s.loadNoise("no_noise.txt");
@@ -25,17 +25,17 @@ def main():
     # After sending a ping, simulate a little to prevent collision.
 
     s.runTime(300);
-    s.ping(13, 1, "hi"); s.runTime(20)
-    s.ping(1, 13, "hi"); s.runTime(20)
+    s.ping(4, 1, "hi"); s.runTime(20)
+    s.ping(1, 4, "hi"); s.runTime(20)
     s.testServer(1, port=20);
     s.runTime(60);
 
     # Test 4: flow control, pause the receiver mid-transfer
-    s.testClient(13, dest=1, bytesCount=3000);
+    s.testClient(4, dest=1, bytesCount=1024);
     s.runTime(5);                          
-    s.pauseConsumer(1, remote=13);         
-    s.runTime(8);                          
-    s.resumeConsumer(1, remote=13);
+    s.pauseConsumer(1, remote=4);         
+    s.runTime(1);                          
+    s.resumeConsumer(1, remote=4);
     s.runTime(600);
 
 
