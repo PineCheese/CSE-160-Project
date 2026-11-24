@@ -121,9 +121,6 @@ implementation {
     uint8_t closeAck = 0;
     // uint8_t closeAck = 1;
 
-    event void flowControlTimer.fired(){
-        flowControl = 0;
-    }
 
     void put16(uint8_t *b, uint8_t at, uint16_t v) {
         b[at] = (uint8_t) (v >> 8);
@@ -199,6 +196,9 @@ implementation {
     // Full project: BUFFER_SIZE minus the bytes received but not yet consumed.
     //Buffer Self will update on its own whenever we either receive data, or print data (receiver) or wheneer we send data (sender)
     uint8_t advertisedWindow(uint8_t c) {
+        if (location[c].paused == 1) {
+            return 0;
+        }
         return location[c].bufferSelf;
     }
 
@@ -255,8 +255,8 @@ implementation {
         uint8_t len = slidingWindowIn[o].len;
         uint16_t seq = slidingWindowIn[o].sequenceNumber;
         uint8_t flags = slidingWindowIn[o].flags;
-        if(flowControl == 1){
-            call flowControlTimer.startOneShot(10000);
+        if(location[c].paused == 1){
+            sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
             return;
         }
         location[c].consumedBytes = location[c].consumedBytes + len;
@@ -373,6 +373,33 @@ implementation {
         }
     }
 
+    void reopenWindow(uint8_t c) {
+        if (slidingWindowIn[c * (WINDOW + 1)].active == 1 && slidingWindowIn[c * (WINDOW + 1)].sequenceNumber == location[c].sequenceNumberReceived) {
+            printData(c);
+        } 
+        else {
+            sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+        }
+        logConn(c, "WINDOW reopened, update sent");
+    }
+
+    event void flowControlTimer.fired(){
+        uint8_t c = 0;
+        flowControl = 0;
+        
+        for (c = 0; c < NODES; c++) {
+            if (location[c].state == ST_ESTABLISHED && location[c].opener == 0) {
+                if (slidingWindowIn[c * (WINDOW + 1)].active == 1 && slidingWindowIn[c * (WINDOW + 1)].sequenceNumber == location[c].sequenceNumberReceived) {
+                    printData(c);
+                } 
+                else {
+                    sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                }
+                logConn(c, "WINDOW reopened, update sent");
+            }
+        }
+    }
+
     // Send a SYN, SYN-ACK, FIN or DATA segment and watch it. A pure Ack is never retransmitted.
     void sendTracked(uint8_t c, uint8_t flags, uint16_t seq, uint16_t ack, uint8_t len) {
         sendSegment(c, flags, seq, ack, len);
@@ -420,28 +447,31 @@ implementation {
     }
 
     // send the next data segment if the window allows, then send the FIN once every byte is acknowledged
-    void advanceSender(uint8_t c) {
+        void advanceSender(uint8_t c) {
         uint16_t left = 0;
         uint8_t len = 0;
         uint8_t flags = FLAG_DATA;
+        uint16_t room = 0;
         uint32_t currentTime = call slidingWindowOutTimer.getNow();
         if (location[c].state != ST_ESTABLISHED || location[c].opener != 1) {
             return;
         }
-        if (location[c].outQueuedByte < location[c].outSenderLimit && location[c].outPeerWindow > 0) {
+        if (location[c].outPeerWindow > location[c].outRetainedByte) {
+            room = location[c].outPeerWindow - location[c].outRetainedByte;
+        }
+        if (location[c].outQueuedByte < location[c].outSenderLimit && room > 0) {
             left = location[c].outSenderLimit - location[c].outQueuedByte;
             len = (left > MAX_DATA) ? MAX_DATA : (uint8_t) left;
             if(len != MAX_DATA){
                 flags = (flags | FLAG_FIN); // Just a way to show this last byte of data
             }
-            if(len > location[c].outPeerWindow){
-                len = location[c].outPeerWindow;
+            if(len > room){
+                len = (uint8_t) room;
             }
             if (!windowAllows(c, len)) {
                 return;
             }
 
-            location[c].outPeerWindow = location[c].outPeerWindow - len; 
             sendTracked(c, flags, location[c].outUnsentByte, location[c].sequenceNumberReceived, len);
             dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u DATA_TX seq=%hu len=%hhu outstanding=%hu peerWnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].outUnsentByte, len, location[c].outRetainedByte + len, location[c].outPeerWindow);
             
@@ -466,9 +496,6 @@ implementation {
             if (slidingWindowOut[t].active == 1 && slidingWindowOut[t].connection == c) {
                 used = (slidingWindowOut[t].flags & (FLAG_SYN | FLAG_FIN)) ? 1 : slidingWindowOut[t].len;
                 if (slidingWindowOut[t].sequenceNumber + used <= ack) {
-                    if(slidingWindowOut[t].flags & FLAG_DATA){
-                        location[c].outPeerWindow += slidingWindowOut[t].len;
-                    }
                     slidingWindowOut[t].active = 0;
                 }
             }
@@ -556,7 +583,7 @@ implementation {
         location[c].outOldestUnAckByte = ISN_CLIENT;
         location[c].outUnsentByte = ISN_CLIENT + 1; // the SYN uses one sequence number
         location[c].outSenderLimit = bytes;
-        location[c].outPeerWindow = BUFFER_SIZE;
+        location[c].outPeerWindow = 0;
         location[c].bufferSelf = BUFFER_SIZE;
         
         sendTracked(c, FLAG_SYN, ISN_CLIENT, 0, 0);
@@ -589,6 +616,9 @@ implementation {
         
         location[c].paused = pause;
         dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu<-%hu:%hhu consumer %s\n", TOS_NODE_ID, localPort, remote, remotePort, pause ? "PAUSED" : "RESUMED");
+        if (pause == 0) {
+            reopenWindow(c);
+        }
         return SUCCESS;
     }
 
@@ -642,7 +672,7 @@ implementation {
                 location[c].outPeerWindow = BUFFER_SIZE;
                 location[c].sequenceNumberReceived = seq + 1;          
                 location[c].inBase = seq + 1;
-
+                location[c].outPeerWindow = seg[F_WINDOW];
                 location[c].bufferSelf = BUFFER_SIZE;
                 
                 logConn(c, "SYN_RX, connection allocated");
@@ -662,6 +692,7 @@ implementation {
                     location[c].outOldestUnAckByte = ack;
                     location[c].sequenceNumberReceived = seq + 1;
                     location[c].inBase = seq + 1;
+                    location[c].outPeerWindow = seg[F_WINDOW];
                     location[c].state = ST_ESTABLISHED;
                     logConn(c, "SYN_ACK_RX, ESTABLISHED");
                     sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
@@ -726,25 +757,25 @@ implementation {
                     }
 
                 } 
-                else if(flags == FLAG_ACK) {
+                else if (flags == FLAG_ACK) {
                     // sender: a valid ACK covers new data. Old, duplicate or too-big ACKs are ignored. Never ACK an ACK.
-                    if(ackLoss == 0){
-
-                        if (ack > location[c].outOldestUnAckByte && ack <= location[c].outUnsentByte) {
-                            ackTracked(c, ack);
-                            location[c].ackedBytes = location[c].ackedBytes + (ack - location[c].outOldestUnAckByte);
-                            location[c].outRetainedByte = location[c].outRetainedByte - (ack - location[c].outOldestUnAckByte);
-                            location[c].outOldestUnAckByte = ack;
+                    if (ackLoss == 0){
+                        if (ack >= location[c].outOldestUnAckByte && ack <= location[c].outUnsentByte) {
+                            location[c].outPeerWindow = seg[F_WINDOW]; // latest window, relative to this ack
+                            if (ack > location[c].outOldestUnAckByte) {
+                                ackTracked(c, ack);
+                                location[c].ackedBytes = location[c].ackedBytes + (ack - location[c].outOldestUnAckByte);
+                                location[c].outRetainedByte = location[c].outRetainedByte - (ack - location[c].outOldestUnAckByte);
+                                location[c].outOldestUnAckByte = ack;
+                            }
+                            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u ACK_RX ack=%hu wnd=%hhu acked=%hu outstanding=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, ack, seg[F_WINDOW], location[c].ackedBytes, location[c].outRetainedByte);
                             advanceSender(c);
-                            //Temporarily commented out for now
-                            // location[c].outPeerWindow = seg[F_WINDOW];
-                            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u ACK_RX ack=%hu acked=%hu outstanding=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, ack, location[c].ackedBytes, location[c].outRetainedByte);
-                            // advanceSender(c);
                         } 
                         else {
                             dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u ACK_RX ignored ack=%hu (old, duplicate or beyond what was sent)\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, ack);
                         }
-                    } else {
+                    } 
+                    else {
                         ackLoss = 0;
                     }
                 } 
