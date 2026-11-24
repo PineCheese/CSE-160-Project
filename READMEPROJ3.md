@@ -1,5 +1,6 @@
 Test 1: Display transfer of 1024 bytes
 Topology File Used: tuna-melt.topo
+Storage Constant: Window size 12 on both sender and receiver end
 Python Script Used: testA.py
 Description of Script: This is a script intended to display the transfer of 1024 bytes, display the implementation of sliding window policy, and the confirmation that we do not read "extra" bytes by transferring bytes which do not fill up a full packet. In the snippet of the output from test1.txt, it displays the receiver printing out 3 sets of packets at once (indicating that it had 3 packets in its sliding window saved up) and acknowledgeing those packets after printing these out. This shows that more than 1 packet is outstanding at a time.
 
@@ -20,6 +21,7 @@ Transmission of the last 30 bytes and the acknowledgements
 
 Test 2: Intentionally losing a data packet
 Topology File Used: tuna-melt.topo
+Storage Constant: Window size 12 on both sender and receiver end
 Python Script Used: testA.py
 Description of Script: The receiver intentionally loses the first data packet it receives from the receiver, but will still accept the data packets which comes after and add it to its own sliding window. It will send an acknowledgement, one sequence number less than expected to the sender, to indicate to the sender that the first data packet was lost, for all packets it receives rather than the acknowledgement it would have sent if it arrived in order. This will cause the sender to resend the first data packet, which when received at the receiver, will print out the data in that packet along with all the other data it had stored up.
 
@@ -91,6 +93,7 @@ Description of Script: The sender will lose the first ACK it receives from the r
 
 Simulated Run Time: 360 seconds
 Noise model: no_noise.txt
+Storage Constant: Window size 12 on both sender and receiver end
 Commands to start program:
 Ensure that the lines of code on ~line 109-110 in TCPP.nc is commented/uncommeted out like this
     // uint8_t ackLoss = 0;
@@ -124,6 +127,7 @@ Intentionally losing first ACK from a data packet being successfully received
 
 Test 6: Node unreachable to each other
 Topology File Used: pizza.topo
+Storage Constant: Window size 12 on both sender and receiver end
 Python Script Used: testB.py
 Description of Script: This test displays the case where a node is unreachable, with the path being analyzed being nodes 1 and 13. Node 13 attempts to send a SYN packet, but it is unable to receive a packet back from Node 1 due to no path existing. Node 13 has attempts to resend the SYN packet every 3.75 seconds, and will attempt to retransmit 5 times. When it has not received a SYN ACK after all 5 retransmits, it assumes the node is now unreachable, thereby stopping its attempts at sending packets, and releasing the connection
 
