@@ -125,6 +125,80 @@ Intentionally losing first ACK from a data packet being successfully received
 0:1:52.489273439 DEBUG (4): conn=4:10->1:20 t=115189 DATA_TX seq=295 len=11 outstanding=128 peerWnd=0
 0:1:52.489273439 DEBUG (4): conn=4:10->1:20 t=115189 ACK_RX ack=178 acked=77 outstanding=128
 
+Test 4: Pausing Data Consumption to fill the buffer
+Topology File Used: tuna-melt.topo
+Python Script Used: testA.py
+Description of Script: The program at the start of the runtime will issue a command to pause the consumption of bytes on the receiver's end in order to advertise that the buffer size is 128. The sender will not attempt to send new data during this time frame. Once the pause is over and the receiver starts consuming bytes, it will advertise to the sender that it can receive data, so that the sender will continue sending data as demonstrated in the receiver printing data which were not part of the first sliding window.
+
+Simulated Run Time: 360 seconds
+Noise model: no_noise.txt
+Storage Constant: Window size 12 on both sender and receiver end
+Commands to start program:
+make micaz sim
+python testB.py > test4.txt
+
+0:1:45.392579078 DEBUG (4): A Command has been Issued.
+0:1:45.392579078 DEBUG (4): Command Type: Client
+0:1:45.392579078 DEBUG (4): conn=4:10->1:20 t=107922 SYN_TX state=2 sendUna=100 sendNext=101 recvNext=0
+0:1:45.793640379 DEBUG (1): conn=1:20->4:10 t=108332 SYN_RX, connection allocated state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:45.793640379 DEBUG (1): conn=1:20->4:10 t=108332 SYN_ACK_TX state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 SYN_ACK_RX, ESTABLISHED state=4 sendUna=101 sendNext=101 recvNext=301
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 ACK_TX handshake state=4 sendUna=101 sendNext=101 recvNext=301
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=101 len=11 outstanding=11 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=112 len=11 outstanding=22 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=123 len=11 outstanding=33 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=134 len=11 outstanding=44 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=145 len=11 outstanding=55 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=156 len=11 outstanding=66 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=167 len=11 outstanding=77 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=178 len=11 outstanding=88 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=189 len=11 outstanding=99 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=200 len=11 outstanding=110 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=211 len=11 outstanding=121 peerWnd=128
+0:1:46.237823817 DEBUG (4): conn=4:10->1:20 t=108787 DATA_TX seq=222 len=7 outstanding=128 peerWnd=128
+0:1:46.553986239 DEBUG (1): A Command has been Issued.
+0:1:46.553986239 DEBUG (1): conn=1:20<-4:10 consumer PAUSED
+0:1:47.246307641 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:47.402847556 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:47.668426763 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:47.920578234 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:48.026886212 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:48.178116117 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:48.385498283 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:48.450668561 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:49.334961080 DEBUG (1): conn=1:20->4:10 t=111959 RETRANSMIT state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:49.569458415 DEBUG (4): conn=4:10->1:20 t=112199 SYN_ACK_RX duplicate, ACK_TX again state=4 sendUna=101 sendNext=229 recvNext=301
+0:1:49.787109918 DEBUG (4): conn=4:10->1:20 t=112422 RETRANSMIT state=4 sendUna=101 sendNext=229 recvNext=301
+0:1:49.956802621 DEBUG (1): conn=1:20->4:10 t=112595 ACK_RX, ESTABLISHED state=4 sendUna=301 sendNext=301 recvNext=101
+0:1:50.152346026 DEBUG (1): A Command has been Issued.
+0:1:50.152346026 DEBUG (1): conn=1:20<-4:10 consumer RESUMED
+0:1:50.152346026 DEBUG (1): conn=1:20->4:10 t=112796 WINDOW reopened, update sent state=4 sendUna=301 sendNext=301 recvNext=101
+0:1:50.586883942 DEBUG (4): conn=4:10->1:20 t=113240 ACK_RX ack=101 wnd=128 acked=0 outstanding=128
+0:1:53.449219293 DEBUG (4): conn=4:10->1:20 t=116172 RETRANSMIT state=4 sendUna=101 sendNext=229 recvNext=301
+0:1:53.768570170 DEBUG (1): Reading Data:1,2,3,4,5,6,7,8,9,10,11,
+0:1:57.111328668 DEBUG (4): conn=4:10->1:20 t=119922 RETRANSMIT state=4 sendUna=101 sendNext=229 recvNext=301
+0:1:57.603348003 DEBUG (1): conn=1:20<-4:10 t=120425 ACK_TX ack=112 wnd=128
+0:1:58.126877188 DEBUG (4): conn=4:10->1:20 t=120961 ACK_RX ack=112 wnd=128 acked=11 outstanding=117
+0:1:58.126877188 DEBUG (4): conn=4:10->1:20 t=120961 DATA_TX seq=229 len=11 outstanding=128 peerWnd=128
+0:2:0.773438043 DEBUG (4): conn=4:10->1:20 t=123672 RETRANSMIT state=4 sendUna=112 sendNext=240 recvNext=301
+0:2:1.173462140 DEBUG (1): Reading Data:12,13,14,15,16,17,18,19,20,21,22,
+0:2:1.953644198 DEBUG (4): conn=4:10->1:20 t=124880 ACK_RX ack=123 wnd=128 acked=22 outstanding=117
+0:2:1.953644198 DEBUG (4): conn=4:10->1:20 t=124880 DATA_TX seq=240 len=11 outstanding=128 peerWnd=128
+0:2:4.435547418 DEBUG (4): conn=4:10->1:20 t=127422 RETRANSMIT state=4 sendUna=123 sendNext=251 recvNext=301
+0:2:4.873306536 DEBUG (1): Reading Data:23,24,25,26,27,28,29,30,31,32,33,
+.....
+0:2:49.601547649 DEBUG (4): conn=4:10->1:20 t=173671 ACK_RX ack=229 wnd=128 acked=128 outstanding=128
+0:2:49.985153451 DEBUG (1): Reading Data:129,130,131,132,133,134,135,136,137,138,139,
+0:2:49.985153451 DEBUG (1): Reading Data:140,141,142,143,144,145,146,147,148,149,150,
+0:2:49.985153451 DEBUG (1): Reading Data:151,152,153,154,155,156,157,158,159,160,161,
+0:2:49.985153451 DEBUG (1): Reading Data:162,163,164,165,166,167,168,169,170,171,172,
+0:2:49.985153451 DEBUG (1): Reading Data:173,174,175,176,177,178,179,180,181,182,183,
+0:2:49.985153451 DEBUG (1): Reading Data:184,185,186,187,188,189,190,191,192,193,194,
+0:2:49.985153451 DEBUG (1): Reading Data:195,196,197,198,199,200,201,202,203,204,205,
+0:2:49.985153451 DEBUG (1): Reading Data:206,207,208,209,210,211,212,213,214,215,216,
+0:2:49.985153451 DEBUG (1): Reading Data:217,218,219,220,221,222,223,224,225,226,227,
+0:2:49.985153451 DEBUG (1): Reading Data:228,229,230,231,232,233,234,235,236,237,238,
+
 Test 6: Node unreachable to each other
 Topology File Used: pizza.topo
 Storage Constant: Window size 12 on both sender and receiver end
