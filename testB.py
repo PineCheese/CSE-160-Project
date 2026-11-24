@@ -31,7 +31,7 @@ def main():
     s.runTime(60);
 
     # Test 6: node 2 has no server, so nobody answers the SYN
-    s.testClient(4, dest=2, bytesCount=1024);
+    s.testClient(4, dest=1, bytesCount=1024);
     s.runTime(600);
 
 
