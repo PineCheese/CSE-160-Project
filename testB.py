@@ -11,7 +11,7 @@ def main():
     s.loadTopo("pizza.topo");
 
     # Add a noise model to all of the motes.
-    s.loadNoise("meyer-heavy.txt");
+    s.loadNoise("no_noise.txt");
 
     # Turn on all of the sensors.
     s.bootAll();
@@ -27,12 +27,16 @@ def main():
     s.runTime(300);
     s.ping(13, 1, "hi"); s.runTime(20)
     s.ping(1, 13, "hi"); s.runTime(20)
-    s.testServer(1);
+    s.testServer(1, port=20);
     s.runTime(60);
 
-    s.testClient(13);
-    s.runTime(1);
-    s.runTime(1000);
+    # Test 4: flow control, pause the receiver mid-transfer
+    s.testClient(13, dest=1, bytesCount=3000);
+    s.runTime(5);                          
+    s.pauseConsumer(1, remote=13);         
+    s.runTime(8);                          
+    s.resumeConsumer(1, remote=13);
+    s.runTime(600);
 
 
 
