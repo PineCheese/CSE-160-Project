@@ -106,8 +106,8 @@ implementation {
     // uint8_t dataLoss = 1;
 
     //Q3 should have this as 1
-    // uint8_t ackLoss = 0;
-    uint8_t ackLoss = 1;
+    uint8_t ackLoss = 0;
+    // uint8_t ackLoss = 1;
 
     //Q4 should have this as 1
     uint8_t flowControl = 0;
