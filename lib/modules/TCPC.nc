@@ -13,4 +13,7 @@ implementation {
 
     components new TimerMilliC() as slidingWindowOutTimer;
     TCPP.slidingWindowOutTimer -> slidingWindowOutTimer;
+
+    components new TimerMilliC() as flowControlTimer;
+    TCPP.flowControlTimer -> flowControlTimer;
 }

@@ -1,0 +1,516 @@
+Creating Topo!
+Number of Motes 23
+  1   2   -54.0
+  1   7   -54.0
+  1   15   -54.0
+  2   1   -54.0
+  2   3   -54.0
+  2   8   -54.0
+  3   2   -54.0
+  3   4   -54.0
+  3   17   -54.0
+  3   18   -54.0
+  4   3   -54.0
+  4   5   -54.0
+  4   10   -54.0
+  4   12   -54.0
+  5   4   -54.0
+  5   6   -54.0
+  5   19   -54.0
+  5   20   -54.0
+  6   5   -54.0
+  6   14   -54.0
+  6   21   -54.0
+  7   1   -54.0
+  7   8   -54.0
+  8   2   -54.0
+  8   7   -54.0
+  8   9   -54.0
+  9   8   -54.0
+  9   10   -54.0
+  10   4   -54.0
+  10   9   -54.0
+  10   11   -54.0
+  11   10   -54.0
+  11   12   -54.0
+  12   4   -54.0
+  12   11   -54.0
+  12   13   -54.0
+  13   12   -54.0
+  13   14   -54.0
+  14   6   -54.0
+  14   13   -54.0
+  15   1   -54.0
+  15   16   -54.0
+  16   15   -54.0
+  16   17   -54.0
+  17   3   -54.0
+  17   16   -54.0
+  17   18   -54.0
+  18   3   -54.0
+  18   17   -54.0
+  18   22   -54.0
+  19   5   -54.0
+  19   20   -54.0
+  19   23   -54.0
+  20   5   -54.0
+  20   19   -54.0
+  20   21   -54.0
+  21   6   -54.0
+  21   20   -54.0
+  22   18   -54.0
+  22   23   -54.0
+  23   22   -54.0
+  23   19   -54.0
+Creating noise model for  1
+Creating noise model for  2
+Creating noise model for  7
+Creating noise model for  15
+Creating noise model for  3
+Creating noise model for  8
+Creating noise model for  4
+Creating noise model for  17
+Creating noise model for  18
+Creating noise model for  5
+Creating noise model for  10
+Creating noise model for  12
+Creating noise model for  6
+Creating noise model for  19
+Creating noise model for  20
+Creating noise model for  14
+Creating noise model for  21
+Creating noise model for  9
+Creating noise model for  11
+Creating noise model for  13
+Creating noise model for  16
+Creating noise model for  22
+Creating noise model for  23
+Adding Channel command
+Adding Channel general
+Adding Channel transport
+0:0:0.000000133 DEBUG (1): Booted
+0:0:0.000000143 DEBUG (1): Radio On
+0:0:0.000000266 DEBUG (2): Booted
+0:0:0.000000276 DEBUG (2): Radio On
+0:0:0.000000399 DEBUG (3): Booted
+0:0:0.000000409 DEBUG (3): Radio On
+0:0:0.000000533 DEBUG (4): Booted
+0:0:0.000000543 DEBUG (4): Radio On
+0:0:0.000000666 DEBUG (5): Booted
+0:0:0.000000676 DEBUG (5): Radio On
+0:0:0.000000799 DEBUG (6): Booted
+0:0:0.000000809 DEBUG (6): Radio On
+0:0:0.000000933 DEBUG (7): Booted
+0:0:0.000000943 DEBUG (7): Radio On
+0:0:0.000001066 DEBUG (8): Booted
+0:0:0.000001076 DEBUG (8): Radio On
+0:0:0.000001199 DEBUG (9): Booted
+0:0:0.000001209 DEBUG (9): Radio On
+0:0:0.000001333 DEBUG (10): Booted
+0:0:0.000001343 DEBUG (10): Radio On
+0:0:0.000001466 DEBUG (11): Booted
+0:0:0.000001476 DEBUG (11): Radio On
+0:0:0.000001599 DEBUG (12): Booted
+0:0:0.000001609 DEBUG (12): Radio On
+0:0:0.000001732 DEBUG (13): Booted
+0:0:0.000001742 DEBUG (13): Radio On
+0:0:0.000001866 DEBUG (14): Booted
+0:0:0.000001876 DEBUG (14): Radio On
+0:0:0.000001999 DEBUG (15): Booted
+0:0:0.000002009 DEBUG (15): Radio On
+0:0:0.000002132 DEBUG (16): Booted
+0:0:0.000002142 DEBUG (16): Radio On
+0:0:0.000002266 DEBUG (17): Booted
+0:0:0.000002276 DEBUG (17): Radio On
+0:0:0.000002399 DEBUG (18): Booted
+0:0:0.000002409 DEBUG (18): Radio On
+0:0:0.000002532 DEBUG (19): Booted
+0:0:0.000002542 DEBUG (19): Radio On
+0:0:0.000002666 DEBUG (20): Booted
+0:0:0.000002676 DEBUG (20): Radio On
+0:0:0.000002799 DEBUG (21): Booted
+0:0:0.000002809 DEBUG (21): Radio On
+0:0:0.000002932 DEBUG (22): Booted
+0:0:0.000002942 DEBUG (22): Radio On
+0:0:0.000003065 DEBUG (23): Booted
+0:0:0.000003075 DEBUG (23): Radio On
+0:1:20.867677374 DEBUG (4): A Command has been Issued.
+0:1:20.867677374 DEBUG (4): Command Type: Ping
+0:1:20.867677374 DEBUG (4): PING EVENT 
+0:1:25.894533669 DEBUG (1): A Command has been Issued.
+0:1:25.894533669 DEBUG (1): Command Type: Ping
+0:1:25.894533669 DEBUG (1): PING EVENT 
+0:1:26.308472071 DEBUG (4): PING from 1: hi
+0:1:26.603973661 DEBUG (1): PING_REPLY from 4: hi
+0:1:30.726183445 DEBUG (1): A Command has been Issued.
+0:1:30.726183445 DEBUG (1): Command Type: Client
+0:1:30.726183445 DEBUG (1): node 1 LISTEN on port 20
+0:1:45.760744504 DEBUG (4): A Command has been Issued.
+0:1:45.760744504 DEBUG (4): Command Type: Client
+0:1:45.760744504 DEBUG (4): conn=4:10->1:20 t=108299 SYN_TX state=2 sendUna=100 sendNext=101 recvNext=0
+0:1:46.383682458 DEBUG (1): conn=1:20->4:10 t=108936 SYN_RX, connection allocated state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:46.383682458 DEBUG (1): conn=1:20->4:10 t=108936 SYN_ACK_TX state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 SYN_ACK_RX, ESTABLISHED state=4 sendUna=101 sendNext=101 recvNext=301
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 ACK_TX handshake state=4 sendUna=101 sendNext=101 recvNext=301
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=101 len=11 outstanding=11 peerWnd=117
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=112 len=11 outstanding=22 peerWnd=106
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=123 len=11 outstanding=33 peerWnd=95
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=134 len=11 outstanding=44 peerWnd=84
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=145 len=11 outstanding=55 peerWnd=73
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=156 len=11 outstanding=66 peerWnd=62
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=167 len=11 outstanding=77 peerWnd=51
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=178 len=11 outstanding=88 peerWnd=40
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=189 len=11 outstanding=99 peerWnd=29
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=200 len=11 outstanding=110 peerWnd=18
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=211 len=11 outstanding=121 peerWnd=7
+0:1:46.886764911 DEBUG (4): conn=4:10->1:20 t=109452 DATA_TX seq=222 len=7 outstanding=128 peerWnd=0
+0:1:47.264206159 DEBUG (1): conn=1:20->4:10 t=109838 ACK_RX, ESTABLISHED state=4 sendUna=301 sendNext=301 recvNext=101
+0:1:47.424621818 DEBUG (1): Reading Data:1,2,3,4,5,6,7,8,9,10,11,
+0:1:47.848541524 DEBUG (1): Reading Data:12,13,14,15,16,17,18,19,20,21,22,
+0:1:47.896072636 DEBUG (1): Reading Data:23,24,25,26,27,28,29,30,31,32,33,
+0:1:48.084579716 DEBUG (1): Reading Data:34,35,36,37,38,39,40,41,42,43,44,
+0:1:48.533493298 DEBUG (1): Reading Data:45,46,47,48,49,50,51,52,53,54,55,
+0:1:49.026810052 DEBUG (4): conn=4:10->1:20 t=111643 DATA_TX seq=229 len=11 outstanding=95 peerWnd=33
+0:1:49.026810052 DEBUG (4): conn=4:10->1:20 t=111643 DATA_TX seq=240 len=11 outstanding=106 peerWnd=22
+0:1:49.026810052 DEBUG (4): conn=4:10->1:20 t=111643 DATA_TX seq=251 len=11 outstanding=117 peerWnd=11
+0:1:49.026810052 DEBUG (4): conn=4:10->1:20 t=111643 DATA_TX seq=262 len=11 outstanding=128 peerWnd=0
+0:1:49.026810052 DEBUG (4): conn=4:10->1:20 t=111643 ACK_RX ack=145 acked=44 outstanding=128
+0:1:49.660797506 DEBUG (4): conn=4:10->1:20 t=112292 DATA_TX seq=273 len=11 outstanding=128 peerWnd=0
+0:1:49.660797506 DEBUG (4): conn=4:10->1:20 t=112292 ACK_RX ack=156 acked=55 outstanding=128
+0:1:49.916733146 DEBUG (4): conn=4:10->1:20 t=112554 ACK_RX ignored ack=156 (old, duplicate or beyond what was sent)
+0:1:50.308929798 DEBUG (4): conn=4:10->1:20 t=112956 ACK_RX ignored ack=156 (old, duplicate or beyond what was sent)
+0:1:50.399414605 DEBUG (4): conn=4:10->1:20 t=113049 RETRANSMIT state=4 sendUna=156 sendNext=284 recvNext=301
+0:1:50.730774281 DEBUG (4): conn=4:10->1:20 t=113388 ACK_RX ignored ack=156 (old, duplicate or beyond what was sent)
+0:1:51.106811889 DEBUG (4): conn=4:10->1:20 t=113773 ACK_RX ignored ack=156 (old, duplicate or beyond what was sent)
+0:1:51.250473422 DEBUG (4): conn=4:10->1:20 t=113920 ACK_RX ignored ack=156 (old, duplicate or beyond what was sent)
+0:1:51.380585121 DEBUG (4): conn=4:10->1:20 t=114053 ACK_RX ignored ack=156 (old, duplicate or beyond what was sent)
+0:1:51.417465453 DEBUG (1): Reading Data:56,57,58,59,60,61,62,63,64,65,66,
+0:1:51.417465453 DEBUG (1): Reading Data:67,68,69,70,71,72,73,74,75,76,77,
+0:1:51.691376101 DEBUG (4): conn=4:10->1:20 t=114371 ACK_RX ignored ack=156 (old, duplicate or beyond what was sent)
+0:1:51.981033713 DEBUG (4): conn=4:10->1:20 t=114668 ACK_RX ignored ack=156 (old, duplicate or beyond what was sent)
+0:1:52.230331739 DEBUG (4): conn=4:10->1:20 t=114923 DATA_TX seq=284 len=11 outstanding=128 peerWnd=0
+0:1:52.230331739 DEBUG (4): conn=4:10->1:20 t=114923 ACK_RX ack=167 acked=66 outstanding=128
+0:1:52.489273439 DEBUG (4): conn=4:10->1:20 t=115189 DATA_TX seq=295 len=11 outstanding=128 peerWnd=0
+0:1:52.489273439 DEBUG (4): conn=4:10->1:20 t=115189 ACK_RX ack=178 acked=77 outstanding=128
+0:1:53.219253917 DEBUG (4): conn=4:10->1:20 t=115936 ACK_RX ignored ack=178 (old, duplicate or beyond what was sent)
+0:1:53.474686037 DEBUG (4): conn=4:10->1:20 t=116198 ACK_RX ignored ack=178 (old, duplicate or beyond what was sent)
+0:1:54.061523980 DEBUG (4): conn=4:10->1:20 t=116799 RETRANSMIT state=4 sendUna=178 sendNext=306 recvNext=301
+0:1:54.732879814 DEBUG (1): Reading Data:78,79,80,81,82,83,84,85,86,87,88,
+0:1:54.732879814 DEBUG (1): Reading Data:89,90,91,92,93,94,95,96,97,98,99,
+0:1:54.732879814 DEBUG (1): Reading Data:100,101,102,103,104,105,106,107,108,109,110,
+0:1:54.732879814 DEBUG (1): Reading Data:111,112,113,114,115,116,117,118,119,120,121,
+0:1:54.732879814 DEBUG (1): Reading Data:122,123,124,125,126,127,128,
+0:1:54.732879814 DEBUG (1): Reading Data:129,130,131,132,133,134,135,136,137,138,139,
+0:1:54.732879814 DEBUG (1): Reading Data:140,141,142,143,144,145,146,147,148,149,150,
+0:1:55.030609526 DEBUG (4): conn=4:10->1:20 t=117791 DATA_TX seq=306 len=11 outstanding=128 peerWnd=0
+0:1:55.030609526 DEBUG (4): conn=4:10->1:20 t=117791 ACK_RX ack=189 acked=88 outstanding=128
+0:1:55.287903196 DEBUG (4): conn=4:10->1:20 t=118054 DATA_TX seq=317 len=11 outstanding=117 peerWnd=11
+0:1:55.287903196 DEBUG (4): conn=4:10->1:20 t=118054 DATA_TX seq=328 len=11 outstanding=128 peerWnd=0
+0:1:55.287903196 DEBUG (4): conn=4:10->1:20 t=118054 ACK_RX ack=211 acked=110 outstanding=128
+0:1:55.694717813 DEBUG (4): conn=4:10->1:20 t=118471 DATA_TX seq=339 len=11 outstanding=128 peerWnd=0
+0:1:55.694717813 DEBUG (4): conn=4:10->1:20 t=118471 ACK_RX ack=222 acked=121 outstanding=128
+0:1:56.010254260 DEBUG (4): conn=4:10->1:20 t=118794 DATA_TX seq=350 len=11 outstanding=121 peerWnd=7
+0:1:56.010254260 DEBUG (4): conn=4:10->1:20 t=118794 DATA_TX seq=361 len=7 outstanding=128 peerWnd=0
+0:1:56.010254260 DEBUG (4): conn=4:10->1:20 t=118794 ACK_RX ack=240 acked=139 outstanding=128
+0:1:56.145965930 DEBUG (4): conn=4:10->1:20 t=118933 DATA_TX seq=368 len=11 outstanding=128 peerWnd=0
+0:1:56.145965930 DEBUG (4): conn=4:10->1:20 t=118933 ACK_RX ack=251 acked=150 outstanding=128
+0:1:56.258789605 DEBUG (4): conn=4:10->1:20 t=119049 RETRANSMIT state=4 sendUna=251 sendNext=379 recvNext=301
+0:1:56.716843031 DEBUG (4): conn=4:10->1:20 t=119518 ACK_RX ignored ack=251 (old, duplicate or beyond what was sent)
+0:1:57.196075797 DEBUG (4): conn=4:10->1:20 t=120008 ACK_RX ignored ack=251 (old, duplicate or beyond what was sent)
+0:1:57.567947753 DEBUG (4): conn=4:10->1:20 t=120389 ACK_RX ignored ack=251 (old, duplicate or beyond what was sent)
+0:1:57.863113784 DEBUG (4): conn=4:10->1:20 t=120691 ACK_RX ignored ack=251 (old, duplicate or beyond what was sent)
+0:1:57.952316512 DEBUG (1): Reading Data:151,152,153,154,155,156,157,158,159,160,161,
+0:1:57.952316512 DEBUG (1): Reading Data:162,163,164,165,166,167,168,169,170,171,172,
+0:1:57.952316512 DEBUG (1): Reading Data:173,174,175,176,177,178,179,180,181,182,183,
+0:1:57.952316512 DEBUG (1): Reading Data:184,185,186,187,188,189,190,191,192,193,194,
+0:1:57.952316512 DEBUG (1): Reading Data:195,196,197,198,199,200,201,202,203,204,205,
+0:1:57.952316512 DEBUG (1): Reading Data:206,207,208,209,210,211,212,213,214,215,216,
+0:1:57.952316512 DEBUG (1): Reading Data:217,218,219,220,221,222,223,224,225,226,227,
+0:1:57.952316512 DEBUG (1): Reading Data:228,229,230,231,232,233,234,235,236,237,238,
+0:1:57.952316512 DEBUG (1): Reading Data:239,240,241,242,243,244,245,246,247,248,249,
+0:1:57.952316512 DEBUG (1): Reading Data:250,251,252,253,254,255,256,257,258,259,260,
+0:1:57.952316512 DEBUG (1): Reading Data:261,262,263,264,265,266,267,
+0:1:57.952316512 DEBUG (1): Reading Data:268,269,270,271,272,273,274,275,276,277,278,
+0:1:58.615738309 DEBUG (4): conn=4:10->1:20 t=121462 DATA_TX seq=379 len=11 outstanding=128 peerWnd=0
+0:1:58.615738309 DEBUG (4): conn=4:10->1:20 t=121462 ACK_RX ack=262 acked=161 outstanding=128
+0:1:58.803329861 DEBUG (4): conn=4:10->1:20 t=121654 DATA_TX seq=390 len=11 outstanding=128 peerWnd=0
+0:1:58.803329861 DEBUG (4): conn=4:10->1:20 t=121654 ACK_RX ack=273 acked=172 outstanding=128
+0:1:58.896667836 DEBUG (4): conn=4:10->1:20 t=121750 DATA_TX seq=401 len=11 outstanding=128 peerWnd=0
+0:1:58.896667836 DEBUG (4): conn=4:10->1:20 t=121750 ACK_RX ack=284 acked=183 outstanding=128
+0:1:59.025177406 DEBUG (4): conn=4:10->1:20 t=121881 DATA_TX seq=412 len=11 outstanding=128 peerWnd=0
+0:1:59.025177406 DEBUG (4): conn=4:10->1:20 t=121881 ACK_RX ack=295 acked=194 outstanding=128
+0:1:59.177673731 DEBUG (4): conn=4:10->1:20 t=122037 DATA_TX seq=423 len=11 outstanding=128 peerWnd=0
+0:1:59.177673731 DEBUG (4): conn=4:10->1:20 t=122037 ACK_RX ack=306 acked=205 outstanding=128
+0:1:59.282837313 DEBUG (4): conn=4:10->1:20 t=122145 DATA_TX seq=434 len=11 outstanding=128 peerWnd=0
+0:1:59.282837313 DEBUG (4): conn=4:10->1:20 t=122145 ACK_RX ack=317 acked=216 outstanding=128
+0:1:59.423080695 DEBUG (1): Reading Data:279,280,281,282,283,284,285,286,287,288,289,
+0:1:59.544250733 DEBUG (1): Reading Data:290,291,292,293,294,295,296,297,298,299,300,
+0:1:59.930130348 DEBUG (4): conn=4:10->1:20 t=122808 DATA_TX seq=445 len=11 outstanding=128 peerWnd=0
+0:1:59.930130348 DEBUG (4): conn=4:10->1:20 t=122808 ACK_RX ack=328 acked=227 outstanding=128
+0:2:0.076080691 DEBUG (4): conn=4:10->1:20 t=122957 DATA_TX seq=456 len=11 outstanding=128 peerWnd=0
+0:2:0.076080691 DEBUG (4): conn=4:10->1:20 t=122957 ACK_RX ack=339 acked=238 outstanding=128
+0:2:0.100082618 DEBUG (1): Reading Data:301,302,303,304,305,306,307,308,309,310,311,
+0:2:0.109573731 DEBUG (4): conn=4:10->1:20 t=122992 DATA_TX seq=467 len=11 outstanding=128 peerWnd=0
+0:2:0.109573731 DEBUG (4): conn=4:10->1:20 t=122992 ACK_RX ack=350 acked=249 outstanding=128
+0:2:0.690369015 DEBUG (4): conn=4:10->1:20 t=123586 DATA_TX seq=478 len=11 outstanding=121 peerWnd=7
+0:2:0.690369015 DEBUG (4): conn=4:10->1:20 t=123586 DATA_TX seq=489 len=7 outstanding=128 peerWnd=0
+0:2:0.690369015 DEBUG (4): conn=4:10->1:20 t=123586 ACK_RX ack=368 acked=267 outstanding=128
+0:2:1.394974132 DEBUG (4): conn=4:10->1:20 t=124308 DATA_TX seq=496 len=11 outstanding=117 peerWnd=11
+0:2:1.394974132 DEBUG (4): conn=4:10->1:20 t=124308 DATA_TX seq=507 len=11 outstanding=128 peerWnd=0
+0:2:1.394974132 DEBUG (4): conn=4:10->1:20 t=124308 ACK_RX ack=390 acked=289 outstanding=128
+0:2:1.877457064 DEBUG (4): conn=4:10->1:20 t=124802 DATA_TX seq=518 len=11 outstanding=128 peerWnd=0
+0:2:1.877457064 DEBUG (4): conn=4:10->1:20 t=124802 ACK_RX ack=401 acked=300 outstanding=128
+0:2:2.362305230 DEBUG (4): conn=4:10->1:20 t=125299 RETRANSMIT state=4 sendUna=401 sendNext=529 recvNext=301
+0:2:2.511352892 DEBUG (4): conn=4:10->1:20 t=125451 DATA_TX seq=529 len=11 outstanding=128 peerWnd=0
+0:2:2.511352892 DEBUG (4): conn=4:10->1:20 t=125451 ACK_RX ack=412 acked=311 outstanding=128
+0:2:2.606445855 DEBUG (4): conn=4:10->1:20 t=125549 RETRANSMIT state=4 sendUna=412 sendNext=540 recvNext=301
+0:2:3.186523840 DEBUG (4): conn=4:10->1:20 t=126142 ACK_RX ignored ack=412 (old, duplicate or beyond what was sent)
+0:2:3.422882471 DEBUG (4): conn=4:10->1:20 t=126385 ACK_RX ignored ack=412 (old, duplicate or beyond what was sent)
+0:2:3.709320324 DEBUG (1): conn=1:20<-4:10 t=126678 ACK_TX ack=412 wnd=128
+0:2:4.048263904 DEBUG (4): conn=4:10->1:20 t=127025 ACK_RX ignored ack=412 (old, duplicate or beyond what was sent)
+0:2:4.398849708 DEBUG (1): Reading Data:312,313,314,315,316,317,318,319,320,321,322,
+0:2:4.398849708 DEBUG (1): Reading Data:323,324,325,326,327,328,329,330,331,332,333,
+0:2:4.398849708 DEBUG (1): Reading Data:334,335,336,337,338,339,340,341,342,343,344,
+0:2:4.398849708 DEBUG (1): Reading Data:345,346,347,348,349,350,351,352,353,354,355,
+0:2:4.398849708 DEBUG (1): Reading Data:356,357,358,359,360,361,362,363,364,365,366,
+0:2:4.398849708 DEBUG (1): Reading Data:367,368,369,370,371,372,373,374,375,376,377,
+0:2:4.398849708 DEBUG (1): Reading Data:378,379,380,381,382,383,384,385,386,387,388,
+0:2:4.398849708 DEBUG (1): Reading Data:389,390,391,392,393,394,395,
+0:2:4.412064001 DEBUG (4): conn=4:10->1:20 t=127397 ACK_RX ignored ack=412 (old, duplicate or beyond what was sent)
+0:2:4.811523806 DEBUG (4): conn=4:10->1:20 t=127806 ACK_RX ignored ack=412 (old, duplicate or beyond what was sent)
+0:2:5.018951770 DEBUG (4): conn=4:10->1:20 t=128019 ACK_RX ignored ack=412 (old, duplicate or beyond what was sent)
+0:2:5.113479987 DEBUG (4): conn=4:10->1:20 t=128116 ACK_RX ignored ack=412 (old, duplicate or beyond what was sent)
+0:2:5.227005370 DEBUG (4): conn=4:10->1:20 t=128232 DATA_TX seq=540 len=11 outstanding=128 peerWnd=0
+0:2:5.227005370 DEBUG (4): conn=4:10->1:20 t=128232 ACK_RX ack=423 acked=322 outstanding=128
+0:2:5.348480588 DEBUG (4): conn=4:10->1:20 t=128356 DATA_TX seq=551 len=11 outstanding=128 peerWnd=0
+0:2:5.348480588 DEBUG (4): conn=4:10->1:20 t=128356 ACK_RX ack=434 acked=333 outstanding=128
+0:2:5.494751330 DEBUG (4): conn=4:10->1:20 t=128506 DATA_TX seq=562 len=11 outstanding=128 peerWnd=0
+0:2:5.494751330 DEBUG (4): conn=4:10->1:20 t=128506 ACK_RX ack=445 acked=344 outstanding=128
+0:2:5.774704352 DEBUG (4): conn=4:10->1:20 t=128793 DATA_TX seq=573 len=11 outstanding=117 peerWnd=11
+0:2:5.774704352 DEBUG (4): conn=4:10->1:20 t=128793 DATA_TX seq=584 len=11 outstanding=128 peerWnd=0
+0:2:5.774704352 DEBUG (4): conn=4:10->1:20 t=128793 ACK_RX ack=467 acked=366 outstanding=128
+0:2:6.498657603 DEBUG (4): conn=4:10->1:20 t=129534 DATA_TX seq=595 len=11 outstanding=110 peerWnd=18
+0:2:6.498657603 DEBUG (4): conn=4:10->1:20 t=129534 DATA_TX seq=606 len=11 outstanding=121 peerWnd=7
+0:2:6.498657603 DEBUG (4): conn=4:10->1:20 t=129534 DATA_TX seq=617 len=7 outstanding=128 peerWnd=0
+0:2:6.498657603 DEBUG (4): conn=4:10->1:20 t=129534 ACK_RX ack=496 acked=395 outstanding=128
+0:2:6.992798233 DEBUG (4): conn=4:10->1:20 t=130040 ACK_RX ignored ack=496 (old, duplicate or beyond what was sent)
+0:2:7.781891256 DEBUG (4): conn=4:10->1:20 t=130848 ACK_RX ignored ack=496 (old, duplicate or beyond what was sent)
+0:2:8.185318363 DEBUG (4): conn=4:10->1:20 t=131261 ACK_RX ignored ack=496 (old, duplicate or beyond what was sent)
+0:2:8.709961480 DEBUG (4): conn=4:10->1:20 t=131799 RETRANSMIT state=4 sendUna=496 sendNext=624 recvNext=301
+0:2:9.225189475 DEBUG (1): Reading Data:396,397,398,399,400,401,402,403,404,405,406,
+0:2:9.225189475 DEBUG (1): Reading Data:407,408,409,410,411,412,413,414,415,416,417,
+0:2:9.225189475 DEBUG (1): Reading Data:418,419,420,421,422,423,424,425,426,427,428,
+0:2:9.225189475 DEBUG (1): Reading Data:429,430,431,432,433,434,435,436,437,438,439,
+0:2:9.555984863 DEBUG (4): conn=4:10->1:20 t=132665 DATA_TX seq=624 len=11 outstanding=128 peerWnd=0
+0:2:9.555984863 DEBUG (4): conn=4:10->1:20 t=132665 ACK_RX ack=507 acked=406 outstanding=128
+0:2:9.954635945 DEBUG (4): conn=4:10->1:20 t=133073 DATA_TX seq=635 len=11 outstanding=117 peerWnd=11
+0:2:9.954635945 DEBUG (4): conn=4:10->1:20 t=133073 DATA_TX seq=646 len=11 outstanding=128 peerWnd=0
+0:2:9.954635945 DEBUG (4): conn=4:10->1:20 t=133073 ACK_RX ack=529 acked=428 outstanding=128
+0:2:10.192306916 DEBUG (4): conn=4:10->1:20 t=133316 DATA_TX seq=657 len=11 outstanding=128 peerWnd=0
+0:2:10.192306916 DEBUG (4): conn=4:10->1:20 t=133316 ACK_RX ack=540 acked=439 outstanding=128
+0:2:11.242569347 DEBUG (4): conn=4:10->1:20 t=134392 ACK_RX ignored ack=540 (old, duplicate or beyond what was sent)
+0:2:12.372070855 DEBUG (4): conn=4:10->1:20 t=135549 RETRANSMIT state=4 sendUna=540 sendNext=668 recvNext=301
+0:2:12.861435188 DEBUG (1): Reading Data:440,441,442,443,444,445,446,447,448,449,450,
+0:2:12.861435188 DEBUG (1): Reading Data:451,452,453,454,455,456,457,458,459,460,461,
+0:2:12.861435188 DEBUG (1): Reading Data:462,463,464,465,466,467,468,469,470,471,472,
+0:2:12.861435188 DEBUG (1): Reading Data:473,474,475,476,477,478,479,480,481,482,483,
+0:2:12.861435188 DEBUG (1): Reading Data:484,485,486,487,488,489,490,491,492,493,494,
+0:2:13.473938360 DEBUG (4): conn=4:10->1:20 t=136677 DATA_TX seq=668 len=11 outstanding=128 peerWnd=0
+0:2:13.473938360 DEBUG (4): conn=4:10->1:20 t=136677 ACK_RX ack=551 acked=450 outstanding=128
+0:2:13.658676501 DEBUG (4): conn=4:10->1:20 t=136866 DATA_TX seq=679 len=11 outstanding=128 peerWnd=0
+0:2:13.658676501 DEBUG (4): conn=4:10->1:20 t=136866 ACK_RX ack=562 acked=461 outstanding=128
+0:2:13.904419341 DEBUG (4): conn=4:10->1:20 t=137118 DATA_TX seq=690 len=11 outstanding=128 peerWnd=0
+0:2:13.904419341 DEBUG (4): conn=4:10->1:20 t=137118 ACK_RX ack=573 acked=472 outstanding=128
+0:2:14.149643345 DEBUG (4): conn=4:10->1:20 t=137369 DATA_TX seq=701 len=11 outstanding=128 peerWnd=0
+0:2:14.149643345 DEBUG (4): conn=4:10->1:20 t=137369 ACK_RX ack=584 acked=483 outstanding=128
+0:2:14.476822306 DEBUG (4): conn=4:10->1:20 t=137704 DATA_TX seq=712 len=11 outstanding=128 peerWnd=0
+0:2:14.476822306 DEBUG (4): conn=4:10->1:20 t=137704 ACK_RX ack=595 acked=494 outstanding=128
+0:2:15.367691428 DEBUG (4): conn=4:10->1:20 t=138616 ACK_RX ignored ack=595 (old, duplicate or beyond what was sent)
+0:2:15.404266760 DEBUG (4): conn=4:10->1:20 t=138653 ACK_RX ignored ack=595 (old, duplicate or beyond what was sent)
+0:2:15.928711340 DEBUG (4): conn=4:10->1:20 t=139190 ACK_RX ignored ack=595 (old, duplicate or beyond what was sent)
+0:2:17.254883355 DEBUG (4): conn=4:10->1:20 t=140549 RETRANSMIT state=4 sendUna=595 sendNext=723 recvNext=301
+0:2:17.860519632 DEBUG (1): Reading Data:495,496,497,498,499,500,501,502,503,504,505,
+0:2:20.916992730 DEBUG (4): conn=4:10->1:20 t=144299 RETRANSMIT state=4 sendUna=595 sendNext=723 recvNext=301
+0:2:21.406723283 DEBUG (1): conn=1:20<-4:10 t=144800 ACK_TX ack=606 wnd=128
+0:2:21.681335808 DEBUG (4): conn=4:10->1:20 t=145081 DATA_TX seq=723 len=11 outstanding=128 peerWnd=0
+0:2:21.681335808 DEBUG (4): conn=4:10->1:20 t=145081 ACK_RX ack=606 acked=505 outstanding=128
+0:2:22.522796969 DEBUG (4): conn=4:10->1:20 t=145943 ACK_RX ignored ack=606 (old, duplicate or beyond what was sent)
+0:2:24.579102105 DEBUG (4): conn=4:10->1:20 t=148049 RETRANSMIT state=4 sendUna=606 sendNext=734 recvNext=301
+0:2:25.162369036 DEBUG (1): Reading Data:506,507,508,509,510,511,512,513,514,515,516,
+0:2:25.162369036 DEBUG (1): Reading Data:517,518,519,520,521,522,523,
+0:2:25.778885247 DEBUG (4): conn=4:10->1:20 t=149277 DATA_TX seq=734 len=11 outstanding=128 peerWnd=0
+0:2:25.778885247 DEBUG (4): conn=4:10->1:20 t=149277 ACK_RX ack=617 acked=516 outstanding=128
+0:2:26.170608902 DEBUG (4): conn=4:10->1:20 t=149678 DATA_TX seq=745 len=7 outstanding=128 peerWnd=0
+0:2:26.170608902 DEBUG (4): conn=4:10->1:20 t=149678 ACK_RX ack=624 acked=523 outstanding=128
+0:2:26.564880742 DEBUG (4): conn=4:10->1:20 t=150082 ACK_RX ignored ack=624 (old, duplicate or beyond what was sent)
+0:2:26.681763103 DEBUG (4): conn=4:10->1:20 t=150202 ACK_RX ignored ack=624 (old, duplicate or beyond what was sent)
+0:2:27.752930230 DEBUG (4): conn=4:10->1:20 t=151299 RETRANSMIT state=4 sendUna=624 sendNext=752 recvNext=301
+0:2:28.470001471 DEBUG (1): Reading Data:524,525,526,527,528,529,530,531,532,533,534,
+0:2:28.939194084 DEBUG (4): conn=4:10->1:20 t=152513 DATA_TX seq=752 len=11 outstanding=128 peerWnd=0
+0:2:28.939194084 DEBUG (4): conn=4:10->1:20 t=152513 ACK_RX ack=635 acked=534 outstanding=128
+0:2:31.903320855 DEBUG (4): conn=4:10->1:20 t=155549 RETRANSMIT state=4 sendUna=635 sendNext=763 recvNext=301
+0:2:35.565430230 DEBUG (4): conn=4:10->1:20 t=159299 RETRANSMIT state=4 sendUna=635 sendNext=763 recvNext=301
+0:2:35.949463130 DEBUG (1): Reading Data:535,536,537,538,539,540,541,542,543,544,545,
+0:2:35.949463130 DEBUG (1): Reading Data:546,547,548,549,550,551,552,553,554,555,556,
+0:2:35.949463130 DEBUG (1): Reading Data:557,558,559,560,561,562,563,564,565,566,567,
+0:2:35.949463130 DEBUG (1): Reading Data:568,569,570,571,572,573,574,575,576,577,578,
+0:2:35.949463130 DEBUG (1): Reading Data:579,580,581,582,583,584,585,586,587,588,589,
+0:2:36.594940581 DEBUG (4): conn=4:10->1:20 t=160353 DATA_TX seq=763 len=11 outstanding=128 peerWnd=0
+0:2:36.594940581 DEBUG (4): conn=4:10->1:20 t=160353 ACK_RX ack=646 acked=545 outstanding=128
+0:2:36.654037862 DEBUG (4): conn=4:10->1:20 t=160413 DATA_TX seq=774 len=11 outstanding=128 peerWnd=0
+0:2:36.654037862 DEBUG (4): conn=4:10->1:20 t=160413 ACK_RX ack=657 acked=556 outstanding=128
+0:2:36.842514431 DEBUG (4): conn=4:10->1:20 t=160606 DATA_TX seq=785 len=11 outstanding=128 peerWnd=0
+0:2:36.842514431 DEBUG (4): conn=4:10->1:20 t=160606 ACK_RX ack=668 acked=567 outstanding=128
+0:2:37.849258804 DEBUG (4): conn=4:10->1:20 t=161637 DATA_TX seq=796 len=11 outstanding=117 peerWnd=11
+0:2:37.849258804 DEBUG (4): conn=4:10->1:20 t=161637 DATA_TX seq=807 len=11 outstanding=128 peerWnd=0
+0:2:37.849258804 DEBUG (4): conn=4:10->1:20 t=161637 ACK_RX ack=690 acked=589 outstanding=128
+0:2:38.003860871 DEBUG (4): conn=4:10->1:20 t=161795 ACK_RX ignored ack=690 (old, duplicate or beyond what was sent)
+0:2:38.526749057 DEBUG (4): conn=4:10->1:20 t=162331 ACK_RX ignored ack=690 (old, duplicate or beyond what was sent)
+0:2:38.883804695 DEBUG (4): conn=4:10->1:20 t=162697 ACK_RX ignored ack=690 (old, duplicate or beyond what was sent)
+0:2:39.471680230 DEBUG (4): conn=4:10->1:20 t=163299 RETRANSMIT state=4 sendUna=690 sendNext=818 recvNext=301
+0:2:39.875793721 DEBUG (1): Reading Data:590,591,592,593,594,595,596,597,598,599,600,
+0:2:39.875793721 DEBUG (1): Reading Data:601,602,603,604,605,606,607,608,609,610,611,
+0:2:40.378967630 DEBUG (4): conn=4:10->1:20 t=164228 DATA_TX seq=818 len=11 outstanding=128 peerWnd=0
+0:2:40.378967630 DEBUG (4): conn=4:10->1:20 t=164228 ACK_RX ack=701 acked=600 outstanding=128
+0:2:40.418396367 DEBUG (4): conn=4:10->1:20 t=164268 DATA_TX seq=829 len=11 outstanding=128 peerWnd=0
+0:2:40.418396367 DEBUG (4): conn=4:10->1:20 t=164268 ACK_RX ack=712 acked=611 outstanding=128
+0:2:41.353470246 DEBUG (4): conn=4:10->1:20 t=165225 ACK_RX ignored ack=712 (old, duplicate or beyond what was sent)
+0:2:41.582931904 DEBUG (4): conn=4:10->1:20 t=165460 ACK_RX ignored ack=712 (old, duplicate or beyond what was sent)
+0:2:43.622070855 DEBUG (4): conn=4:10->1:20 t=167549 RETRANSMIT state=4 sendUna=712 sendNext=840 recvNext=301
+0:2:44.002701076 DEBUG (1): Reading Data:612,613,614,615,616,617,618,619,620,621,622,
+0:2:44.002701076 DEBUG (1): Reading Data:623,624,625,626,627,628,629,630,631,632,633,
+0:2:44.002701076 DEBUG (1): Reading Data:634,635,636,637,638,639,640,641,642,643,644,
+0:2:44.002701076 DEBUG (1): Reading Data:645,646,647,648,649,650,651,
+0:2:44.002701076 DEBUG (1): Reading Data:652,653,654,655,656,657,658,659,660,661,662,
+0:2:44.002701076 DEBUG (1): Reading Data:663,664,665,666,667,668,669,670,671,672,673,
+0:2:44.002701076 DEBUG (1): Reading Data:674,675,676,677,678,679,680,681,682,683,684,
+0:2:44.433975574 DEBUG (4): conn=4:10->1:20 t=168380 DATA_TX seq=840 len=11 outstanding=128 peerWnd=0
+0:2:44.433975574 DEBUG (4): conn=4:10->1:20 t=168380 ACK_RX ack=723 acked=622 outstanding=128
+0:2:44.693130863 DEBUG (4): conn=4:10->1:20 t=168645 DATA_TX seq=851 len=11 outstanding=128 peerWnd=0
+0:2:44.693130863 DEBUG (4): conn=4:10->1:20 t=168645 ACK_RX ack=734 acked=633 outstanding=128
+0:2:45.224213051 DEBUG (4): conn=4:10->1:20 t=169189 DATA_TX seq=862 len=11 outstanding=128 peerWnd=0
+0:2:45.224213051 DEBUG (4): conn=4:10->1:20 t=169189 ACK_RX ack=745 acked=644 outstanding=128
+0:2:45.390167641 DEBUG (4): conn=4:10->1:20 t=169359 DATA_TX seq=873 len=7 outstanding=128 peerWnd=0
+0:2:45.390167641 DEBUG (4): conn=4:10->1:20 t=169359 ACK_RX ack=752 acked=651 outstanding=128
+0:2:45.617920286 DEBUG (4): conn=4:10->1:20 t=169592 DATA_TX seq=880 len=11 outstanding=128 peerWnd=0
+0:2:45.617920286 DEBUG (4): conn=4:10->1:20 t=169592 ACK_RX ack=763 acked=662 outstanding=128
+0:2:45.810791399 DEBUG (4): conn=4:10->1:20 t=169790 DATA_TX seq=891 len=11 outstanding=128 peerWnd=0
+0:2:45.810791399 DEBUG (4): conn=4:10->1:20 t=169790 ACK_RX ack=774 acked=673 outstanding=128
+0:2:46.490600946 DEBUG (4): conn=4:10->1:20 t=170486 DATA_TX seq=902 len=11 outstanding=128 peerWnd=0
+0:2:46.490600946 DEBUG (4): conn=4:10->1:20 t=170486 ACK_RX ack=785 acked=684 outstanding=128
+0:2:46.554382688 DEBUG (4): conn=4:10->1:20 t=170551 ACK_RX ignored ack=785 (old, duplicate or beyond what was sent)
+0:2:46.807602291 DEBUG (4): conn=4:10->1:20 t=170810 ACK_RX ignored ack=785 (old, duplicate or beyond what was sent)
+0:2:47.251358404 DEBUG (4): conn=4:10->1:20 t=171265 ACK_RX ignored ack=785 (old, duplicate or beyond what was sent)
+0:2:47.772461480 DEBUG (4): conn=4:10->1:20 t=171799 RETRANSMIT state=4 sendUna=785 sendNext=913 recvNext=301
+0:2:48.185440288 DEBUG (1): Reading Data:685,686,687,688,689,690,691,692,693,694,695,
+0:2:48.185440288 DEBUG (1): Reading Data:696,697,698,699,700,701,702,703,704,705,706,
+0:2:48.185440288 DEBUG (1): Reading Data:707,708,709,710,711,712,713,714,715,716,717,
+0:2:48.185440288 DEBUG (1): Reading Data:718,719,720,721,722,723,724,725,726,727,728,
+0:2:48.185440288 DEBUG (1): Reading Data:729,730,731,732,733,734,735,736,737,738,739,
+0:2:48.185440288 DEBUG (1): Reading Data:740,741,742,743,744,745,746,747,748,749,750,
+0:2:48.185440288 DEBUG (1): Reading Data:751,752,753,754,755,756,757,758,759,760,761,
+0:2:48.185440288 DEBUG (1): Reading Data:762,763,764,765,766,767,768,769,770,771,772,
+0:2:48.763000860 DEBUG (4): conn=4:10->1:20 t=172813 DATA_TX seq=913 len=11 outstanding=117 peerWnd=11
+0:2:48.763000860 DEBUG (4): conn=4:10->1:20 t=172813 DATA_TX seq=924 len=11 outstanding=128 peerWnd=0
+0:2:48.763000860 DEBUG (4): conn=4:10->1:20 t=172813 ACK_RX ack=807 acked=706 outstanding=128
+0:2:49.432937983 DEBUG (4): conn=4:10->1:20 t=173499 DATA_TX seq=935 len=11 outstanding=117 peerWnd=11
+0:2:49.432937983 DEBUG (4): conn=4:10->1:20 t=173499 DATA_TX seq=946 len=11 outstanding=128 peerWnd=0
+0:2:49.432937983 DEBUG (4): conn=4:10->1:20 t=173499 ACK_RX ack=829 acked=728 outstanding=128
+0:2:50.292374012 DEBUG (4): conn=4:10->1:20 t=174379 DATA_TX seq=957 len=11 outstanding=106 peerWnd=22
+0:2:50.292374012 DEBUG (4): conn=4:10->1:20 t=174379 DATA_TX seq=968 len=11 outstanding=117 peerWnd=11
+0:2:50.292374012 DEBUG (4): conn=4:10->1:20 t=174379 DATA_TX seq=979 len=11 outstanding=128 peerWnd=0
+0:2:50.292374012 DEBUG (4): conn=4:10->1:20 t=174379 ACK_RX ack=862 acked=761 outstanding=128
+0:2:50.399490730 DEBUG (4): conn=4:10->1:20 t=174489 DATA_TX seq=990 len=11 outstanding=128 peerWnd=0
+0:2:50.399490730 DEBUG (4): conn=4:10->1:20 t=174489 ACK_RX ack=873 acked=772 outstanding=128
+0:2:50.602875156 DEBUG (4): conn=4:10->1:20 t=174697 ACK_RX ignored ack=873 (old, duplicate or beyond what was sent)
+0:2:51.102920921 DEBUG (4): conn=4:10->1:20 t=175209 ACK_RX ignored ack=873 (old, duplicate or beyond what was sent)
+0:2:51.383713166 DEBUG (4): conn=4:10->1:20 t=175496 ACK_RX ignored ack=873 (old, duplicate or beyond what was sent)
+0:2:52.655273980 DEBUG (4): conn=4:10->1:20 t=176799 RETRANSMIT state=4 sendUna=873 sendNext=1001 recvNext=301
+0:2:53.011642697 DEBUG (1): Reading Data:773,774,775,776,777,778,779,
+0:2:53.322647455 DEBUG (4): conn=4:10->1:20 t=177482 DATA_TX seq=1001 len=7 outstanding=128 peerWnd=0
+0:2:53.322647455 DEBUG (4): conn=4:10->1:20 t=177482 ACK_RX ack=880 acked=779 outstanding=128
+0:2:56.561523980 DEBUG (4): conn=4:10->1:20 t=180799 RETRANSMIT state=4 sendUna=880 sendNext=1008 recvNext=301
+0:2:56.951721429 DEBUG (1): Reading Data:780,781,782,783,784,785,786,787,788,789,790,
+0:2:56.951721429 DEBUG (1): Reading Data:791,792,793,794,795,796,797,798,799,800,801,
+0:2:56.951721429 DEBUG (1): Reading Data:802,803,804,805,806,807,808,809,810,811,812,
+0:2:57.151337038 DEBUG (4): conn=4:10->1:20 t=181402 DATA_TX seq=1008 len=11 outstanding=128 peerWnd=0
+0:2:57.151337038 DEBUG (4): conn=4:10->1:20 t=181402 ACK_RX ack=891 acked=790 outstanding=128
+0:2:57.891281487 DEBUG (4): conn=4:10->1:20 t=182160 DATA_TX seq=1019 len=11 outstanding=128 peerWnd=0
+0:2:57.891281487 DEBUG (4): conn=4:10->1:20 t=182160 ACK_RX ack=902 acked=801 outstanding=128
+0:2:57.918106452 DEBUG (4): conn=4:10->1:20 t=182188 DATA_TX seq=1030 len=11 outstanding=128 peerWnd=0
+0:2:57.918106452 DEBUG (4): conn=4:10->1:20 t=182188 ACK_RX ack=913 acked=812 outstanding=128
+0:2:58.952576072 DEBUG (4): conn=4:10->1:20 t=183247 ACK_RX ignored ack=913 (old, duplicate or beyond what was sent)
+0:2:59.735352105 DEBUG (4): conn=4:10->1:20 t=184049 RETRANSMIT state=4 sendUna=913 sendNext=1041 recvNext=301
+0:3:0.188888771 DEBUG (1): Reading Data:813,814,815,816,817,818,819,820,821,822,823,
+0:3:0.188888771 DEBUG (1): Reading Data:824,825,826,827,828,829,830,831,832,833,834,
+0:3:0.188888771 DEBUG (1): Reading Data:835,836,837,838,839,840,841,842,843,844,845,
+0:3:0.188888771 DEBUG (1): Reading Data:846,847,848,849,850,851,852,853,854,855,856,
+0:3:0.188888771 DEBUG (1): Reading Data:857,858,859,860,861,862,863,864,865,866,867,
+0:3:0.188888771 DEBUG (1): Reading Data:868,869,870,871,872,873,874,875,876,877,878,
+0:3:0.188888771 DEBUG (1): Reading Data:879,880,881,882,883,884,885,886,887,888,889,
+0:3:0.188888771 DEBUG (1): Reading Data:890,891,892,893,894,895,896,897,898,899,900,
+0:3:0.188888771 DEBUG (1): Reading Data:901,902,903,904,905,906,907,
+0:3:0.188888771 DEBUG (1): Reading Data:908,909,910,911,912,913,914,915,916,917,918,
+0:3:0.808075345 DEBUG (4): conn=4:10->1:20 t=185147 DATA_TX seq=1041 len=11 outstanding=117 peerWnd=11
+0:3:0.808075345 DEBUG (4): conn=4:10->1:20 t=185147 DATA_TX seq=1052 len=11 outstanding=128 peerWnd=0
+0:3:0.808075345 DEBUG (4): conn=4:10->1:20 t=185147 ACK_RX ack=935 acked=834 outstanding=128
+0:3:1.371658724 DEBUG (4): conn=4:10->1:20 t=185724 DATA_TX seq=1063 len=11 outstanding=117 peerWnd=11
+0:3:1.371658724 DEBUG (4): conn=4:10->1:20 t=185724 DATA_TX seq=1074 len=11 outstanding=128 peerWnd=0
+0:3:1.371658724 DEBUG (4): conn=4:10->1:20 t=185724 ACK_RX ack=957 acked=856 outstanding=128
+0:3:1.499466308 DEBUG (4): conn=4:10->1:20 t=185855 DATA_TX seq=1085 len=11 outstanding=128 peerWnd=0
+0:3:1.499466308 DEBUG (4): conn=4:10->1:20 t=185855 ACK_RX ack=968 acked=867 outstanding=128
+0:3:1.642120744 DEBUG (4): conn=4:10->1:20 t=186001 DATA_TX seq=1096 len=11 outstanding=117 peerWnd=11
+0:3:1.642120744 DEBUG (4): conn=4:10->1:20 t=186001 DATA_TX seq=1107 len=11 outstanding=128 peerWnd=0
+0:3:1.642120744 DEBUG (4): conn=4:10->1:20 t=186001 ACK_RX ack=990 acked=889 outstanding=128
+0:3:1.734405908 DEBUG (4): conn=4:10->1:20 t=186096 DATA_TX seq=1118 len=7 outstanding=124 peerWnd=4
+0:3:1.734405908 DEBUG (4): conn=4:10->1:20 t=186096 ACK_RX ack=1001 acked=900 outstanding=124
+0:3:2.372055462 DEBUG (4): conn=4:10->1:20 t=186748 ACK_RX ack=1008 acked=907 outstanding=117
+0:3:2.521576324 DEBUG (4): conn=4:10->1:20 t=186902 ACK_RX ack=1019 acked=918 outstanding=106
+0:3:5.106445875 DEBUG (4): conn=4:10->1:20 t=189549 RETRANSMIT state=4 sendUna=1019 sendNext=1125 recvNext=301
+0:3:8.768555230 DEBUG (4): conn=4:10->1:20 t=193299 RETRANSMIT state=4 sendUna=1019 sendNext=1125 recvNext=301
+0:3:9.331970456 DEBUG (1): Reading Data:919,920,921,922,923,924,925,926,927,928,929,
+0:3:9.331970456 DEBUG (1): Reading Data:930,931,932,933,934,935,936,937,938,939,940,
+0:3:12.430664605 DEBUG (4): conn=4:10->1:20 t=197049 RETRANSMIT state=4 sendUna=1019 sendNext=1125 recvNext=301
+0:3:16.092773990 DEBUG (4): conn=4:10->1:20 t=200799 RETRANSMIT state=4 sendUna=1019 sendNext=1125 recvNext=301
+0:3:16.584244048 DEBUG (1): conn=1:20<-4:10 t=201302 ACK_TX ack=1041 wnd=128
+0:3:17.052750002 DEBUG (4): conn=4:10->1:20 t=201782 ACK_RX ack=1041 acked=940 outstanding=84
+0:3:19.022461480 DEBUG (4): conn=4:10->1:20 t=203799 RETRANSMIT state=4 sendUna=1041 sendNext=1125 recvNext=301
+0:3:19.480102787 DEBUG (1): Reading Data:941,942,943,944,945,946,947,948,949,950,951,
+0:3:19.480102787 DEBUG (1): Reading Data:952,953,954,955,956,957,958,959,960,961,962,
+0:3:19.480102787 DEBUG (1): Reading Data:963,964,965,966,967,968,969,970,971,972,973,
+0:3:20.064545045 DEBUG (4): conn=4:10->1:20 t=204866 ACK_RX ack=1052 acked=951 outstanding=73
+0:3:20.234115970 DEBUG (4): conn=4:10->1:20 t=205039 ACK_RX ack=1063 acked=962 outstanding=62
+0:3:23.173828668 DEBUG (4): conn=4:10->1:20 t=208050 RETRANSMIT state=4 sendUna=1063 sendNext=1125 recvNext=301
+0:3:26.834961480 DEBUG (4): conn=4:10->1:20 t=211799 RETRANSMIT state=4 sendUna=1063 sendNext=1125 recvNext=301
+0:3:27.455078377 DEBUG (1): conn=1:20<-4:10 t=212434 ACK_TX ack=1074 wnd=128
+0:3:30.497070855 DEBUG (4): conn=4:10->1:20 t=215549 RETRANSMIT state=4 sendUna=1063 sendNext=1125 recvNext=301
+0:3:31.198883305 DEBUG (1): conn=1:20<-4:10 t=216267 ACK_TX ack=1074 wnd=128
+0:3:34.159180230 DEBUG (4): conn=4:10->1:20 t=219299 RETRANSMIT state=4 sendUna=1063 sendNext=1125 recvNext=301
+0:3:34.449295273 DEBUG (1): conn=1:20<-4:10 t=219596 ACK_TX ack=1074 wnd=128
+0:3:34.841583610 DEBUG (4): conn=4:10->1:20 t=219997 ACK_RX ack=1074 acked=973 outstanding=51
+0:3:37.821289605 DEBUG (4): conn=4:10->1:20 t=223049 RETRANSMIT state=4 sendUna=1074 sendNext=1125 recvNext=301
+0:3:38.581543206 DEBUG (1): Reading Data:974,975,976,977,978,979,980,981,982,983,984,
+0:3:41.483398980 DEBUG (4): conn=4:10->1:20 t=226799 RETRANSMIT state=4 sendUna=1074 sendNext=1125 recvNext=301
+0:3:41.864013937 DEBUG (1): conn=1:20<-4:10 t=227188 ACK_TX ack=1085 wnd=128
+0:3:45.145508355 DEBUG (4): conn=4:10->1:20 t=230549 RETRANSMIT state=4 sendUna=1074 sendNext=1125 recvNext=301
+0:3:45.813049588 DEBUG (1): conn=1:20<-4:10 t=231232 ACK_TX ack=1085 wnd=128
+0:3:46.168991462 DEBUG (4): conn=4:10->1:20 t=231597 ACK_RX ack=1085 acked=984 outstanding=40
+0:3:49.051758355 DEBUG (4): conn=4:10->1:20 t=234549 RETRANSMIT state=4 sendUna=1085 sendNext=1125 recvNext=301
+0:3:49.548904682 DEBUG (1): Reading Data:985,986,987,988,989,990,991,992,993,994,995,
+0:3:49.548904682 DEBUG (1): Reading Data:996,997,998,999,1000,1001,1002,1003,1004,1005,1006,
+0:3:49.548904682 DEBUG (1): Reading Data:1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,
+0:3:50.211960218 DEBUG (4): conn=4:10->1:20 t=235737 ACK_RX ack=1096 acked=995 outstanding=29
+0:3:50.456955330 DEBUG (4): conn=4:10->1:20 t=235987 ACK_RX ack=1107 acked=1006 outstanding=18
+0:3:50.704315570 DEBUG (4): conn=4:10->1:20 t=236241 ACK_RX ack=1118 acked=1017 outstanding=7
+0:3:52.958008355 DEBUG (4): conn=4:10->1:20 t=238549 RETRANSMIT state=4 sendUna=1118 sendNext=1125 recvNext=301
+0:3:53.518677020 DEBUG (1): Reading Data:1018,1019,1020,1021,1022,1023,1024
+0:3:53.870743185 DEBUG (4): conn=4:10->1:20 t=239483 PROGRESS accepted=1024 acked=1024 consumed=0 mismatches=0
+0:3:53.870743185 DEBUG (4): conn=4:10->1:20 t=239483 FIN_TX state=5 sendUna=1125 sendNext=1126 recvNext=301
+0:3:53.870743185 DEBUG (4): conn=4:10->1:20 t=239483 ACK_RX ack=1125 acked=1024 outstanding=0
+0:3:54.121872218 DEBUG (1): conn=1:20->4:10 t=239740 FIN_RX, ACK_TX state=4 sendUna=301 sendNext=301 recvNext=1126
+0:3:54.121872218 DEBUG (1): conn=1:20->4:10 t=239740 PROGRESS accepted=0 acked=0 consumed=1024 mismatches=0
+0:3:54.121872218 DEBUG (1): conn=1:20->4:10 t=239740 FIN_TX state=7 sendUna=301 sendNext=302 recvNext=1126
+0:3:54.601166131 DEBUG (4): conn=4:10->1:20 t=240231 ACK_RX of our FIN, waiting for the peer's FIN state=6 sendUna=1126 sendNext=1126 recvNext=301
+0:3:54.688309074 DEBUG (4): conn=4:10->1:20 t=240320 FIN_RX, final ACK_TX, TIME_WAIT state=8 sendUna=1126 sendNext=1126 recvNext=302
+0:3:55.144287340 DEBUG (1): conn=1:20->4:10 t=240787 final ACK_RX, connection closed state=7 sendUna=301 sendNext=302 recvNext=1126
+0:4:9.315430230 DEBUG (4): conn=4:10->1:20 t=255299 TIME_WAIT over, connection released state=8 sendUna=1126 sendNext=1126 recvNext=302
