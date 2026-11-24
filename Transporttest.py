@@ -14,6 +14,9 @@ def main():
     s.runTime(25);
     s.ping(1, 4, "Hello");
     s.runTime(10);
+    s.ping(3, 8, "Hello");
+    s.runTime(10);
+
 
     # s.sendCMD(5, 4, "server");
     s.testServer(4, port=20);

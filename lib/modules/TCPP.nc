@@ -48,8 +48,8 @@ implementation {
     #define ST_SYN_SENT 2
     #define ST_SYN_RCVD 3
     #define ST_ESTABLISHED 4
-    #define ST_FIN_SENT 5            
-    #define ST_FIN_WAIT 6            
+    #define ST_FIN_WAIT_1 5            
+    #define ST_FIN_WAIT_2 6            
     #define ST_LAST_ACK 7            
     #define ST_TIME_WAIT 8           
 
@@ -453,7 +453,7 @@ implementation {
             logProgress(c);
             sendTracked(c, FLAG_FIN, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
             location[c].outUnsentByte = location[c].outUnsentByte + 1;
-            location[c].state = ST_FIN_SENT;
+            location[c].state = ST_FIN_WAIT_1;
             logConn(c, "FIN_TX");
         }
     }
@@ -768,19 +768,29 @@ implementation {
                 }
                 break;
 
-            case ST_FIN_SENT:
+            case ST_FIN_WAIT_1:
                 if (flags == FLAG_ACK && ack == location[c].outUnsentByte) {
                     ackTracked(c, ack);
                     location[c].outOldestUnAckByte = ack;
-                    location[c].state = ST_FIN_WAIT;
+                    location[c].state = ST_FIN_WAIT_2;
                     logConn(c, "ACK_RX of our FIN, waiting for the peer's FIN");
+                }
+                else if ((flags & FLAG_FIN) && !(flags & FLAG_DATA) && seq == location[c].sequenceNumberReceived && ack == location[c].outUnsentByte) {
+                    // peer's FIN arrived with the ack of ours, take both at once
+                    ackTracked(c, ack);
+                    location[c].outOldestUnAckByte = ack;
+                    location[c].sequenceNumberReceived = seq + 1;
+                    sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                    location[c].state = ST_TIME_WAIT;
+                    location[c].closeCountdown = TIME_WAIT_TICKS;
+                    logConn(c, "FIN_RX in FIN_WAIT_1, final ACK_TX, TIME_WAIT");
                 } 
                 else {
-                    dbg(TRANSPORT_CHANNEL, "IGNORED segment in FIN_SENT from %hu: flags=%hhu\n", remote, flags);
+                    dbg(TRANSPORT_CHANNEL, "IGNORED segment in FIN_WAIT_1 from %hu: flags=%hhu\n", remote, flags);
                 }
                 break;
 
-            case ST_FIN_WAIT:
+            case ST_FIN_WAIT_2:
             case ST_TIME_WAIT:
                 if (flags & FLAG_FIN) {
                     if (seq == location[c].sequenceNumberReceived) {
