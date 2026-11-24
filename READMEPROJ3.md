@@ -199,6 +199,95 @@ python testB.py > test4.txt
 0:2:49.985153451 DEBUG (1): Reading Data:217,218,219,220,221,222,223,224,225,226,227,
 0:2:49.985153451 DEBUG (1): Reading Data:228,229,230,231,232,233,234,235,236,237,238,
 
+Test 5: Discard of handshake components
+Topology File Used: tuna-melt.topo
+Python Script Used: testA.py
+Description of Script: Specific parts of the TCP handshake will be discarded to illustrate that TCP will resend handshake components without causing errors in the program. We will discard the SYN ACK, the final handshake ACK, and the final close ACK.
+For all 3 runs
+Simulated Run Time: 360 seconds
+Noise model: no_noise.txt
+Storage Constant: Window size 12 on both sender and receiver end
+
+For discarding SYN ACK:
+ensure lines 117-118 in TCPP.nc look like this
+    // uint8_t synAck = 0;
+    uint8_t synAck = 1;
+Commands to start program:
+make micaz sim
+python testA.py > test5SYN.txt
+Description of SYN ACK being discarded: The receiver notices that it has received a second SYN from the same source, so it discards the SYN and resends the SYN ACK since it realizes that the transmission must have been lost from the receiver to the sender.
+
+0:1:45.440430774 DEBUG (4): conn=4:10->1:20 t=107971 SYN_TX state=2 sendUna=100 sendNext=101 recvNext=0
+0:1:45.768997402 DEBUG (1): conn=1:20->4:10 t=108307 SYN_RX, connection allocated state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:45.768997402 DEBUG (1): conn=1:20->4:10 t=108307 SYN_ACK_TX state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:49.102539605 DEBUG (4): conn=4:10->1:20 t=111721 RETRANSMIT state=2 sendUna=100 sendNext=101 recvNext=0
+0:1:49.332763902 DEBUG (1): conn=1:20->4:10 t=111956 SYN_RX duplicate, SYN_ACK_TX again state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:49.407226705 DEBUG (1): conn=1:20->4:10 t=112033 RETRANSMIT state=3 sendUna=300 sendNext=301 recvNext=101
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 SYN_ACK_RX, ESTABLISHED state=4 sendUna=101 sendNext=101 recvNext=301
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 ACK_TX handshake state=4 sendUna=101 sendNext=101 recvNext=301
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=101 len=11 outstanding=11 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=112 len=11 outstanding=22 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=123 len=11 outstanding=33 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=134 len=11 outstanding=44 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=145 len=11 outstanding=55 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=156 len=11 outstanding=66 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=167 len=11 outstanding=77 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=178 len=11 outstanding=88 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=189 len=11 outstanding=99 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=200 len=11 outstanding=110 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=211 len=11 outstanding=121 peerWnd=128
+0:1:49.605896350 DEBUG (4): conn=4:10->1:20 t=112236 DATA_TX seq=222 len=7 outstanding=128 peerWnd=128
+0:1:50.161804464 DEBUG (1): conn=1:20->4:10 t=112805 ACK_RX, ESTABLISHED state=4 sendUna=301 sendNext=301 recvNext=101
+0:1:50.316513301 DEBUG (1): Reading Data:1,2,3,4,5,6,7,8,9,10,11,
+
+For discarding the final handshake ACK
+ensure lines 119-120 in TCPP.nc look like this
+    // uint8_t handshakeAck = 0;
+    uint8_t handshakeAck = 1;
+Commands to start program:
+make micaz sim
+python testA.py > test5HandshakeAck.txt
+Description of SYN ACK being discarded: The receiver will not receive the ACK, so it will discard the data segments which the sender attempted to send, as it is still in the SYN_RCVD state. The sender will resend the last ACK of the handshake, which will cause the receiver to swap to the ST_ESTABLISHED, and will be able to receive data segments now and print them
+
+0:1:49.722412468 DEBUG (4): conn=4:10->1:20 t=112355 DATA_TX seq=222 len=7 outstanding=128 peerWnd=128
+0:1:50.182236094 DEBUG (4): conn=4:10->1:20 t=112826 SYN_ACK_RX duplicate, ACK_TX again state=4 sendUna=101 sendNext=229 recvNext=301
+0:1:50.626129379 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:50.650238267 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:50.842148071 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:50.911163588 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:51.225509879 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:51.492309793 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:51.638473747 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:51.874115253 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:52.016525594 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:52.070465356 DEBUG (1): IGNORED segment in SYN_RCVD from 4: flags=8 (data before setup is dropped, the client resends it)
+0:1:52.105331662 DEBUG (1): conn=1:20->4:10 t=114795 ACK_RX, ESTABLISHED state=4 sendUna=301 sendNext=301 recvNext=101
+0:1:53.202148980 DEBUG (4): conn=4:10->1:20 t=115919 RETRANSMIT state=4 sendUna=101 sendNext=229 recvNext=301
+0:1:53.774505872 DEBUG (1): Reading Data:1,2,3,4,5,6,7,8,9,10,11,
+
+For discarding Final ACK
+ensure lines 121-122 in TCPP.nc look like this
+    // uint8_t closeAck = 0;
+    uint8_t closeAck = 1;
+Commands to start program:
+make micaz sim
+python testA.py > test5Final.txt
+Description of final ACK being discarded: The final ack will be discarded, and a log message will be displayed showing it being discarded. This will cause the sender to retransmit the FIN flag, which will cause the Sender to state it is a duplicate, but still transmit another ACK
+0:3:41.326324853 DEBUG (4): conn=4:10->1:20 t=226638 FIN_RX, final ACK_TX, TIME_WAIT state=8 sendUna=1126 sendNext=1126 recvNext=302
+0:3:41.690063714 DEBUG (1): LOST ACK ON FINAL PART
+0:3:44.379882955 DEBUG (1): conn=1:20->4:10 t=229765 RETRANSMIT state=7 sendUna=301 sendNext=302 recvNext=1126
+0:3:48.041992330 DEBUG (1): conn=1:20->4:10 t=233515 RETRANSMIT state=7 sendUna=301 sendNext=302 recvNext=1126
+0:3:48.319717807 DEBUG (4): conn=4:10->1:20 t=233799 FIN_RX duplicate, ACK_TX again state=8 sendUna=1126 sendNext=1126 recvNext=302
+0:3:48.815582521 DEBUG (1): conn=1:20->4:10 t=234307 final ACK_RX, connection closed state=7 sendUna=301 sendNext=302 recvNext=1126
+0:3:55.734375543 DEBUG (4): conn=4:10->1:20 t=241392 TIME_WAIT over, connection released state=8 sendUna=1126 sendNext=1126 recvNext=302
+
+Simulated Run Time: 360 seconds
+Noise model: no_noise.txt
+Storage Constant: Window size 12 on both sender and receiver end
+Commands to start program:
+make micaz sim
+python testA.py > test5SYN.txt
+
 Test 6: Node unreachable to each other
 Topology File Used: pizza.topo
 Storage Constant: Window size 12 on both sender and receiver end

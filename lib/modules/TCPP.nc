@@ -687,20 +687,25 @@ implementation {
 
         switch(location[c].state){
             case ST_SYN_SENT:
-                if ((flags & FLAG_SYN) && (flags & FLAG_ACK) && ack == location[c].outUnsentByte) {
-                    ackTracked(c, ack);
-                    location[c].outOldestUnAckByte = ack;
-                    location[c].sequenceNumberReceived = seq + 1;
-                    location[c].inBase = seq + 1;
-                    location[c].outPeerWindow = seg[F_WINDOW];
-                    location[c].state = ST_ESTABLISHED;
-                    logConn(c, "SYN_ACK_RX, ESTABLISHED");
-                    sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
-                    logConn(c, "ACK_TX handshake");
-                    advanceSender(c);
-                } 
-                else {
-                    dbg(TRANSPORT_CHANNEL, "IGNORED segment in SYN_SENT from %hu: flags=%hhu\n", remote, flags);
+                if(synAck == 0){
+                    
+                    if ((flags & FLAG_SYN) && (flags & FLAG_ACK) && ack == location[c].outUnsentByte) {
+                        ackTracked(c, ack);
+                        location[c].outOldestUnAckByte = ack;
+                        location[c].sequenceNumberReceived = seq + 1;
+                        location[c].inBase = seq + 1;
+                        location[c].outPeerWindow = seg[F_WINDOW];
+                        location[c].state = ST_ESTABLISHED;
+                        logConn(c, "SYN_ACK_RX, ESTABLISHED");
+                        sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        logConn(c, "ACK_TX handshake");
+                        advanceSender(c);
+                    } 
+                    else {
+                        dbg(TRANSPORT_CHANNEL, "IGNORED segment in SYN_SENT from %hu: flags=%hhu\n", remote, flags);
+                    }
+                } else {
+                    synAck = 0;
                 }
                 break;
 
@@ -711,10 +716,15 @@ implementation {
                     logConn(c, "SYN_RX duplicate, SYN_ACK_TX again");
                 } 
                 else if(flags == FLAG_ACK && ack == location[c].outUnsentByte) {
-                    ackTracked(c, ack);
-                    location[c].outOldestUnAckByte = ack;
-                    location[c].state = ST_ESTABLISHED;
-                    logConn(c, "ACK_RX, ESTABLISHED");
+                    if(handshakeAck == 0){
+
+                        ackTracked(c, ack);
+                        location[c].outOldestUnAckByte = ack;
+                        location[c].state = ST_ESTABLISHED;
+                        logConn(c, "ACK_RX, ESTABLISHED");
+                    } else {
+                        handshakeAck = 0;
+                    }
                 } 
                 else {
                     dbg(TRANSPORT_CHANNEL, "IGNORED segment in SYN_RCVD from %hu: flags=%hhu (data before setup is dropped, the client resends it)\n", remote, flags);
@@ -841,9 +851,15 @@ implementation {
 
             case ST_LAST_ACK:
                 if (flags == FLAG_ACK && ack == location[c].outUnsentByte) {
-                    ackTracked(c, ack);
-                    logConn(c, "final ACK_RX, connection closed");
-                    freeConnection(c);
+                    if(closeAck == 0){
+
+                        ackTracked(c, ack);
+                        logConn(c, "final ACK_RX, connection closed");
+                        freeConnection(c);
+                    } else {
+                        dbg(TRANSPORT_CHANNEL, "LOST ACK ON FINAL PART\n");
+                        closeAck = 0;
+                    }
                 } 
                 else if(flags & FLAG_FIN) {
                     // ACK of the client's FIN was lost acknowledge again
