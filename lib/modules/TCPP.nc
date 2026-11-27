@@ -79,7 +79,10 @@ implementation {
         uint16_t mismatches; // consumed bytes that did not equal k mod 256
         uint8_t closeCountdown; // ticks left in TIME_WAIT
         uint8_t wantClose; // 1 = FIN may be sent once all accepted data is acknowledged
-        uint8_t paused; // 1 = test consumer paused, used by flow control 
+        uint8_t paused; // 1 = test consumer paused, used by flow control
+        uint16_t cwnd; // congestion window 
+        uint16_t ssthresh; // slow start threshold 
+        uint8_t dupAcks; // duplicate ACKs seen for the current oldest byte 
     } reachableAddresses;
 
     // One entry per segment that is waiting for an ACK. The timer counts its countdown down, so the wait is always
@@ -108,6 +111,9 @@ implementation {
     //Q3 should have this as 1
     uint8_t ackLoss = 0;
     // uint8_t ackLoss = 1;
+    
+    //EC should have this as 1, but normally at 0;
+    uint8_t useCongestion = 1;
 
     //Q4 should have this as 1
     uint8_t flowControl = 0;
@@ -426,6 +432,62 @@ implementation {
         return outstandingData(c) < WINDOW;
     }
 
+    void logCwnd(uint8_t c, char *what) {
+        uint32_t currentTime = call slidingWindowOutTimer.getNow();
+        dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u CWND %s cwnd=%hu ssthresh=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, what, location[c].cwnd, location[c].ssthresh);
+    }
+
+    // new ACK: slow start below ssthresh (doubles per round trip), additive increase above it, +1 segment per round trip
+    void congestionOnAck(uint8_t c) {
+        uint16_t inc = 0;
+        if (useCongestion == 0) { return; }
+        location[c].dupAcks = 0;
+        if (location[c].cwnd < location[c].ssthresh) {
+            location[c].cwnd = location[c].cwnd + MAX_DATA;
+        } else {
+            inc = (MAX_DATA * MAX_DATA) / location[c].cwnd;
+            if (inc == 0) { inc = 1; }
+            location[c].cwnd = location[c].cwnd + inc;
+        }
+        if (location[c].cwnd > BUFFER_SIZE) { location[c].cwnd = BUFFER_SIZE; }
+    }
+
+    // timeout 
+    void congestionOnTimeout(uint8_t c) {
+        if (useCongestion == 0) { return; }
+        location[c].ssthresh = location[c].cwnd / 2;
+        if (location[c].ssthresh < 2 * MAX_DATA) { location[c].ssthresh = 2 * MAX_DATA; }
+        location[c].cwnd = MAX_DATA;
+        location[c].dupAcks = 0;
+        logCwnd(c, "TIMEOUT");
+    }
+
+    // 3 duplicate ACKs
+    void congestionOnDupAck(uint8_t c) {
+        uint8_t t = 0;
+        if (useCongestion == 0) { 
+            return; 
+        }
+        location[c].dupAcks = location[c].dupAcks + 1;
+        if (location[c].dupAcks != 3) { 
+            return; 
+        }
+        location[c].ssthresh = location[c].cwnd / 2;
+        if (location[c].ssthresh < 2 * MAX_DATA) { 
+            location[c].ssthresh = 2 * MAX_DATA; 
+        }
+        location[c].cwnd = location[c].ssthresh;
+        for (t = c * (WINDOW + 1); t < (c + 1) * (WINDOW + 1); t++) {
+            if (slidingWindowOut[t].active == 1 && slidingWindowOut[t].connection == c && (slidingWindowOut[t].flags & FLAG_DATA) && slidingWindowOut[t].sequenceNumber == location[c].outOldestUnAckByte) {
+                sendSegment(c, slidingWindowOut[t].flags, slidingWindowOut[t].sequenceNumber, location[c].sequenceNumberReceived, slidingWindowOut[t].len);
+                slidingWindowOut[t].countdown = RTO_TICKS;
+                logConn(c, "FAST_RETRANSMIT");
+                t = (c + 1) * (WINDOW + 1);
+            }
+        }
+        logCwnd(c, "3 DUP ACKS");
+    }
+
     // The one retransmission function: runs only when an active entry's countdown reached 0
     void resend(uint8_t t) {
         
@@ -442,13 +504,16 @@ implementation {
         slidingWindowOut[t].retryAttemptsRemaining = slidingWindowOut[t].retryAttemptsRemaining - 1;
         slidingWindowOut[t].countdown = RTO_TICKS;
         logConn(c, "RETRANSMIT");
-        // Mid review: stop-and-wait has only one outstanding.
+        if (slidingWindowOut[t].flags & FLAG_DATA) {
+            congestionOnTimeout(c);
+        }
         sendSegment(c, slidingWindowOut[t].flags, slidingWindowOut[t].sequenceNumber, location[c].sequenceNumberReceived, slidingWindowOut[t].len);
     }
 
     // send the next data segment if the window allows, then send the FIN once every byte is acknowledged
-        void advanceSender(uint8_t c) {
+    void advanceSender(uint8_t c) {
         uint16_t left = 0;
+        uint16_t limit = 0;
         uint8_t len = 0;
         uint8_t flags = FLAG_DATA;
         uint16_t room = 0;
@@ -456,8 +521,12 @@ implementation {
         if (location[c].state != ST_ESTABLISHED || location[c].opener != 1) {
             return;
         }
-        if (location[c].outPeerWindow > location[c].outRetainedByte) {
-            room = location[c].outPeerWindow - location[c].outRetainedByte;
+        limit = location[c].outPeerWindow;
+        if (useCongestion == 1 && (location[c].cwnd / MAX_DATA) * MAX_DATA < limit) {
+            limit = (location[c].cwnd / MAX_DATA) * MAX_DATA; // whole segments only
+        }
+        if (limit > location[c].outRetainedByte) {
+            room = limit - location[c].outRetainedByte;
         }
         if (location[c].outQueuedByte < location[c].outSenderLimit && room > 0) {
             left = location[c].outSenderLimit - location[c].outQueuedByte;
@@ -473,8 +542,8 @@ implementation {
             }
 
             sendTracked(c, flags, location[c].outUnsentByte, location[c].sequenceNumberReceived, len);
-            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u DATA_TX seq=%hu len=%hhu outstanding=%hu peerWnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].outUnsentByte, len, location[c].outRetainedByte + len, location[c].outPeerWindow);
-            
+            // dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u DATA_TX seq=%hu len=%hhu outstanding=%hu peerWnd=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].outUnsentByte, len, location[c].outRetainedByte + len, location[c].outPeerWindow);
+            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u DATA_TX seq=%hu len=%hhu outstanding=%hu peerWnd=%hu cwnd=%hu ssthresh=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, location[c].outUnsentByte, len, location[c].outRetainedByte + len, location[c].outPeerWindow, location[c].cwnd, location[c].ssthresh);
             location[c].outUnsentByte = location[c].outUnsentByte + len;
             location[c].outQueuedByte = location[c].outQueuedByte + len;
             location[c].outRetainedByte = location[c].outRetainedByte + len;
@@ -585,6 +654,8 @@ implementation {
         location[c].outSenderLimit = bytes;
         location[c].outPeerWindow = 0;
         location[c].bufferSelf = BUFFER_SIZE;
+        location[c].cwnd = (useCongestion == 1) ? MAX_DATA : BUFFER_SIZE;
+        location[c].ssthresh = BUFFER_SIZE;
         
         sendTracked(c, FLAG_SYN, ISN_CLIENT, 0, 0);
         logConn(c, "SYN_TX");
@@ -772,13 +843,26 @@ implementation {
                     if (ackLoss == 0){
                         if (ack >= location[c].outOldestUnAckByte && ack <= location[c].outUnsentByte) {
                             location[c].outPeerWindow = seg[F_WINDOW]; // latest window, relative to this ack
+                            /*
                             if (ack > location[c].outOldestUnAckByte) {
                                 ackTracked(c, ack);
                                 location[c].ackedBytes = location[c].ackedBytes + (ack - location[c].outOldestUnAckByte);
                                 location[c].outRetainedByte = location[c].outRetainedByte - (ack - location[c].outOldestUnAckByte);
                                 location[c].outOldestUnAckByte = ack;
                             }
-                            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u ACK_RX ack=%hu wnd=%hhu acked=%hu outstanding=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, ack, seg[F_WINDOW], location[c].ackedBytes, location[c].outRetainedByte);
+                            */
+                            if (ack > location[c].outOldestUnAckByte) {
+                                ackTracked(c, ack);
+                                location[c].ackedBytes = location[c].ackedBytes + (ack - location[c].outOldestUnAckByte);
+                                location[c].outRetainedByte = location[c].outRetainedByte - (ack - location[c].outOldestUnAckByte);
+                                location[c].outOldestUnAckByte = ack;
+                                congestionOnAck(c);
+                            } 
+                            else if (ack == location[c].outOldestUnAckByte && location[c].outRetainedByte > 0) {
+                                congestionOnDupAck(c);
+                            }
+                            // dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u ACK_RX ack=%hu wnd=%hhu acked=%hu outstanding=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, ack, seg[F_WINDOW], location[c].ackedBytes, location[c].outRetainedByte);
+                            dbg(TRANSPORT_CHANNEL, "conn=%hu:%hhu->%hu:%hhu t=%u ACK_RX ack=%hu wnd=%hhu acked=%hu outstanding=%hu cwnd=%hu ssthresh=%hu\n", TOS_NODE_ID, location[c].localPort, location[c].address, location[c].remotePort, currentTime, ack, seg[F_WINDOW], location[c].ackedBytes, location[c].outRetainedByte, location[c].cwnd, location[c].ssthresh);
                             advanceSender(c);
                         } 
                         else {
