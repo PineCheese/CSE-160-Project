@@ -38,7 +38,7 @@ def main():
     s.testClient(10, dest=22, bytesCount=3000);
     s.runTime(1);
     s.testClient(12, dest=22, bytesCount=3000);
-    s.runTime(3000);
+    s.runTime(6000);
 
 
 
