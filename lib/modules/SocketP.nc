@@ -12,6 +12,11 @@ implementation {
     #define MAXPORTS 2 // Max total amount of ports in use at once
     #define TOTALINDEX (MAXCONNECTIONS * MAXPORTS)
 
+    //Connection status
+    #define C_HANDSHAKING 1
+    #define C_READY_TO_ACCEPT 2
+    #define C_ACCEPTED 3
+
 
     //Descriptors are basically index in the local table for connections
     typedef struct {

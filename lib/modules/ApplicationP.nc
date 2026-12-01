@@ -8,8 +8,8 @@ module ApplicationP {
 }
 
 implementation {
-    #define lengthText 256
-    char text[lengthText];
+    #define LENGTHTEXT 256
+    char text[LENGTHTEXT];
     uint8_t textGenerated = 1;
     //Generate text we will send
     //Is using prior knowledge that the packet size is 11 bytes per
@@ -17,7 +17,7 @@ implementation {
     void generateText(){
 
         uint8_t packets = 0;
-        uint16_t length = lengthText;
+        uint16_t length = LENGTHTEXT;
         uint16_t i = 0;
         for(i = 0; i < ((length - 1) * textGenerated); i = i + textGenerated){
             if((i/textGenerated) % 11 == 0){
@@ -31,7 +31,7 @@ implementation {
                 text[i/textGenerated] = 'A' + (i % 26);
             }
         }
-        text[lengthText - 1] = 0x0A; // Value 10 which is newline according to the doc
+        text[LENGTHTEXT - 1] = 0x0A; // Value 10 which is newline according to the doc
         textGenerated = textGenerated + 2; // +2 instead of +1 so that all alphabet is included, not just even half the time
     }
 
