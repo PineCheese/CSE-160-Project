@@ -3,6 +3,8 @@
 module ApplicationP {
     provides interface Application;
 
+    uses interface Socket;
+
 }
 
 implementation {
@@ -32,6 +34,8 @@ implementation {
         text[lengthText - 1] = 0x0A; // Value 10 which is newline according to the doc
         textGenerated = textGenerated + 2; // +2 instead of +1 so that all alphabet is included, not just even half the time
     }
+
+
     
     
 
