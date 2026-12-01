@@ -10,8 +10,10 @@ module ApplicationP {
 implementation {
     #define LENGTHTEXT 256
     #define MAXCONNECTIONS 2
+    #define MAX_SEND 32
     uint8_t used = 0;
     char text[LENGTHTEXT];
+    char printText[MAXCONNECTIONS][LENGTHTEXT];
     uint8_t textGenerated = 1;
     typedef struct {
         uint16_t dest;
@@ -29,6 +31,8 @@ implementation {
     // } packet;
     // packet packet[20];
     applicationData data[MAXCONNECTIONS];
+
+    //Array for data to send
     //Generate text we will send
     //Is using prior knowledge that the packet size is 11 bytes per
     //Call this function to generate a new set of text to send
@@ -53,9 +57,21 @@ implementation {
         textGenerated = textGenerated + 2; // +2 instead of +1 so that all alphabet is included, not just even half the time
     }
 
+    command void Application.socketSend(uint8_t indexLocal){
+        uint16_t remainingBytes = data[indexLocal].bytesToSend - data[indexLocal].sentBytes;
+        uint8_t len = 0;
+
+        if(remainingBytes == 0){
+            return;
+        }
+        len = (remainingBytes > MAX_SEND) ? MAX_SEND : (uint8_t) remainingBytes;
+
+
+    }
 
     command void Application.startingSend(uint16_t dest, uint8_t srcPort, uint8_t destPort, uint16_t bytes){
         uint8_t index = 0;
+        uint8_t i = 0;
         if(used >= MAXCONNECTIONS){
             return;
         }
@@ -63,12 +79,17 @@ implementation {
         if(index == 0){
             return;
         }
-
+        
         call Socket.bind(index, TOS_NODE_ID, srcPort);
 
         if(call Socket.connect(index, dest, destPort) != SUCCESS){
             call Socket.close(index);
             return;
+        }
+
+        generateText();
+        for(i = 0; i < LENGTHTEXT; i++){
+            printText[used][i] = text[i];
         }
         data[used].dest = dest;
         data[used].srcPort = srcPort;
