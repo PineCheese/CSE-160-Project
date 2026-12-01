@@ -647,7 +647,7 @@ implementation {
         location[c].remotePort = destPort;
         location[c].state = ST_SYN_SENT;
         location[c].opener = 1;
-        location[c].wantClose = 1;
+        location[c].wantClose = 0;
         location[c].sendBase = ISN_CLIENT + 1;
         location[c].outOldestUnAckByte = ISN_CLIENT;
         location[c].outUnsentByte = ISN_CLIENT + 1; // the SYN uses one sequence number

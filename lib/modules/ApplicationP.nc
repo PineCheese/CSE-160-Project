@@ -41,10 +41,10 @@ implementation {
             if((i/textGenerated) % 11 == 0){
                 text[i/textGenerated] = '(';
             } else if((i/textGenerated) % 11 == 1){
-                test[i/textGenerated] = packets;
+                text[i/textGenerated] = packets;
                 packets++;
             } else if((i/textGenerated) % 11 == 2){
-                test[i/textGenerated] = ')';
+                text[i/textGenerated] = ')';
             } else {
                 text[i/textGenerated] = 'A' + (i % 26);
             }
@@ -55,25 +55,44 @@ implementation {
 
 
     command void Application.startingSend(uint16_t dest, uint8_t srcPort, uint8_t destPort, uint16_t bytes){
+        uint8_t index = 0;
+        if(used >= MAXCONNECTIONS){
+            return;
+        }
+        index = call Socket.socket(); // Get the index number being used for this
+        if(index == 0){
+            return;
+        }
+
+        call Socket.bind(index, TOS_NODE_ID, srcPort);
+
+        if(call Socket.connect(index, dest, destPort) != SUCCESS){
+            call Socket.close(index);
+            return;
+        }
         data[used].dest = dest;
         data[used].srcPort = srcPort;
         data[used].destPort = destPort;
         data[used].bytesToSend = bytes;
+        data[used].sentBytes = 0;
+        data[used].indexLocally = index;
+        used++;
 
-        //Need to call socket in here then update index
+
     }
 
     //On receiving data
     command void Application.readData(message_t* msg, void* payload, uint8_t len){
         uint8_t i = 0;
+        uint8_t *bytes = (uint8_t *)payload;
 
-        //Need a proper memcpy for the data
-        // memcpy(received, myMsg->payload, sizeof(received));
+
+        
         dbg(SOCKET_CHANNEL, "Printing:");
         for(i = 0; i < len; i++){
-            dbg_clear(SOCKET_CHANNEL, "%hu", payload[i]);
+            dbg_clear(SOCKET_CHANNEL, "%c", bytes[i]);
         }
-        dbg(SOCKET_CHANNEL, "\n");
+        dbg_clear(SOCKET_CHANNEL, "\n");
     }
 
     

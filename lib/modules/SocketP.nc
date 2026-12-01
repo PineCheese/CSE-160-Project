@@ -2,6 +2,7 @@
 
 module SocketP {
     provides interface Socket;
+    uses interface TCP;
 
 }
 
@@ -42,12 +43,12 @@ implementation {
 
     } outgoingSockets;
 
-    address outgoingSockets[TOTALINDEX + 1];
+    outgoingSockets address[TOTALINDEX + 1];
 
     command uint8_t Socket.socket(){
         //Find a valid spot and then returns the index to the application layer
         uint8_t i = 0;
-        for(i = 1; i < TOTALINDEX; i++){
+        for(i = 1; i < TOTALINDEX + 1; i++){
             if(address[i].active == 0){
                 address[i].active = 1;
                 return i;
@@ -64,35 +65,53 @@ implementation {
     }
 
     command void Socket.listen(uint8_t index, uint8_t backlog){
-        address[i].listener = 1;
-        address[i].backlogCapacity = backlog;
+        if(call TCP.listen(address[index].port) == SUCCESS){
+
+            address[index].listener = 1;
+            address[index].backlogCapacity = backlog;
+            address[index].connectionState = C_READY_TO_ACCEPT;
+        }
     }
     
     command uint8_t Socket.accept(uint8_t acceptIndex){
-
+        return 0;
     }
 
-    //Report status based on whether the node was successfully added or not
+    //Report status based on whether the node was successfully added or not, based on using the TCP send function with a test of 0 bytes
     command error_t Socket.connect(uint8_t index, uint8_t remoteAddress, uint8_t portID){
-        if(address[index].active){
+        if(address[index].active == 0){
+            return FAIL;
+        } else if(call TCP.startingSend(remoteAddress, address[index].port, portID, 0) == SUCCESS){
             address[index].peerAddress = remoteAddress;
             address[index].peerPort = portID;
+            address[index].connectionState = C_HANDSHAKING;
             return SUCCESS;
-        } else {
-            return FAIL;
         }
+        
+        return FAIL;
+        
     }
 
-    command uint8_t Socket.write(uint8_t index, uint8_t buffer, uint8_t length){
+    command uint8_t Socket.write(uint8_t index, uint8_t *buffer, uint8_t length){
+        return 0;
+    }
+
+    command void Socket.read(uint8_t index, uint8_t *buffer, uint8_t capacity){
 
     }
 
-    command void Socket.read(uint8_t index, uint8_t buffer, uint8_t capacity){
-
-    }
-
-    command void Socket.close(index){
+    command void Socket.close(uint8_t index){
         //Clean up the socket based off index
+        if(index == 0){
+            //Somehow called this and had no connection beforehand
+            return;
+        }
+        if(address[index].active == 0){
+            return;
+        }
+        if(address[index].listener == 0 && address[index].connectionState != 0){
+            call TCP.closeConnection(address[index].peerAddress, address[index].port, address[index].peerPort);
+        }
         address[index].localAddress = 0;
         address[index].port = 0;
         address[index].portConnection = 0;
@@ -101,5 +120,7 @@ implementation {
         address[index].listener = 0;
         address[index].active = 0;
         address[index].backlogCapacity = 0;
+        address[index].connectionState = 0;
+        address[index].applicationOwnership = 0;
     }
 }
