@@ -17,7 +17,7 @@ implementation {
     #define SERVER_CHUNK 32    // server read/echo buffer size
     #define BYTES 256
     #define APP_TICK 500       // ms between service passes
-    #define LINGER_TICKS 20    // after a validated echo the socket stays open this many ticks (10 s), a new socketStart reuses it
+    #define LINGER_TICKS 120    // after a validated echo the socket stays open this many ticks (10 s), a new socketStart reuses it
 
     // same values as SocketP/TCPP
     #define SOCK_WOULD_BLOCK -6

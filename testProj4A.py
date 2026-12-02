@@ -35,8 +35,10 @@ def main():
     s.runTime(2);
     s.socketClient(1, 11, 3, 41, "B");
     s.runTime(30);
+    s.runTime(60);
     # pause: node 3 stops reading from 1:10, so its receive buffer fills
     s.pauseConsumer(3, 1, 10, 41);
+    s.runTime(2);
     s.socketStart(1, 10);
     s.runTime(2);
     s.socketStart(1, 11);

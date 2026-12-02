@@ -2,6 +2,7 @@ Test Case A: One Client Node and One Server
 Topology File Used: Socket.topo
 python script used: testProj4A.py
 Description of Script: The script will have a node (1) on ports 10 and 11, to the server node (3) on port 41. We pause the consumption of only consuming the bytes sent from node 1, port 10, while continuing to consume bytes from node 1 port 11, in order to simulate the buffer being filled. After pausing for a bit, we resume consumption of bytes. This script is intended to show the server's ability to accept and distinguish connections from the same node but different ports.
+In scenario A, after both connections were accepted at node 3, we paused reads on the server socket for 1:10 (t=678104 node=3 fd=2 PAUSE remote=1:10, with consumer PAUSED from the transport layer at the same moment). The paused socket's receive buffer filled to its 128-byte limit, so the advertised window in the ACKs for 1:10 dropped to 0, and the sender stopped sending new data until the window reopened. During the pause the other connection was unaffected: 1:11 echoed all 256 bytes. After RESUME remote=1:10 , the first read sent a window update and 1:10 completed its echo. Pausing only stops the application's reads, so ACKs and timers kept running on the paused connection throughout.
 Simulated Run Time: 300 seconds
 Noise Model: no_noise_txt
 Commands to start the program:
