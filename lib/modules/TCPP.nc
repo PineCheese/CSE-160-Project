@@ -25,6 +25,12 @@ implementation {
     #define ISN_CLIENT 100 // fixed initial sequence numbers, one per direction
     #define ISN_SERVER 300
 
+    // return codes shared with SocketP (same values)
+    #define SOCK_ERR_STATE -2
+    #define SOCK_ERR_CONN_FAILED -5
+    #define SOCK_WOULD_BLOCK -6
+    #define SOCK_EOF -7
+
     // packet info layout (20 bytes = PACKET_MAX_PAYLOAD_SIZE)
     #define F_SRCPORT 0
     #define F_DESTPORT 1
@@ -82,7 +88,12 @@ implementation {
         uint8_t paused; // 1 = test consumer paused, used by flow control
         uint16_t cwnd; // congestion window 
         uint16_t ssthresh; // slow start threshold 
-        uint8_t dupAcks; // duplicate ACKs seen for the current oldest byte 
+        uint8_t dupAcks; // duplicate ACKs seen for the current oldest byte
+        uint8_t stream;     // 1 = created through Socket: carries real bytes
+        uint8_t accepted;   // server side: 1 once accept() returned it
+        uint8_t peerFin;    // peer's FIN received
+        uint8_t recvHead;   // index of the next byte to read
+        uint8_t recvCount;  // bytes received but not yet read 
     } reachableAddresses;
 
     // One entry per segment that is waiting for an ACK. The timer counts its countdown down, so the wait is always
@@ -102,6 +113,8 @@ implementation {
     slidingWindow slidingWindowOut[TRACKED];
     slidingWindow slidingWindowIn[TRACKED];
     uint8_t packetInfo[PACKET_MAX_PAYLOAD_SIZE];
+    uint8_t sendBuf[NODES][BUFFER_SIZE]; // stream byte k sits at k % BUFFER_SIZE
+    uint8_t recvBuf[NODES][BUFFER_SIZE];
     bool initialized = FALSE;
     
     //Q2 should have this as 1
@@ -113,7 +126,7 @@ implementation {
     // uint8_t ackLoss = 1;
     
     //EC should have this as 1, but normally at 0;
-    uint8_t useCongestion = 1;
+    uint8_t useCongestion = 0;
 
     //Q4 should have this as 1
     uint8_t flowControl = 0;
@@ -202,6 +215,9 @@ implementation {
     // Full project: BUFFER_SIZE minus the bytes received but not yet consumed.
     //Buffer Self will update on its own whenever we either receive data, or print data (receiver) or wheneer we send data (sender)
     uint8_t advertisedWindow(uint8_t c) {
+        if (location[c].stream == 1) {
+            return BUFFER_SIZE - location[c].recvCount;
+        }
         if (location[c].paused == 1) {
             return 0;
         }
@@ -228,7 +244,11 @@ implementation {
         if (flags & FLAG_DATA) {
             k = seq - location[c].sendBase;
             for(j = 0; j < len; j++) {
-                packetInfo[F_DATA + j] = (uint8_t) ((k + j) & 0xFF);
+                if (location[c].stream == 1) {
+                    packetInfo[F_DATA + j] = sendBuf[c][(k + j) % BUFFER_SIZE];
+                } else {
+                    packetInfo[F_DATA + j] = (uint8_t) ((k + j) & 0xFF);
+                }
             }
         }
         return call IP.sendWithTTL(location[c].address, PROTOCOL_TCP, MAX_TTL, packetInfo);
@@ -518,7 +538,7 @@ implementation {
         uint8_t flags = FLAG_DATA;
         uint16_t room = 0;
         uint32_t currentTime = call slidingWindowOutTimer.getNow();
-        if (location[c].state != ST_ESTABLISHED || location[c].opener != 1) {
+        if (location[c].state != ST_ESTABLISHED || (location[c].opener != 1 && location[c].stream == 0)) {
             return;
         }
         limit = location[c].outPeerWindow;
@@ -531,7 +551,7 @@ implementation {
         if (location[c].outQueuedByte < location[c].outSenderLimit && room > 0) {
             left = location[c].outSenderLimit - location[c].outQueuedByte;
             len = (left > MAX_DATA) ? MAX_DATA : (uint8_t) left;
-            if(len != MAX_DATA){
+            if(len != MAX_DATA && location[c].stream == 0){
                 flags = (flags | FLAG_FIN); // Just a way to show this last byte of data
             }
             if(len > room){
@@ -552,7 +572,7 @@ implementation {
             logProgress(c);
             sendTracked(c, FLAG_FIN, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
             location[c].outUnsentByte = location[c].outUnsentByte + 1;
-            location[c].state = ST_FIN_WAIT_1;
+            location[c].state = (location[c].peerFin == 1) ? ST_LAST_ACK : ST_FIN_WAIT_1;
             logConn(c, "FIN_TX");
         }
     }
@@ -647,7 +667,8 @@ implementation {
         location[c].remotePort = destPort;
         location[c].state = ST_SYN_SENT;
         location[c].opener = 1;
-        location[c].wantClose = 0;
+        location[c].wantClose = (bytes != 0); // bytes == 0 comes from Socket.connect: FIN only when the app closes
+        location[c].stream = (bytes == 0); // bytes == 0 comes from Socket.connect: real bytes, FIN only when the app closes
         location[c].sendBase = ISN_CLIENT + 1;
         location[c].outOldestUnAckByte = ISN_CLIENT;
         location[c].outUnsentByte = ISN_CLIENT + 1; // the SYN uses one sequence number
@@ -666,11 +687,13 @@ implementation {
     command error_t TCP.closeConnection(uint16_t dest, uint8_t srcPort, uint8_t destPort) {
         uint8_t c = findConnection(srcPort, dest, destPort);
         
-        if (c == NODES || location[c].opener != 1) {
+        if (c == NODES || (location[c].opener != 1 && location[c].stream == 0)) {
             return FAIL;
         }
         
-        location[c].outSenderLimit = location[c].outQueuedByte;
+        if (location[c].stream == 0) {
+            location[c].outSenderLimit = location[c].outQueuedByte;
+        }
         location[c].wantClose = 1;
         logConn(c, "CLOSE requested");
         advanceSender(c);
@@ -691,6 +714,82 @@ implementation {
             reopenWindow(c);
         }
         return SUCCESS;
+    }
+
+    command error_t TCP.listenStream(uint8_t localPort) {
+        if (call TCP.listen(localPort) != SUCCESS) {
+            return FAIL;
+        }
+        location[findListener(localPort)].stream = 1;
+        return SUCCESS;
+    }
+
+    command error_t TCP.stopListen(uint8_t localPort) {
+        uint8_t l = findListener(localPort);
+        if (l == NODES) {
+            return FAIL;
+        }
+        location[l].state = ST_CLOSED;   // connections it created have their own records
+        return SUCCESS;
+    }
+
+    command error_t TCP.acceptReady(uint8_t listenPort, uint16_t *remote, uint8_t *remotePort) {
+        uint8_t i = 0;
+        for (i = 0; i < NODES; i++) {
+            if (location[i].state == ST_ESTABLISHED && location[i].stream == 1 && location[i].opener == 0
+                && location[i].accepted == 0 && location[i].localPort == listenPort) {
+                location[i].accepted = 1;
+                *remote = location[i].address;
+                *remotePort = location[i].remotePort;
+                return SUCCESS;
+            }
+        }
+        return FAIL;
+    }
+
+    command int16_t TCP.write(uint8_t localPort, uint16_t remote, uint8_t remotePort, uint8_t *buffer, uint8_t length) {
+        uint8_t c = findConnection(localPort, remote, remotePort);
+        uint8_t i = 0;
+        uint8_t n = 0;
+        uint16_t space = 0;
+        if (c == NODES || location[c].stream == 0) { return SOCK_ERR_CONN_FAILED; }
+        if (location[c].state == ST_SYN_SENT || location[c].state == ST_SYN_RCVD) { return SOCK_WOULD_BLOCK; }
+        if (location[c].state != ST_ESTABLISHED || location[c].wantClose == 1) { return SOCK_ERR_STATE; }
+        space = BUFFER_SIZE - (location[c].outSenderLimit - location[c].ackedBytes); // written minus acknowledged
+        if (space == 0) { return SOCK_WOULD_BLOCK; }
+        n = (length < space) ? length : (uint8_t) space;
+        for (i = 0; i < n; i++) {
+            sendBuf[c][(location[c].outSenderLimit + i) % BUFFER_SIZE] = buffer[i];
+        }
+        location[c].outSenderLimit = location[c].outSenderLimit + n;
+        advanceSender(c);
+        return n;
+    }
+
+    command int16_t TCP.read(uint8_t localPort, uint16_t remote, uint8_t remotePort, uint8_t *buffer, uint8_t capacity) {
+        uint8_t c = findConnection(localPort, remote, remotePort);
+        uint8_t i = 0;
+        uint8_t n = 0;
+        uint8_t before = 0;
+        if (c == NODES || location[c].stream == 0) { return SOCK_ERR_CONN_FAILED; }
+        if (location[c].state == ST_SYN_SENT || location[c].state == ST_SYN_RCVD) { return SOCK_WOULD_BLOCK; }
+        if (location[c].recvCount == 0) {
+            return (location[c].peerFin == 1) ? SOCK_EOF : SOCK_WOULD_BLOCK;
+        }
+        before = BUFFER_SIZE - location[c].recvCount;
+        n = (capacity < location[c].recvCount) ? capacity : location[c].recvCount;
+        for (i = 0; i < n; i++) {
+            buffer[i] = recvBuf[c][location[c].recvHead];
+            location[c].recvHead = (location[c].recvHead + 1) % BUFFER_SIZE;
+        }
+        location[c].recvCount = location[c].recvCount - n;
+        location[c].consumedBytes = location[c].consumedBytes + n;
+        if (before < MAX_DATA && (BUFFER_SIZE - location[c].recvCount) >= MAX_DATA) {
+            // the sender may be stopped on a zero window: tell it there is room again
+            sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+            logConn(c, "WINDOW reopened, update sent");
+        }
+        return n;
     }
 
     // A TCP packet for THIS node arrives from IP (Node.nc passes it here). IP has already routed and relayed it.
@@ -746,6 +845,9 @@ implementation {
                 location[c].outPeerWindow = seg[F_WINDOW];
                 location[c].bufferSelf = BUFFER_SIZE;
                 
+                location[c].stream = location[findListener(destPort)].stream;
+                location[c].cwnd = BUFFER_SIZE;
+                location[c].ssthresh = BUFFER_SIZE;
                 logConn(c, "SYN_RX, connection allocated");
                 sendTracked(c, FLAG_SYN | FLAG_ACK, ISN_SERVER, location[c].sequenceNumberReceived, 0);
                 logConn(c, "SYN_ACK_TX");
@@ -816,7 +918,17 @@ implementation {
                     //Need 3 received conditions
                     if(dataLoss == 0){
 
-                        if(seq == location[c].sequenceNumberReceived){
+                        if (location[c].stream == 1) {
+                            // accept only the next expected bytes, and only if they fit; always answer with ACK + window
+                            if (seq == location[c].sequenceNumberReceived && len <= BUFFER_SIZE - location[c].recvCount) {
+                                for (j = 0; j < len; j++) {
+                                    recvBuf[c][(location[c].recvHead + location[c].recvCount + j) % BUFFER_SIZE] = seg[F_DATA + j];
+                                }
+                                location[c].recvCount = location[c].recvCount + len;
+                                location[c].sequenceNumberReceived = seq + len;
+                            }
+                            sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                        } else if(seq == location[c].sequenceNumberReceived){
                             //Condition 1: Received the next expected sequence number
                             //Print it and all the outstanding data bytes
                             //Step 1 is add to the buffer, then the buffer calls print statement
@@ -878,12 +990,16 @@ implementation {
                         location[c].sequenceNumberReceived = seq + 1;
                         sendSegment(c, FLAG_ACK, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
                         logConn(c, "FIN_RX, ACK_TX");
-                        logProgress(c);
-                        // nothing is left to send, so send our FIN now
-                        sendTracked(c, FLAG_FIN, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
-                        location[c].outUnsentByte = location[c].outUnsentByte + 1;
-                        location[c].state = ST_LAST_ACK;
-                        logConn(c, "FIN_TX");
+                        if (location[c].stream == 1) {
+                            location[c].peerFin = 1;       // our FIN waits for the app's close()
+                        } else {
+                            logProgress(c);
+                            // nothing is left to send, so send our FIN now
+                            sendTracked(c, FLAG_FIN, location[c].outUnsentByte, location[c].sequenceNumberReceived, 0);
+                            location[c].outUnsentByte = location[c].outUnsentByte + 1;
+                            location[c].state = ST_LAST_ACK;
+                            logConn(c, "FIN_TX");
+                        }
                     } 
                     else {
                         // an early FIN must not skip missing data: ask again for what is missing
