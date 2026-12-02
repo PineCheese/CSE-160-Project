@@ -67,13 +67,21 @@ implementation {
         uint32_t currentTime = call appTimer.getNow();
         uint16_t remainingBytes = data[indexLocal].bytesToSend - data[indexLocal].sentBytes;
         uint8_t len = 0;
+        int16_t written = 0;
 
         if(remainingBytes == 0){
             return;
         }
         len = (remainingBytes > MAX_SEND) ? MAX_SEND : (uint8_t) remainingBytes;
 
-        //Need to send bytes
+        written = call Socket.write(data[indexLocal].indexLocally, (uint8_t *) &printText[indexLocal][data[indexLocal].sentBytes], len);
+
+        if(written > 0){
+            data[indexLocal].sentBytes += written;
+            dbg(SOCKET_CHANNEL, "node %hu:%hu -> %hu:%hu sent %hu bytes, total bytes sent: %hu\n", TOS_NODE_ID, data[indexLocal].srcPort, data[indexLocal].dest, data[indexLocal].destPort, written, data[indexLocal].sentBytes);
+        } else {
+            dbg(SOCKET_CHANNEL, "node %hu:%hu -> %hu:%hu sent %hu bytes, total bytes sent: %hu\n", TOS_NODE_ID, data[indexLocal].srcPort, data[indexLocal].dest, data[indexLocal].destPort, written, data[indexLocal].sentBytes);
+        }
 
 
     }
@@ -143,7 +151,7 @@ implementation {
         }
         
         call Socket.bind(slot, TOS_NODE_ID, srcPort);
-        
+
         if(call Socket.connect(slot, dest, destPort) != SUCCESS){
             call Socket.close(slot);
             return;
