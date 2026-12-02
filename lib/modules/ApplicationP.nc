@@ -15,6 +15,7 @@ implementation {
     #define BYTES 256
 
     uint8_t used = 0;
+    uint8_t serverSlot = 0;
     char text[LENGTHTEXT];
     char printText[MAXCONNECTIONS][LENGTHTEXT];
     uint8_t textGenerated = 1;
@@ -27,6 +28,7 @@ implementation {
         uint8_t tag;
 
         uint8_t indexLocally; // This is the value obtained from the socket module
+        uint8_t released;
 
     } applicationData;
 
@@ -44,7 +46,7 @@ implementation {
 
         uint8_t packets = 0;
         uint16_t length = LENGTHTEXT;
-        uint16_t i = 0;
+        uint32_t i = 0;
         for(i = 0; i < ((length - 1) * textGenerated); i = i + textGenerated){
             if((i/textGenerated) % 11 == 0){
                 text[i/textGenerated] = '(';
@@ -62,6 +64,7 @@ implementation {
     }
 
     command void Application.socketSend(uint8_t indexLocal){
+        uint32_t currentTime = call appTimer.getNow();
         uint16_t remainingBytes = data[indexLocal].bytesToSend - data[indexLocal].sentBytes;
         uint8_t len = 0;
 
@@ -77,14 +80,50 @@ implementation {
 
     event void appTimer.fired(){
 
+        uint8_t i = 0;
+        for(i = 0; i < used; i++){
+            if(data[i].released == 1){
+                call Application.socketSend(i);
+            }
+        }
     }
 
     command void Application.startingServer(uint8_t port){
+        //Calls socket, gets the index
+        uint8_t slot = call Socket.socket();
+        uint32_t currentTime = call appTimer.getNow();
+        if(slot == 0){
+            dbg(SOCKET_CHANNEL, "No connection available\n");
+            return;
+        }
+        //Binds the connection
+        if(call Socket.bind(slot, TOS_NODE_ID, port) != 0){
+            dbg(SOCKET_CHANNEL, "Failure on Bind\n");
+            call Socket.close(slot);
+            return;
+        }
+        //Ensures listening is working
+        if(call Socket.listen(slot, 2) != 0){
+            dbg(SOCKET_CHANNEL, "Failure on listen\n");
+            call Socket.close(slot);
+            return;
+        }
+        serverSlot = slot;
+        dbg(SOCKET_CHANNEL, "t=%u Node:%hu listening on port:%hu\n", currentTime, TOS_NODE_ID, port);
 
     }                                                 
 
     command void Application.startSend(uint8_t srcPort){
-
+        uint8_t i = 0;
+        for(i = 0; i < used; i++){
+            if(data[i].srcPort == srcPort){
+                data[i].released = 1;
+                dbg(SOCKET_CHANNEL, "Release on node:%hu:%hu\n", TOS_NODE_ID, srcPort);
+                call appTimer.startPeriodic(500);
+                return;
+            }
+        }
+        dbg(SOCKET_CHANNEL, "Nothing on node:%hu:%hu", TOS_NODE_ID, srcPort);
     }                                                  
     command void Application.pauseRead(uint16_t remote, uint8_t remotePort, uint8_t pause){
 
@@ -92,7 +131,8 @@ implementation {
 
     command void Application.startingSend(uint16_t dest, uint8_t srcPort, uint8_t destPort, uint8_t tag){
         uint8_t slot = 0;
-        uint8_t i = 0;
+        uint16_t i = 0;
+        uint32_t currentTime = call appTimer.getNow();
         if(used >= MAXCONNECTIONS){
             return;
         }
@@ -103,12 +143,12 @@ implementation {
         }
         
         call Socket.bind(slot, TOS_NODE_ID, srcPort);
-
+        
         if(call Socket.connect(slot, dest, destPort) != SUCCESS){
             call Socket.close(slot);
             return;
         }
-
+        
         generateText();
         for(i = 0; i < LENGTHTEXT; i++){
             printText[used][i] = text[i];
@@ -120,6 +160,7 @@ implementation {
         data[used].sentBytes = 0;
         data[used].indexLocally = slot;
         data[used].tag = tag;
+        dbg(SOCKET_CHANNEL, "node=%u fd=%hhu\n", data[used].dest, data[used].indexLocally);
         used++;
 
 
@@ -129,6 +170,7 @@ implementation {
     command void Application.readData(message_t* msg, void* payload, uint8_t len){
         uint8_t i = 0;
         uint8_t *bytes = (uint8_t *)payload;
+        uint32_t currentTime = call appTimer.getNow();
 
 
         

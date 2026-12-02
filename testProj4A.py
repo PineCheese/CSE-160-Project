@@ -17,8 +17,8 @@ def main():
     s.bootAll();
 
     # Add the main channels. These channels are declared in includes/channels.h
-    # s.addChannel(s.COMMAND_CHANNEL);
-    # s.addChannel(s.GENERAL_CHANNEL);
+    s.addChannel(s.COMMAND_CHANNEL);
+    s.addChannel(s.GENERAL_CHANNEL);
     s.addChannel(s.TRANSPORT_CHANNEL);
     s.addChannel(s.SOCKET_CHANNEL);
 
@@ -26,10 +26,13 @@ def main():
 
     s.runTime(150);
     s.socketServer(3, 41);
+    s.runTime(2);
     s.socketClient(1, 10, 3, 41, "A");
+    s.runTime(2);
     s.socketClient(1, 11, 3, 41, "B");
     s.runTime(30);
     s.socketStart(1, 10);
+    s.runTime(2);
     s.socketStart(1, 11);
     s.runTime(200);
 

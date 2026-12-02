@@ -192,14 +192,17 @@ implementation{
    }
 
    event void CommandHandler.socketServer(uint8_t port){
-
+      dbg(SOCKET_CHANNEL, "Socket Server: %hu:%hu\n", TOS_NODE_ID, port);
+      call Application.startingServer(port);
    }
 
    event void CommandHandler.socketClient(uint8_t localPort, uint8_t serverNode, uint8_t serverPort, uint8_t *tag){
-
+      dbg(SOCKET_CHANNEL, "Socket Client: %hu:%hu -> %hu:%hu with tag %c\n", TOS_NODE_ID, localPort, serverNode, serverPort, tag[0]);
+      call Application.startingSend(serverNode, localPort, serverPort, tag[0]);
    }
    event void CommandHandler.socketStart(uint8_t localPort){
-
+      dbg(SOCKET_CHANNEL, "Socket Start: %hu:%hu\n", TOS_NODE_ID, localPort);
+      call Application.startSend(localPort);
    }
 
    event void CommandHandler.setAppServer(){}

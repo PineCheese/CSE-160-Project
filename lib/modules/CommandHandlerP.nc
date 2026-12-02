@@ -90,6 +90,18 @@ implementation{
                 signal CommandHandler.consumerControl(buff[0], buff[1], buff[2], 0);
                 break;
 
+            case CMD_SOCKET_SERVER:
+                signal CommandHandler.socketServer(buff[0]);
+                break;
+
+            case CMD_SOCKET_CLIENT:
+                signal CommandHandler.socketClient(buff[0], buff[1], buff[2], &buff[3]);
+                break;
+
+            case CMD_SOCKET_START:
+                signal CommandHandler.socketStart(buff[0]);
+                break;
+
             default:
                 dbg(COMMAND_CHANNEL, "CMD_ERROR: \"%d\" does not match any known commands.\n", msg->id);
                 break;
