@@ -105,6 +105,19 @@ implementation {
         call Socket.close(data[row].indexLocally);
     }
 
+    //Print bytes as text on one line, the newline byte shows as \n so the log line is not cut
+    void printBytes(uint8_t *bytes, uint16_t len){
+        uint16_t i = 0;
+        for(i = 0; i < len; i++){
+            if(bytes[i] == 0x0A){
+                dbg_clear(SOCKET_CHANNEL, "\\n");
+            } else {
+                dbg_clear(SOCKET_CHANNEL, "%c", bytes[i]);
+            }
+        }
+        dbg_clear(SOCKET_CHANNEL, "\n");
+    }
+
     //Take at most one new connection from the listening socket
     void acceptNew(){
         uint8_t newIndex = 0;
@@ -174,6 +187,8 @@ implementation {
                 served[row].received += r;
                 dbg(SOCKET_CHANNEL, "t=%u node=%hu fd=%hhu READ got=%d total=%hu remote=%hu:%hhu\n",
                     currentTime, TOS_NODE_ID, served[row].indexLocally, r, served[row].received, served[row].remote, served[row].remotePort);
+                dbg(SOCKET_CHANNEL, "node=%hu fd=%hhu RECEIVED_TEXT remote=%hu:%hhu: ", TOS_NODE_ID, served[row].indexLocally, served[row].remote, served[row].remotePort);
+                printBytes(served[row].pending, served[row].pendingLen);
                 for(i = 0; i < served[row].pendingLen; i++){
                     if(served[row].pending[i] == 0x0A){
                         dbg(SOCKET_CHANNEL, "t=%u node=%hu fd=%hhu MESSAGE_END remote=%hu:%hhu\n",
@@ -239,7 +254,11 @@ implementation {
             data[indexLocal].echoedBytes += got;
             dbg(SOCKET_CHANNEL, "t=%u node=%hu fd=%hhu ECHO_READ got=%d total=%hu\n",
                 currentTime, TOS_NODE_ID, data[indexLocal].indexLocally, got, data[indexLocal].echoedBytes);
+            dbg(SOCKET_CHANNEL, "node=%hu fd=%hhu ECHO_TEXT local=%hhu: ", TOS_NODE_ID, data[indexLocal].indexLocally, data[indexLocal].srcPort);
+            printBytes(echo, got);
             if(data[indexLocal].echoedBytes == data[indexLocal].bytesToSend){
+                dbg(SOCKET_CHANNEL, "node=%hu fd=%hhu FULL_MESSAGE local=%hhu: ", TOS_NODE_ID, data[indexLocal].indexLocally, data[indexLocal].srcPort);
+                printBytes((uint8_t *) printText[indexLocal], data[indexLocal].bytesToSend);
                 dbg(SOCKET_CHANNEL, "t=%u node=%hu fd=%hhu ECHO_OK bytes=%hu local=%hhu remote=%hu:%hhu\n",
                     currentTime, TOS_NODE_ID, data[indexLocal].indexLocally, data[indexLocal].echoedBytes,
                     data[indexLocal].srcPort, data[indexLocal].dest, data[indexLocal].destPort);
