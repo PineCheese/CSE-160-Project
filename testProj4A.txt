@@ -22,555 +22,598 @@ Adding Channel socket
 0:0:0.000000409 DEBUG (3): Radio On
 0:0:0.000000533 DEBUG (4): Booted
 0:0:0.000000543 DEBUG (4): Radio On
-0:6:5.273422481 DEBUG (3): A Command has been Issued.
-0:6:5.273422481 DEBUG (3): Command Type: Ping
-0:6:5.273422481 DEBUG (3): PING EVENT 
-0:6:5.402206691 DEBUG (1): PING from 3: hi
-0:6:5.598190568 DEBUG (3): PING_REPLY from 1: hi
-0:6:52.945312777 DEBUG (1): A Command has been Issued.
-0:6:52.945312777 DEBUG (1): Command Type: Ping
-0:6:52.945312777 DEBUG (1): PING EVENT 
-0:6:53.049377690 DEBUG (3): PING from 1: hi
-0:6:53.283706886 DEBUG (1): PING_REPLY from 3: hi
-0:7:40.916016035 DEBUG (3): A Command has been Issued.
-0:7:40.916016035 DEBUG (3): Socket Server: 3:41
-0:7:40.916016035 DEBUG (3): node 3 LISTEN on port 41
-0:7:40.916016035 DEBUG (3): t=471978 Node:3 listening on port:41
-0:7:45.446411528 DEBUG (1): A Command has been Issued.
-0:7:45.446411528 DEBUG (1): Socket Client: 1:10 -> 3:41 with tag A
-0:7:45.446411528 DEBUG (1): conn=1:10->3:41 t=476617 SYN_TX state=2 sendUna=100 sendNext=101 recvNext=0
-0:7:45.446411528 DEBUG (1): t=476617 node=1 fd=1 CONNECT local=10 remote=3:41
-0:7:45.938904075 DEBUG (3): conn=3:41->1:10 t=477121 SYN_RX, connection allocated state=3 sendUna=300 sendNext=301 recvNext=101
-0:7:45.938904075 DEBUG (3): conn=3:41->1:10 t=477121 SYN_ACK_TX state=3 sendUna=300 sendNext=301 recvNext=101
-0:7:46.174392972 DEBUG (1): conn=1:10->3:41 t=477362 SYN_ACK_RX, ESTABLISHED state=4 sendUna=101 sendNext=101 recvNext=301
-0:7:46.174392972 DEBUG (1): conn=1:10->3:41 t=477362 ACK_TX handshake state=4 sendUna=101 sendNext=101 recvNext=301
-0:7:46.445053303 DEBUG (3): conn=3:41->1:10 t=477639 ACK_RX, ESTABLISHED state=4 sendUna=301 sendNext=301 recvNext=101
-0:7:46.775391044 DEBUG (3): t=477978 node=3 fd=2 ACCEPT local=3:41 remote=1:10
-0:7:49.386810820 DEBUG (1): A Command has been Issued.
-0:7:49.386810820 DEBUG (1): Socket Client: 1:11 -> 3:41 with tag B
-0:7:49.386810820 DEBUG (1): conn=1:11->3:41 t=480652 SYN_TX state=2 sendUna=100 sendNext=101 recvNext=0
-0:7:49.386810820 DEBUG (1): t=480652 node=1 fd=2 CONNECT local=11 remote=3:41
-0:7:49.628509787 DEBUG (3): conn=3:41->1:11 t=480899 SYN_RX, connection allocated state=3 sendUna=300 sendNext=301 recvNext=101
-0:7:49.628509787 DEBUG (3): conn=3:41->1:11 t=480899 SYN_ACK_TX state=3 sendUna=300 sendNext=301 recvNext=101
-0:7:49.928207647 DEBUG (1): conn=1:11->3:41 t=481206 SYN_ACK_RX, ESTABLISHED state=4 sendUna=101 sendNext=101 recvNext=301
-0:7:49.928207647 DEBUG (1): conn=1:11->3:41 t=481206 ACK_TX handshake state=4 sendUna=101 sendNext=101 recvNext=301
-0:7:50.393799056 DEBUG (3): conn=3:41->1:11 t=481683 ACK_RX, ESTABLISHED state=4 sendUna=301 sendNext=301 recvNext=101
-0:7:50.681641044 DEBUG (3): t=481978 node=3 fd=3 ACCEPT local=3:41 remote=1:11
-0:8:52.693359805 DEBUG (1): A Command has been Issued.
-0:8:52.693359805 DEBUG (1): Socket Start: 1:10
-0:8:52.693359805 DEBUG (1): Release on node:1:10
-0:8:53.181640768 DEBUG (1): conn=1:10->3:41 t=545978 DATA_TX seq=101 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
-0:8:53.181640768 DEBUG (1): conn=1:10->3:41 t=545978 DATA_TX seq=112 len=11 outstanding=22 peerWnd=128 cwnd=128 ssthresh=128
-0:8:53.181640768 DEBUG (1): conn=1:10->3:41 t=545978 DATA_TX seq=123 len=10 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
-0:8:53.181640768 DEBUG (1): t=545978 node=1 fd=1 WRITE asked=32 wrote=32 total=32 local=10 remote=3:41
-0:8:53.669922018 DEBUG (1): conn=1:10->3:41 t=546478 DATA_TX seq=133 len=11 outstanding=43 peerWnd=128 cwnd=128 ssthresh=128
-0:8:53.669922018 DEBUG (1): conn=1:10->3:41 t=546478 DATA_TX seq=144 len=11 outstanding=54 peerWnd=128 cwnd=128 ssthresh=128
-0:8:53.669922018 DEBUG (1): conn=1:10->3:41 t=546478 DATA_TX seq=155 len=10 outstanding=64 peerWnd=128 cwnd=128 ssthresh=128
-0:8:53.669922018 DEBUG (1): t=546478 node=1 fd=1 WRITE asked=32 wrote=32 total=64 local=10 remote=3:41
-0:8:53.669922294 DEBUG (3): t=546478 node=3 fd=2 READ got=22 total=22 remote=1:10
-0:8:54.104446646 DEBUG (1): conn=1:10->3:41 t=546922 ACK_RX ack=112 wnd=117 acked=11 outstanding=53 cwnd=128 ssthresh=128
-0:8:54.126388822 DEBUG (1): conn=1:10->3:41 t=546945 ACK_RX ack=123 wnd=106 acked=22 outstanding=42 cwnd=128 ssthresh=128
-0:8:54.158203268 DEBUG (1): conn=1:10->3:41 t=546978 DATA_TX seq=165 len=11 outstanding=53 peerWnd=106 cwnd=128 ssthresh=128
-0:8:54.158203268 DEBUG (1): conn=1:10->3:41 t=546978 DATA_TX seq=176 len=11 outstanding=64 peerWnd=106 cwnd=128 ssthresh=128
-0:8:54.158203268 DEBUG (1): conn=1:10->3:41 t=546978 DATA_TX seq=187 len=10 outstanding=74 peerWnd=106 cwnd=128 ssthresh=128
-0:8:54.158203268 DEBUG (1): t=546978 node=1 fd=1 WRITE asked=32 wrote=32 total=96 local=10 remote=3:41
-0:8:54.158203544 DEBUG (3): conn=3:41->1:10 t=546978 DATA_TX seq=301 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
-0:8:54.158203544 DEBUG (3): conn=3:41->1:10 t=546978 DATA_TX seq=312 len=11 outstanding=22 peerWnd=128 cwnd=128 ssthresh=128
-0:8:54.158203544 DEBUG (3): t=546978 node=3 fd=2 ECHO_WRITE asked=22 wrote=22 remote=1:10
-0:8:54.158203544 DEBUG (3): t=546978 node=3 fd=2 READ got=21 total=43 remote=1:10
-0:8:54.366882549 DEBUG (1): conn=1:10->3:41 t=547191 ACK_RX ack=133 wnd=118 acked=32 outstanding=64 cwnd=128 ssthresh=128
-0:8:54.529678612 DEBUG (1): conn=1:10->3:41 t=547358 ACK_RX ack=144 wnd=107 acked=43 outstanding=53 cwnd=128 ssthresh=128
-0:8:54.646484518 DEBUG (1): conn=1:10->3:41 t=547478 DATA_TX seq=197 len=11 outstanding=64 peerWnd=107 cwnd=128 ssthresh=128
-0:8:54.646484518 DEBUG (1): conn=1:10->3:41 t=547478 DATA_TX seq=208 len=11 outstanding=75 peerWnd=107 cwnd=128 ssthresh=128
-0:8:54.646484518 DEBUG (1): conn=1:10->3:41 t=547478 DATA_TX seq=219 len=10 outstanding=85 peerWnd=107 cwnd=128 ssthresh=128
-0:8:54.646484518 DEBUG (1): t=547478 node=1 fd=1 WRITE asked=32 wrote=32 total=128 local=10 remote=3:41
-0:8:54.646484794 DEBUG (3): conn=3:41->1:10 t=547478 DATA_TX seq=323 len=11 outstanding=33 peerWnd=128 cwnd=128 ssthresh=128
-0:8:54.646484794 DEBUG (3): conn=3:41->1:10 t=547478 DATA_TX seq=334 len=10 outstanding=43 peerWnd=128 cwnd=128 ssthresh=128
-0:8:54.646484794 DEBUG (3): t=547478 node=3 fd=2 ECHO_WRITE asked=21 wrote=21 remote=1:10
-0:8:54.646484794 DEBUG (3): t=547478 node=3 fd=2 READ got=11 total=54 remote=1:10
-0:8:55.134765768 DEBUG (1): conn=1:10->3:41 t=547978 DATA_TX seq=229 len=11 outstanding=96 peerWnd=107 cwnd=128 ssthresh=128
-0:8:55.134765768 DEBUG (1): conn=1:10->3:41 t=547978 DATA_TX seq=240 len=11 outstanding=107 peerWnd=107 cwnd=128 ssthresh=128
-0:8:55.134765768 DEBUG (1): t=547978 node=1 fd=1 WRITE asked=32 wrote=32 total=160 local=10 remote=3:41
-0:8:55.134765768 DEBUG (1): t=547978 node=1 fd=1 ECHO_READ got=19 total=19
-0:8:55.134766044 DEBUG (3): conn=3:41->1:10 t=547978 DATA_TX seq=344 len=11 outstanding=54 peerWnd=128 cwnd=128 ssthresh=128
-0:8:55.134766044 DEBUG (3): t=547978 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:8:55.268676992 DEBUG (1): conn=1:10->3:41 t=548115 ACK_RX ack=155 wnd=117 acked=54 outstanding=96 cwnd=128 ssthresh=128
-0:8:55.268676992 DEBUG (1): conn=1:10->3:41 t=548115 DATA_TX seq=251 len=10 outstanding=106 peerWnd=117 cwnd=128 ssthresh=128
-0:8:55.451172038 DEBUG (1): A Command has been Issued.
-0:8:55.451172038 DEBUG (1): Socket Start: 1:11
-0:8:55.451172038 DEBUG (1): Release on node:1:11
-0:8:55.623047018 DEBUG (1): conn=1:10->3:41 t=548478 DATA_TX seq=261 len=11 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
-0:8:55.623047018 DEBUG (1): t=548478 node=1 fd=1 WRITE asked=32 wrote=22 total=182 local=10 remote=3:41
-0:8:55.623047018 DEBUG (1): t=548478 node=1 fd=1 ECHO_READ got=19 total=38
-0:8:55.623047018 DEBUG (1): conn=1:11->3:41 t=548478 DATA_TX seq=101 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
-0:8:55.623047018 DEBUG (1): conn=1:11->3:41 t=548478 DATA_TX seq=112 len=11 outstanding=22 peerWnd=128 cwnd=128 ssthresh=128
-0:8:55.623047018 DEBUG (1): conn=1:11->3:41 t=548478 DATA_TX seq=123 len=10 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
-0:8:55.623047018 DEBUG (1): t=548478 node=1 fd=2 WRITE asked=32 wrote=32 total=32 local=11 remote=3:41
-0:8:55.749481468 DEBUG (1): conn=1:10->3:41 t=548607 ACK_RX ack=155 wnd=128 acked=54 outstanding=117 cwnd=128 ssthresh=128
-0:8:55.749481468 DEBUG (1): conn=1:10->3:41 t=548607 DATA_TX seq=272 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:8:56.041672024 DEBUG (1): conn=1:10->3:41 t=548906 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:8:56.111328268 DEBUG (1): t=548978 node=1 fd=1 ECHO_READ got=5 total=43
-0:8:56.111328268 DEBUG (1): conn=1:11->3:41 t=548978 DATA_TX seq=133 len=11 outstanding=43 peerWnd=128 cwnd=128 ssthresh=128
-0:8:56.111328268 DEBUG (1): conn=1:11->3:41 t=548978 DATA_TX seq=144 len=11 outstanding=54 peerWnd=128 cwnd=128 ssthresh=128
-0:8:56.111328268 DEBUG (1): conn=1:11->3:41 t=548978 DATA_TX seq=155 len=10 outstanding=64 peerWnd=128 cwnd=128 ssthresh=128
-0:8:56.111328268 DEBUG (1): t=548978 node=1 fd=2 WRITE asked=32 wrote=32 total=64 local=11 remote=3:41
-0:8:56.522949479 DEBUG (3): conn=3:41->1:10 t=549399 ACK_RX ack=312 wnd=117 acked=11 outstanding=43 cwnd=128 ssthresh=128
-0:8:56.599609518 DEBUG (1): t=549478 node=1 fd=1 ECHO_READ got=11 total=54
-0:8:56.599609518 DEBUG (1): conn=1:11->3:41 t=549478 DATA_TX seq=165 len=11 outstanding=75 peerWnd=128 cwnd=128 ssthresh=128
-0:8:56.599609518 DEBUG (1): conn=1:11->3:41 t=549478 DATA_TX seq=176 len=11 outstanding=86 peerWnd=128 cwnd=128 ssthresh=128
-0:8:56.599609518 DEBUG (1): conn=1:11->3:41 t=549478 DATA_TX seq=187 len=10 outstanding=96 peerWnd=128 cwnd=128 ssthresh=128
-0:8:56.599609518 DEBUG (1): t=549478 node=1 fd=2 WRITE asked=32 wrote=32 total=96 local=11 remote=3:41
-0:8:56.615844975 DEBUG (1): conn=1:10->3:41 t=549494 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:8:56.904037746 DEBUG (3): conn=3:41->1:10 t=549789 ACK_RX ack=323 wnd=106 acked=22 outstanding=32 cwnd=128 ssthresh=128
-0:8:57.087890768 DEBUG (1): conn=1:11->3:41 t=549978 DATA_TX seq=197 len=11 outstanding=107 peerWnd=128 cwnd=128 ssthresh=128
-0:8:57.087890768 DEBUG (1): conn=1:11->3:41 t=549978 DATA_TX seq=208 len=11 outstanding=118 peerWnd=128 cwnd=128 ssthresh=128
-0:8:57.087890768 DEBUG (1): conn=1:11->3:41 t=549978 DATA_TX seq=219 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:8:57.087890768 DEBUG (1): t=549978 node=1 fd=2 WRITE asked=32 wrote=32 total=128 local=11 remote=3:41
-0:8:57.223632955 DEBUG (1): conn=1:10->3:41 t=550117 RETRANSMIT state=4 sendUna=155 sendNext=283 recvNext=355
-0:8:57.372558849 DEBUG (1): conn=1:10->3:41 t=550269 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:8:57.625274886 DEBUG (3): conn=3:41->1:10 t=550528 ACK_RX ack=334 wnd=114 acked=33 outstanding=21 cwnd=128 ssthresh=128
-0:8:57.643478646 DEBUG (1): conn=1:10->3:41 t=550546 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:8:57.720413467 DEBUG (3): conn=3:41->1:10 t=550625 ACK_RX ack=344 wnd=104 acked=43 outstanding=11 cwnd=128 ssthresh=128
-0:8:58.552734794 DEBUG (3): t=551478 node=3 fd=3 READ got=32 total=32 remote=1:11
-0:8:58.796875409 DEBUG (3): conn=3:41->1:10 t=551728 RETRANSMIT state=4 sendUna=344 sendNext=355 recvNext=155
-0:8:59.041016044 DEBUG (3): conn=3:41->1:11 t=551978 DATA_TX seq=301 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
-0:8:59.041016044 DEBUG (3): conn=3:41->1:11 t=551978 DATA_TX seq=312 len=11 outstanding=22 peerWnd=128 cwnd=128 ssthresh=128
-0:8:59.041016044 DEBUG (3): conn=3:41->1:11 t=551978 DATA_TX seq=323 len=10 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
-0:8:59.041016044 DEBUG (3): t=551978 node=3 fd=3 ECHO_WRITE asked=32 wrote=32 remote=1:11
-0:8:59.054886104 DEBUG (1): conn=1:10->3:41 t=551992 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:8:59.176757955 DEBUG (1): conn=1:11->3:41 t=552117 RETRANSMIT state=4 sendUna=101 sendNext=229 recvNext=301
-0:8:59.282013210 DEBUG (1): conn=1:10->3:41 t=552224 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:8:59.462417840 DEBUG (3): conn=3:41->1:10 t=552409 ACK_RX ack=355 wnd=117 acked=54 outstanding=0 cwnd=128 ssthresh=128
-0:8:59.741241707 DEBUG (1): conn=1:10->3:41 t=552695 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:9:0.831009163 DEBUG (1): conn=1:10->3:41 t=553810 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:9:0.885742330 DEBUG (1): conn=1:10->3:41 t=553867 RETRANSMIT state=4 sendUna=155 sendNext=283 recvNext=355
-0:9:0.953781365 DEBUG (1): conn=1:11->3:41 t=553936 ACK_RX ack=112 wnd=117 acked=11 outstanding=117 cwnd=128 ssthresh=128
-0:9:0.994140768 DEBUG (1): t=553978 node=1 fd=2 WRITE asked=32 wrote=11 total=139 local=11 remote=3:41
-0:9:1.305221784 DEBUG (1): conn=1:11->3:41 t=554296 ACK_RX ack=123 wnd=106 acked=22 outstanding=106 cwnd=128 ssthresh=128
-0:9:1.482422018 DEBUG (1): t=554478 node=1 fd=2 WRITE asked=32 wrote=11 total=150 local=11 remote=3:41
-0:9:1.482422294 DEBUG (3): t=554478 node=3 fd=2 READ got=10 total=64 remote=1:10
-0:9:1.498199725 DEBUG (1): conn=1:11->3:41 t=554494 ACK_RX ack=133 wnd=96 acked=32 outstanding=96 cwnd=128 ssthresh=128
-0:9:1.540283476 DEBUG (1): conn=1:10->3:41 t=554537 ACK_RX ack=155 wnd=128 acked=54 outstanding=128 cwnd=128 ssthresh=128
-0:9:1.907425160 DEBUG (1): conn=1:11->3:41 t=554913 ACK_RX ack=133 wnd=128 acked=32 outstanding=96 cwnd=128 ssthresh=128
-0:9:1.907425160 DEBUG (1): conn=1:11->3:41 t=554913 DATA_TX seq=229 len=11 outstanding=107 peerWnd=128 cwnd=128 ssthresh=128
-0:9:1.907425160 DEBUG (1): conn=1:11->3:41 t=554913 DATA_TX seq=240 len=11 outstanding=118 peerWnd=128 cwnd=128 ssthresh=128
-0:9:1.970703268 DEBUG (1): conn=1:11->3:41 t=554978 DATA_TX seq=251 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:1.970703268 DEBUG (1): t=554978 node=1 fd=2 WRITE asked=32 wrote=10 total=160 local=11 remote=3:41
-0:9:1.970703544 DEBUG (3): conn=3:41->1:10 t=554978 DATA_TX seq=355 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:9:1.970703544 DEBUG (3): t=554978 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
-0:9:2.049606588 DEBUG (1): conn=1:11->3:41 t=555058 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:2.458984518 DEBUG (1): t=555478 node=1 fd=2 ECHO_READ got=19 total=19
-0:9:2.562011962 DEBUG (1): conn=1:11->3:41 t=555583 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:2.703125409 DEBUG (3): conn=3:41->1:11 t=555728 RETRANSMIT state=4 sendUna=301 sendNext=333 recvNext=133
-0:9:2.802276877 DEBUG (1): conn=1:11->3:41 t=555829 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:2.947265768 DEBUG (1): t=555978 node=1 fd=2 ECHO_READ got=13 total=32
-0:9:2.976990001 DEBUG (1): conn=1:11->3:41 t=556008 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:3.041946675 DEBUG (1): conn=1:11->3:41 t=556074 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:3.287216415 DEBUG (1): conn=1:11->3:41 t=556326 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:3.322922007 DEBUG (1): conn=1:11->3:41 t=556362 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:3.327148580 DEBUG (1): conn=1:11->3:41 t=556367 RETRANSMIT state=4 sendUna=133 sendNext=261 recvNext=333
-0:9:3.711715934 DEBUG (1): conn=1:10->3:41 t=556760 ACK_RX ack=165 wnd=118 acked=64 outstanding=118 cwnd=128 ssthresh=128
-0:9:3.842361670 DEBUG (3): conn=3:41->1:10 t=556894 ACK_RX ack=355 wnd=128 acked=54 outstanding=10 cwnd=128 ssthresh=128
-0:9:3.923828268 DEBUG (1): t=556978 node=1 fd=1 WRITE asked=32 wrote=10 total=192 local=10 remote=3:41
-0:9:4.083908322 DEBUG (1): conn=1:11->3:41 t=557141 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:4.900390768 DEBUG (1): t=557978 node=1 fd=1 ECHO_READ got=10 total=64
-0:9:5.036132955 DEBUG (1): conn=1:10->3:41 t=558117 RETRANSMIT state=4 sendUna=165 sendNext=283 recvNext=365
-0:9:5.137649788 DEBUG (3): conn=3:41->1:11 t=558220 ACK_RX ack=312 wnd=117 acked=11 outstanding=21 cwnd=128 ssthresh=128
-0:9:5.315124783 DEBUG (3): conn=3:41->1:11 t=558402 ACK_RX ack=323 wnd=106 acked=22 outstanding=10 cwnd=128 ssthresh=128
-0:9:5.451797711 DEBUG (3): conn=3:41->1:11 t=558542 ACK_RX ack=333 wnd=96 acked=32 outstanding=0 cwnd=128 ssthresh=128
-0:9:5.632812909 DEBUG (3): conn=3:41->1:10 t=558728 RETRANSMIT state=4 sendUna=355 sendNext=365 recvNext=165
-0:9:5.876953544 DEBUG (3): t=558978 node=3 fd=3 READ got=11 total=43 remote=1:11
-0:9:5.885879745 DEBUG (1): conn=1:10->3:41 t=558987 ACK_RX ack=165 wnd=128 acked=64 outstanding=118 cwnd=128 ssthresh=128
-0:9:5.885879745 DEBUG (1): conn=1:10->3:41 t=558987 DATA_TX seq=283 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:5.945221194 DEBUG (1): conn=1:11->3:41 t=559047 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:6.185745439 DEBUG (1): conn=1:11->3:41 t=559294 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:6.365234794 DEBUG (3): conn=3:41->1:11 t=559478 DATA_TX seq=333 len=11 outstanding=11 peerWnd=96 cwnd=128 ssthresh=128
-0:9:6.365234794 DEBUG (3): t=559478 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:6.462433122 DEBUG (3): conn=3:41->1:10 t=559577 ACK_RX ack=365 wnd=118 acked=64 outstanding=0 cwnd=128 ssthresh=128
-0:9:6.672912844 DEBUG (1): conn=1:11->3:41 t=559793 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
-0:9:6.989257955 DEBUG (1): conn=1:11->3:41 t=560117 RETRANSMIT state=4 sendUna=133 sendNext=261 recvNext=333
-0:9:7.086838038 DEBUG (3): conn=3:41->1:11 t=560216 ACK_RX ack=333 wnd=128 acked=32 outstanding=11 cwnd=128 ssthresh=128
-0:9:7.287292754 DEBUG (1): conn=1:11->3:41 t=560422 ACK_RX ack=144 wnd=117 acked=43 outstanding=117 cwnd=128 ssthresh=128
-0:9:7.341797018 DEBUG (1): t=560478 node=1 fd=2 WRITE asked=32 wrote=11 total=171 local=11 remote=3:41
-0:9:7.341797294 DEBUG (3): t=560478 node=3 fd=2 READ got=11 total=75 remote=1:10
-0:9:7.830078544 DEBUG (3): conn=3:41->1:10 t=560978 DATA_TX seq=365 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
-0:9:7.830078544 DEBUG (3): t=560978 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:8.285766810 DEBUG (1): conn=1:10->3:41 t=561444 ACK_RX ack=176 wnd=117 acked=75 outstanding=117 cwnd=128 ssthresh=128
-0:9:8.318359518 DEBUG (1): t=561478 node=1 fd=1 WRITE asked=32 wrote=11 total=203 local=10 remote=3:41
-0:9:8.318359518 DEBUG (1): t=561478 node=1 fd=2 ECHO_READ got=11 total=43
-0:9:8.501297259 DEBUG (3): conn=3:41->1:10 t=561665 ACK_RX ack=365 wnd=128 acked=64 outstanding=11 cwnd=128 ssthresh=128
-0:9:8.698242330 DEBUG (1): conn=1:10->3:41 t=561867 RETRANSMIT state=4 sendUna=176 sendNext=293 recvNext=365
-0:9:8.731842274 DEBUG (1): conn=1:10->3:41 t=561901 ACK_RX ack=176 wnd=128 acked=75 outstanding=117 cwnd=128 ssthresh=128
-0:9:8.731842274 DEBUG (1): conn=1:10->3:41 t=561901 DATA_TX seq=293 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:8.976272837 DEBUG (3): conn=3:41->1:11 t=562151 ACK_RX ack=344 wnd=117 acked=43 outstanding=0 cwnd=128 ssthresh=128
-0:9:9.198684942 DEBUG (1): conn=1:11->3:41 t=562379 ACK_RX ack=144 wnd=128 acked=43 outstanding=117 cwnd=128 ssthresh=128
-0:9:9.198684942 DEBUG (1): conn=1:11->3:41 t=562379 DATA_TX seq=261 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:9.294922018 DEBUG (1): t=562478 node=1 fd=1 ECHO_READ got=11 total=75
-0:9:9.458694689 DEBUG (3): conn=3:41->1:10 t=562645 ACK_RX ack=376 wnd=117 acked=75 outstanding=0 cwnd=128 ssthresh=128
-0:9:9.783203544 DEBUG (3): t=562978 node=3 fd=2 READ got=11 total=86 remote=1:10
-0:9:9.952438616 DEBUG (1): conn=1:10->3:41 t=563151 ACK_RX ack=187 wnd=117 acked=86 outstanding=117 cwnd=128 ssthresh=128
-0:9:10.004547356 DEBUG (1): conn=1:10->3:41 t=563204 ACK_RX ack=187 wnd=117 acked=86 outstanding=117 cwnd=128 ssthresh=128
-0:9:10.271484518 DEBUG (1): t=563478 node=1 fd=1 WRITE asked=32 wrote=11 total=214 local=10 remote=3:41
-0:9:10.271484794 DEBUG (3): conn=3:41->1:10 t=563478 DATA_TX seq=376 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:9:10.271484794 DEBUG (3): t=563478 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:10.286743407 DEBUG (1): conn=1:11->3:41 t=563493 ACK_RX ack=144 wnd=128 acked=43 outstanding=128 cwnd=128 ssthresh=128
-0:9:10.651367330 DEBUG (1): conn=1:11->3:41 t=563867 RETRANSMIT state=4 sendUna=144 sendNext=272 recvNext=344
-0:9:10.717376889 DEBUG (3): conn=3:41->1:10 t=563934 ACK_RX ack=387 wnd=117 acked=86 outstanding=0 cwnd=128 ssthresh=128
-0:9:10.759765768 DEBUG (1): t=563978 node=1 fd=1 ECHO_READ got=11 total=86
-0:9:11.036758671 DEBUG (1): conn=1:11->3:41 t=564261 ACK_RX ack=155 wnd=117 acked=54 outstanding=117 cwnd=128 ssthresh=128
-0:9:11.248047018 DEBUG (1): t=564478 node=1 fd=2 WRITE asked=32 wrote=11 total=182 local=11 remote=3:41
-0:9:11.248047294 DEBUG (3): t=564478 node=3 fd=3 READ got=11 total=54 remote=1:11
-0:9:11.736328544 DEBUG (3): conn=3:41->1:11 t=564978 DATA_TX seq=344 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:9:11.736328544 DEBUG (3): t=564978 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:12.360351705 DEBUG (1): conn=1:10->3:41 t=565617 RETRANSMIT state=4 sendUna=187 sendNext=304 recvNext=387
-0:9:12.461746452 DEBUG (3): conn=3:41->1:11 t=565720 ACK_RX ack=355 wnd=117 acked=54 outstanding=0 cwnd=128 ssthresh=128
-0:9:12.712890768 DEBUG (1): t=565978 node=1 fd=2 ECHO_READ got=11 total=54
-0:9:14.313476705 DEBUG (1): conn=1:11->3:41 t=567617 RETRANSMIT state=4 sendUna=155 sendNext=272 recvNext=355
-0:9:14.666016044 DEBUG (3): t=567978 node=3 fd=3 READ got=10 total=64 remote=1:11
-0:9:14.711426053 DEBUG (1): conn=1:11->3:41 t=568024 ACK_RX ack=165 wnd=118 acked=64 outstanding=107 cwnd=128 ssthresh=128
-0:9:14.711426053 DEBUG (1): conn=1:11->3:41 t=568024 DATA_TX seq=272 len=11 outstanding=118 peerWnd=118 cwnd=128 ssthresh=128
-0:9:14.801757955 DEBUG (1): conn=1:11->3:41 t=568117 RETRANSMIT state=4 sendUna=165 sendNext=283 recvNext=355
-0:9:15.154297018 DEBUG (1): t=568478 node=1 fd=2 WRITE asked=32 wrote=10 total=192 local=11 remote=3:41
-0:9:15.154297294 DEBUG (3): conn=3:41->1:11 t=568478 DATA_TX seq=355 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:9:15.154297294 DEBUG (3): t=568478 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
-0:9:15.215912128 DEBUG (1): conn=1:11->3:41 t=568541 ACK_RX ack=165 wnd=128 acked=64 outstanding=118 cwnd=128 ssthresh=128
-0:9:15.215912128 DEBUG (1): conn=1:11->3:41 t=568541 DATA_TX seq=283 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:15.642578268 DEBUG (1): t=568978 node=1 fd=2 ECHO_READ got=10 total=64
-0:9:15.642578544 DEBUG (3): t=568978 node=3 fd=3 READ got=11 total=75 remote=1:11
-0:9:15.841675040 DEBUG (1): conn=1:11->3:41 t=569181 ACK_RX ack=176 wnd=117 acked=75 outstanding=117 cwnd=128 ssthresh=128
-0:9:15.984985577 DEBUG (1): conn=1:11->3:41 t=569328 ACK_RX ack=176 wnd=117 acked=75 outstanding=117 cwnd=128 ssthresh=128
-0:9:16.022461080 DEBUG (1): conn=1:10->3:41 t=569367 RETRANSMIT state=4 sendUna=187 sendNext=304 recvNext=387
-0:9:16.130859518 DEBUG (1): t=569478 node=1 fd=2 WRITE asked=32 wrote=11 total=203 local=11 remote=3:41
-0:9:16.130859794 DEBUG (3): conn=3:41->1:11 t=569478 DATA_TX seq=365 len=11 outstanding=21 peerWnd=117 cwnd=128 ssthresh=128
-0:9:16.130859794 DEBUG (3): t=569478 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:16.276260606 DEBUG (3): conn=3:41->1:11 t=569626 ACK_RX ack=365 wnd=118 acked=64 outstanding=11 cwnd=128 ssthresh=128
-0:9:16.619140768 DEBUG (1): t=569978 node=1 fd=2 ECHO_READ got=11 total=75
-0:9:16.619141044 DEBUG (3): t=569978 node=3 fd=2 READ got=10 total=96 remote=1:10
-0:9:16.753738656 DEBUG (1): conn=1:10->3:41 t=570115 ACK_RX ack=197 wnd=118 acked=96 outstanding=107 cwnd=128 ssthresh=128
-0:9:16.753738656 DEBUG (1): conn=1:10->3:41 t=570115 DATA_TX seq=304 len=11 outstanding=118 peerWnd=118 cwnd=128 ssthresh=128
-0:9:16.908600115 DEBUG (3): conn=3:41->1:11 t=570274 ACK_RX ack=376 wnd=117 acked=75 outstanding=0 cwnd=128 ssthresh=128
-0:9:17.107422018 DEBUG (1): t=570478 node=1 fd=1 WRITE asked=32 wrote=10 total=224 local=10 remote=3:41
-0:9:17.107422294 DEBUG (3): conn=3:41->1:10 t=570478 DATA_TX seq=387 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:9:17.107422294 DEBUG (3): t=570478 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
-0:9:17.262863382 DEBUG (1): conn=1:10->3:41 t=570637 ACK_RX ack=197 wnd=128 acked=96 outstanding=118 cwnd=128 ssthresh=128
-0:9:17.262863382 DEBUG (1): conn=1:10->3:41 t=570637 DATA_TX seq=315 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:17.595703268 DEBUG (1): t=570978 node=1 fd=1 ECHO_READ got=10 total=96
-0:9:17.731735480 DEBUG (3): conn=3:41->1:10 t=571117 ACK_RX ack=397 wnd=118 acked=96 outstanding=0 cwnd=128 ssthresh=128
-0:9:17.920944483 DEBUG (1): conn=1:10->3:41 t=571311 ACK_RX ack=197 wnd=128 acked=96 outstanding=128 cwnd=128 ssthresh=128
-0:9:18.463867330 DEBUG (1): conn=1:11->3:41 t=571867 RETRANSMIT state=4 sendUna=176 sendNext=293 recvNext=376
-0:9:19.060547294 DEBUG (3): t=572478 node=3 fd=3 READ got=11 total=86 remote=1:11
-0:9:19.250473249 DEBUG (1): conn=1:11->3:41 t=572672 ACK_RX ack=187 wnd=117 acked=86 outstanding=106 cwnd=128 ssthresh=128
-0:9:19.250473249 DEBUG (1): conn=1:11->3:41 t=572672 DATA_TX seq=293 len=11 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
-0:9:19.548828268 DEBUG (1): t=572978 node=1 fd=2 WRITE asked=32 wrote=11 total=214 local=11 remote=3:41
-0:9:19.548828544 DEBUG (3): conn=3:41->1:11 t=572978 DATA_TX seq=376 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:9:19.548828544 DEBUG (3): t=572978 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:19.681823976 DEBUG (1): conn=1:11->3:41 t=573114 ACK_RX ack=187 wnd=128 acked=86 outstanding=117 cwnd=128 ssthresh=128
-0:9:19.681823976 DEBUG (1): conn=1:11->3:41 t=573114 DATA_TX seq=304 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:20.037109518 DEBUG (1): t=573478 node=1 fd=2 ECHO_READ got=11 total=86
-0:9:20.172851705 DEBUG (1): conn=1:10->3:41 t=573617 RETRANSMIT state=4 sendUna=197 sendNext=325 recvNext=397
-0:9:20.208648918 DEBUG (3): conn=3:41->1:11 t=573653 ACK_RX ack=387 wnd=117 acked=86 outstanding=0 cwnd=128 ssthresh=128
-0:9:20.525391044 DEBUG (3): t=573978 node=3 fd=2 READ got=11 total=107 remote=1:10
-0:9:20.633896097 DEBUG (1): conn=1:10->3:41 t=574089 ACK_RX ack=208 wnd=117 acked=107 outstanding=117 cwnd=128 ssthresh=128
-0:9:21.013672018 DEBUG (1): t=574478 node=1 fd=1 WRITE asked=32 wrote=11 total=235 local=10 remote=3:41
-0:9:21.013672294 DEBUG (3): conn=3:41->1:10 t=574478 DATA_TX seq=397 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
-0:9:21.013672294 DEBUG (3): t=574478 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:21.501953268 DEBUG (1): t=574978 node=1 fd=1 ECHO_READ got=11 total=107
-0:9:21.605911493 DEBUG (3): conn=3:41->1:10 t=575084 ACK_RX ack=408 wnd=117 acked=107 outstanding=0 cwnd=128 ssthresh=128
-0:9:22.125976705 DEBUG (1): conn=1:11->3:41 t=575617 RETRANSMIT state=4 sendUna=187 sendNext=315 recvNext=387
-0:9:22.458938839 DEBUG (1): conn=1:11->3:41 t=575957 ACK_RX ack=197 wnd=118 acked=96 outstanding=118 cwnd=128 ssthresh=128
-0:9:22.478515768 DEBUG (1): t=575978 node=1 fd=2 WRITE asked=32 wrote=10 total=224 local=11 remote=3:41
-0:9:22.478516044 DEBUG (3): t=575978 node=3 fd=3 READ got=10 total=96 remote=1:11
-0:9:22.614257955 DEBUG (1): conn=1:11->3:41 t=576117 RETRANSMIT state=4 sendUna=197 sendNext=315 recvNext=387
-0:9:22.966797294 DEBUG (3): conn=3:41->1:11 t=576478 DATA_TX seq=387 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:9:22.966797294 DEBUG (3): t=576478 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
-0:9:23.194626088 DEBUG (1): conn=1:11->3:41 t=576711 ACK_RX ack=208 wnd=117 acked=107 outstanding=107 cwnd=128 ssthresh=128
-0:9:23.194626088 DEBUG (1): conn=1:11->3:41 t=576711 DATA_TX seq=315 len=10 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
-0:9:23.455078268 DEBUG (1): t=576978 node=1 fd=2 WRITE asked=32 wrote=11 total=235 local=11 remote=3:41
-0:9:23.455078544 DEBUG (3): t=576978 node=3 fd=3 READ got=11 total=107 remote=1:11
-0:9:23.834961080 DEBUG (1): conn=1:10->3:41 t=577367 RETRANSMIT state=4 sendUna=208 sendNext=325 recvNext=408
-0:9:23.943359794 DEBUG (3): conn=3:41->1:11 t=577478 DATA_TX seq=397 len=11 outstanding=21 peerWnd=117 cwnd=128 ssthresh=128
-0:9:23.943359794 DEBUG (3): t=577478 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:24.431641044 DEBUG (3): t=577978 node=3 fd=2 READ got=11 total=118 remote=1:10
-0:9:24.654876963 DEBUG (1): conn=1:10->3:41 t=578206 ACK_RX ack=219 wnd=117 acked=118 outstanding=106 cwnd=128 ssthresh=128
-0:9:24.654876963 DEBUG (1): conn=1:10->3:41 t=578206 DATA_TX seq=325 len=11 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
-0:9:24.860550200 DEBUG (3): conn=3:41->1:11 t=578417 ACK_RX ack=387 wnd=128 acked=86 outstanding=21 cwnd=128 ssthresh=128
-0:9:24.919922018 DEBUG (1): t=578478 node=1 fd=1 WRITE asked=21 wrote=11 total=246 local=10 remote=3:41
-0:9:24.919922294 DEBUG (3): conn=3:41->1:10 t=578478 DATA_TX seq=408 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:9:24.919922294 DEBUG (3): t=578478 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:25.036850212 DEBUG (1): conn=1:10->3:41 t=578597 ACK_RX ack=219 wnd=128 acked=118 outstanding=117 cwnd=128 ssthresh=128
-0:9:25.036850212 DEBUG (1): conn=1:10->3:41 t=578597 DATA_TX seq=336 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:25.408203268 DEBUG (1): t=578978 node=1 fd=1 ECHO_READ got=11 total=118
-0:9:25.571106221 DEBUG (3): conn=3:41->1:10 t=579144 ACK_RX ack=419 wnd=117 acked=118 outstanding=0 cwnd=128 ssthresh=128
-0:9:25.732574731 DEBUG (1): conn=1:10->3:41 t=579310 ACK_RX ack=219 wnd=128 acked=118 outstanding=128 cwnd=128 ssthresh=128
-0:9:26.276367330 DEBUG (1): conn=1:11->3:41 t=579867 RETRANSMIT state=4 sendUna=208 sendNext=325 recvNext=387
-0:9:26.628906659 DEBUG (3): conn=3:41->1:11 t=580228 RETRANSMIT state=4 sendUna=387 sendNext=408 recvNext=208
-0:9:26.873047294 DEBUG (3): t=580478 node=3 fd=3 READ got=11 total=118 remote=1:11
-0:9:27.145843767 DEBUG (1): conn=1:11->3:41 t=580757 ACK_RX ack=219 wnd=117 acked=118 outstanding=106 cwnd=128 ssthresh=128
-0:9:27.145843767 DEBUG (1): conn=1:11->3:41 t=580757 DATA_TX seq=325 len=11 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
-0:9:27.335708854 DEBUG (3): conn=3:41->1:11 t=580951 ACK_RX ack=397 wnd=118 acked=96 outstanding=11 cwnd=128 ssthresh=128
-0:9:27.361328268 DEBUG (1): t=580978 node=1 fd=2 WRITE asked=21 wrote=11 total=246 local=11 remote=3:41
-0:9:27.361328268 DEBUG (1): t=580978 node=1 fd=2 ECHO_READ got=10 total=96
-0:9:27.361328544 DEBUG (3): conn=3:41->1:11 t=580978 DATA_TX seq=408 len=11 outstanding=22 peerWnd=118 cwnd=128 ssthresh=128
-0:9:27.361328544 DEBUG (3): t=580978 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:27.497070455 DEBUG (1): conn=1:10->3:41 t=581117 RETRANSMIT state=4 sendUna=219 sendNext=347 recvNext=419
-0:9:27.605469159 DEBUG (3): conn=3:41->1:11 t=581228 RETRANSMIT state=4 sendUna=397 sendNext=419 recvNext=219
-0:9:28.111374153 DEBUG (1): conn=1:11->3:41 t=581746 ACK_RX ack=219 wnd=128 acked=118 outstanding=117 cwnd=128 ssthresh=128
-0:9:28.111374153 DEBUG (1): conn=1:11->3:41 t=581746 DATA_TX seq=336 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
-0:9:28.337891044 DEBUG (3): t=581978 node=3 fd=2 READ got=10 total=128 remote=1:10
-0:9:28.354767073 DEBUG (3): conn=3:41->1:11 t=581995 ACK_RX ack=397 wnd=128 acked=96 outstanding=22 cwnd=128 ssthresh=128
-0:9:28.597641255 DEBUG (1): conn=1:10->3:41 t=582243 ACK_RX ack=229 wnd=118 acked=128 outstanding=118 cwnd=128 ssthresh=128
-0:9:28.826172018 DEBUG (1): t=582478 node=1 fd=1 WRITE asked=10 wrote=10 total=256 local=10 remote=3:41
-0:9:28.826172018 DEBUG (1): t=582478 node=1 fd=2 ECHO_READ got=11 total=107
-0:9:28.826172294 DEBUG (3): conn=3:41->1:10 t=582478 DATA_TX seq=419 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:9:28.826172294 DEBUG (3): t=582478 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
-0:9:29.129272688 DEBUG (3): conn=3:41->1:11 t=582788 ACK_RX ack=408 wnd=117 acked=107 outstanding=11 cwnd=128 ssthresh=128
-0:9:29.313324210 DEBUG (1): conn=1:11->3:41 t=582976 ACK_RX ack=219 wnd=128 acked=118 outstanding=128 cwnd=128 ssthresh=128
-0:9:29.314453268 DEBUG (1): t=582978 node=1 fd=1 ECHO_READ got=10 total=128
-0:9:29.543609856 DEBUG (3): conn=3:41->1:10 t=583212 ACK_RX ack=429 wnd=118 acked=128 outstanding=0 cwnd=128 ssthresh=128
-0:9:29.938476705 DEBUG (1): conn=1:11->3:41 t=583617 RETRANSMIT state=4 sendUna=219 sendNext=347 recvNext=408
-0:9:30.291016044 DEBUG (3): t=583978 node=3 fd=3 READ got=10 total=128 remote=1:11
-0:9:30.385162597 DEBUG (1): conn=1:11->3:41 t=584074 ACK_RX ack=229 wnd=118 acked=128 outstanding=118 cwnd=128 ssthresh=128
-0:9:30.779297018 DEBUG (1): t=584478 node=1 fd=2 WRITE asked=10 wrote=10 total=256 local=11 remote=3:41
-0:9:30.779297294 DEBUG (3): conn=3:41->1:11 t=584478 DATA_TX seq=419 len=10 outstanding=21 peerWnd=117 cwnd=128 ssthresh=128
-0:9:30.779297294 DEBUG (3): t=584478 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
-0:9:31.023437909 DEBUG (3): conn=3:41->1:11 t=584728 RETRANSMIT state=4 sendUna=408 sendNext=429 recvNext=229
-0:9:31.159179830 DEBUG (1): conn=1:11->3:41 t=584867 RETRANSMIT state=4 sendUna=229 sendNext=347 recvNext=408
-0:9:31.267578268 DEBUG (1): t=584978 node=1 fd=2 ECHO_READ got=11 total=118
-0:9:31.647461080 DEBUG (1): conn=1:10->3:41 t=585367 RETRANSMIT state=4 sendUna=229 sendNext=347 recvNext=429
-0:9:31.678390671 DEBUG (1): conn=1:11->3:41 t=585398 ACK_RX ack=240 wnd=117 acked=139 outstanding=107 cwnd=128 ssthresh=128
-0:9:31.678390671 DEBUG (1): conn=1:11->3:41 t=585398 DATA_TX seq=347 len=10 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
-0:9:31.755859794 DEBUG (3): t=585478 node=3 fd=3 READ got=11 total=139 remote=1:11
-0:9:31.898636138 DEBUG (3): conn=3:41->1:11 t=585624 ACK_RX ack=408 wnd=128 acked=107 outstanding=21 cwnd=128 ssthresh=128
-0:9:32.059509524 DEBUG (3): conn=3:41->1:11 t=585788 ACK_RX ack=419 wnd=117 acked=118 outstanding=10 cwnd=128 ssthresh=128
-0:9:32.244141044 DEBUG (3): t=585978 node=3 fd=2 READ got=11 total=139 remote=1:10
-0:9:32.244141044 DEBUG (3): conn=3:41->1:11 t=585978 DATA_TX seq=429 len=11 outstanding=21 peerWnd=117 cwnd=128 ssthresh=128
-0:9:32.244141044 DEBUG (3): t=585978 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:32.609359993 DEBUG (1): conn=1:10->3:41 t=586351 ACK_RX ack=240 wnd=117 acked=139 outstanding=107 cwnd=128 ssthresh=128
-0:9:32.609359993 DEBUG (1): conn=1:10->3:41 t=586351 DATA_TX seq=347 len=10 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
-0:9:32.732422294 DEBUG (3): conn=3:41->1:10 t=586478 DATA_TX seq=429 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
-0:9:32.732422294 DEBUG (3): t=586478 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:32.951065299 DEBUG (1): conn=1:11->3:41 t=586701 ACK_RX ack=240 wnd=128 acked=139 outstanding=117 cwnd=128 ssthresh=128
-0:9:33.220703268 DEBUG (1): t=586978 node=1 fd=1 ECHO_READ got=11 total=139
-0:9:33.391906914 DEBUG (3): conn=3:41->1:11 t=587153 ACK_RX ack=419 wnd=128 acked=118 outstanding=21 cwnd=128 ssthresh=128
-0:9:33.522461189 DEBUG (3): conn=3:41->1:10 t=587286 ACK_RX ack=440 wnd=117 acked=139 outstanding=0 cwnd=128 ssthresh=128
-0:9:33.654083499 DEBUG (1): conn=1:10->3:41 t=587421 ACK_RX ack=240 wnd=128 acked=139 outstanding=117 cwnd=128 ssthresh=128
-0:9:34.237304831 DEBUG (3): A Command has been Issued.
-0:9:34.237304831 DEBUG (3): conn=3:41<-1:10 consumer RESUMED
-0:9:34.237304831 DEBUG (3): conn=3:41->1:10 t=588018 WINDOW reopened, update sent state=4 sendUna=440 sendNext=440 recvNext=240
-0:9:34.237304831 DEBUG (3): t=588018 node=3 fd=2 RESUME remote=1:10
-0:9:34.374298346 DEBUG (1): conn=1:10->3:41 t=588159 ACK_RX ack=240 wnd=128 acked=139 outstanding=117 cwnd=128 ssthresh=128
-0:9:34.441406659 DEBUG (3): conn=3:41->1:11 t=588228 RETRANSMIT state=4 sendUna=419 sendNext=440 recvNext=240
-0:9:34.685547018 DEBUG (1): t=588478 node=1 fd=2 ECHO_READ got=10 total=128
-0:9:34.821289205 DEBUG (1): conn=1:11->3:41 t=588617 RETRANSMIT state=4 sendUna=240 sendNext=357 recvNext=429
-0:9:35.173828544 DEBUG (3): t=588978 node=3 fd=3 READ got=11 total=150 remote=1:11
-0:9:35.309570455 DEBUG (1): conn=1:10->3:41 t=589117 RETRANSMIT state=4 sendUna=240 sendNext=357 recvNext=440
-0:9:35.337631473 DEBUG (1): conn=1:11->3:41 t=589145 ACK_RX ack=251 wnd=117 acked=150 outstanding=106 cwnd=128 ssthresh=128
-0:9:35.662109794 DEBUG (3): conn=3:41->1:11 t=589478 DATA_TX seq=440 len=11 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
-0:9:35.662109794 DEBUG (3): t=589478 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:36.136581668 DEBUG (3): conn=3:41->1:11 t=589963 ACK_RX ack=429 wnd=128 acked=128 outstanding=22 cwnd=128 ssthresh=128
-0:9:36.150391044 DEBUG (3): t=589978 node=3 fd=2 READ got=11 total=150 remote=1:10
-0:9:36.370346320 DEBUG (1): conn=1:10->3:41 t=590203 ACK_RX ack=251 wnd=117 acked=150 outstanding=106 cwnd=128 ssthresh=128
-0:9:36.638672294 DEBUG (3): conn=3:41->1:10 t=590478 DATA_TX seq=440 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:9:36.638672294 DEBUG (3): t=590478 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:37.126953268 DEBUG (1): t=590978 node=1 fd=1 ECHO_READ got=11 total=150
-0:9:37.380737569 DEBUG (3): conn=3:41->1:10 t=591237 ACK_RX ack=451 wnd=117 acked=150 outstanding=0 cwnd=128 ssthresh=128
-0:9:38.483398580 DEBUG (1): conn=1:11->3:41 t=592367 RETRANSMIT state=4 sendUna=251 sendNext=357 recvNext=429
-0:9:38.971679830 DEBUG (1): conn=1:10->3:41 t=592867 RETRANSMIT state=4 sendUna=251 sendNext=357 recvNext=451
-0:9:38.999634043 DEBUG (1): conn=1:11->3:41 t=592895 ACK_RX ack=261 wnd=118 acked=160 outstanding=96 cwnd=128 ssthresh=128
-0:9:39.080078544 DEBUG (3): t=592978 node=3 fd=3 READ got=10 total=160 remote=1:11
-0:9:39.444397247 DEBUG (1): conn=1:10->3:41 t=593351 ACK_RX ack=261 wnd=118 acked=160 outstanding=96 cwnd=128 ssthresh=128
-0:9:39.459961080 DEBUG (1): conn=1:10->3:41 t=593367 RETRANSMIT state=4 sendUna=261 sendNext=357 recvNext=451
-0:9:39.568359784 DEBUG (3): conn=3:41->1:11 t=593478 RETRANSMIT state=4 sendUna=429 sendNext=451 recvNext=261
-0:9:39.568359794 DEBUG (3): t=593478 node=3 fd=2 READ got=10 total=160 remote=1:10
-0:9:39.568359794 DEBUG (3): conn=3:41->1:11 t=593478 DATA_TX seq=451 len=10 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
-0:9:39.568359794 DEBUG (3): t=593478 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
-0:9:40.056640768 DEBUG (1): t=593978 node=1 fd=2 ECHO_READ got=11 total=139
-0:9:40.056641044 DEBUG (3): conn=3:41->1:10 t=593978 DATA_TX seq=451 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:9:40.056641044 DEBUG (3): t=593978 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
-0:9:40.544922294 DEBUG (3): t=594478 node=3 fd=2 READ got=11 total=171 remote=1:10
-0:9:40.578705083 DEBUG (3): conn=3:41->1:11 t=594512 ACK_RX ack=440 wnd=117 acked=139 outstanding=21 cwnd=128 ssthresh=128
-0:9:40.677200567 DEBUG (3): conn=3:41->1:11 t=594613 ACK_RX ack=440 wnd=128 acked=139 outstanding=21 cwnd=128 ssthresh=128
-0:9:40.866516363 DEBUG (1): conn=1:10->3:41 t=594807 ACK_RX ack=272 wnd=117 acked=171 outstanding=85 cwnd=128 ssthresh=128
-0:9:40.896148941 DEBUG (3): conn=3:41->1:10 t=594837 ACK_RX ack=461 wnd=118 acked=160 outstanding=0 cwnd=128 ssthresh=128
-0:9:41.033203268 DEBUG (1): t=594978 node=1 fd=1 ECHO_READ got=10 total=160
-0:9:41.033203544 DEBUG (3): conn=3:41->1:10 t=594978 DATA_TX seq=461 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
-0:9:41.033203544 DEBUG (3): t=594978 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:41.521484518 DEBUG (1): t=595478 node=1 fd=1 ECHO_READ got=11 total=171
-0:9:41.606430311 DEBUG (3): conn=3:41->1:10 t=595564 ACK_RX ack=472 wnd=117 acked=171 outstanding=0 cwnd=128 ssthresh=128
-0:9:42.145507955 DEBUG (1): conn=1:11->3:41 t=596117 RETRANSMIT state=4 sendUna=261 sendNext=357 recvNext=440
-0:9:42.498047294 DEBUG (3): t=596478 node=3 fd=3 READ got=11 total=171 remote=1:11
-0:9:42.725662460 DEBUG (1): conn=1:11->3:41 t=596711 ACK_RX ack=272 wnd=117 acked=171 outstanding=85 cwnd=128 ssthresh=128
-0:9:42.986328534 DEBUG (3): conn=3:41->1:11 t=596978 RETRANSMIT state=4 sendUna=440 sendNext=461 recvNext=272
-0:9:42.986328544 DEBUG (3): conn=3:41->1:11 t=596978 DATA_TX seq=461 len=11 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
-0:9:42.986328544 DEBUG (3): t=596978 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:43.122070455 DEBUG (1): conn=1:10->3:41 t=597117 RETRANSMIT state=4 sendUna=272 sendNext=357 recvNext=472
-0:9:43.474609518 DEBUG (1): t=597478 node=1 fd=2 ECHO_READ got=11 total=150
-0:9:43.854492330 DEBUG (1): conn=1:11->3:41 t=597867 RETRANSMIT state=4 sendUna=272 sendNext=357 recvNext=451
-0:9:43.962891044 DEBUG (3): t=597978 node=3 fd=2 READ got=11 total=182 remote=1:10
-0:9:44.104446652 DEBUG (3): conn=3:41->1:11 t=598122 ACK_RX ack=451 wnd=117 acked=150 outstanding=21 cwnd=128 ssthresh=128
-0:9:44.294220221 DEBUG (3): conn=3:41->1:11 t=598317 ACK_RX ack=451 wnd=128 acked=150 outstanding=21 cwnd=128 ssthresh=128
-0:9:44.451172294 DEBUG (3): conn=3:41->1:10 t=598478 DATA_TX seq=472 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:9:44.451172294 DEBUG (3): t=598478 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:44.609024279 DEBUG (1): conn=1:10->3:41 t=598639 ACK_RX ack=283 wnd=117 acked=182 outstanding=74 cwnd=128 ssthresh=128
-0:9:44.939453544 DEBUG (3): t=598978 node=3 fd=3 READ got=11 total=182 remote=1:11
-0:9:44.960220599 DEBUG (1): conn=1:11->3:41 t=598999 ACK_RX ack=283 wnd=117 acked=182 outstanding=74 cwnd=128 ssthresh=128
-0:9:45.427734794 DEBUG (3): conn=3:41->1:11 t=599478 DATA_TX seq=472 len=11 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
-0:9:45.427734794 DEBUG (3): t=599478 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:46.051757955 DEBUG (1): conn=1:10->3:41 t=600117 RETRANSMIT state=4 sendUna=283 sendNext=357 recvNext=472
-0:9:46.303634907 DEBUG (3): conn=3:41->1:11 t=600374 ACK_RX ack=451 wnd=128 acked=150 outstanding=32 cwnd=128 ssthresh=128
-0:9:46.609771990 DEBUG (1): conn=1:10->3:41 t=600688 ACK_RX ack=293 wnd=118 acked=192 outstanding=64 cwnd=128 ssthresh=128
-0:9:46.892578534 DEBUG (3): conn=3:41->1:11 t=600978 RETRANSMIT state=4 sendUna=451 sendNext=483 recvNext=283
-0:9:46.892578544 DEBUG (3): t=600978 node=3 fd=2 READ got=10 total=192 remote=1:10
-0:9:47.380859518 DEBUG (1): t=601478 node=1 fd=2 ECHO_READ got=10 total=160
-0:9:47.380859794 DEBUG (3): conn=3:41->1:10 t=601478 DATA_TX seq=483 len=10 outstanding=21 peerWnd=117 cwnd=128 ssthresh=128
-0:9:47.380859794 DEBUG (3): t=601478 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
-0:9:47.897110251 DEBUG (3): conn=3:41->1:11 t=602006 ACK_RX ack=461 wnd=118 acked=160 outstanding=22 cwnd=128 ssthresh=128
-0:9:47.944397201 DEBUG (3): conn=3:41->1:10 t=602055 ACK_RX ack=472 wnd=128 acked=171 outstanding=21 cwnd=128 ssthresh=128
-0:9:48.004882955 DEBUG (1): conn=1:11->3:41 t=602117 RETRANSMIT state=4 sendUna=283 sendNext=357 recvNext=461
-0:9:48.113281659 DEBUG (3): conn=3:41->1:10 t=602228 RETRANSMIT state=4 sendUna=472 sendNext=493 recvNext=293
-0:9:48.357422294 DEBUG (3): t=602478 node=3 fd=3 READ got=10 total=192 remote=1:11
-0:9:48.815796120 DEBUG (1): conn=1:11->3:41 t=602947 ACK_RX ack=293 wnd=118 acked=192 outstanding=64 cwnd=128 ssthresh=128
-0:9:48.845703268 DEBUG (1): t=602978 node=1 fd=1 ECHO_READ got=11 total=182
-0:9:48.845703544 DEBUG (3): conn=3:41->1:11 t=602978 DATA_TX seq=483 len=10 outstanding=32 peerWnd=118 cwnd=128 ssthresh=128
-0:9:48.845703544 DEBUG (3): t=602978 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
-0:9:48.870315785 DEBUG (3): conn=3:41->1:10 t=603003 ACK_RX ack=483 wnd=117 acked=182 outstanding=10 cwnd=128 ssthresh=128
-0:9:48.981445455 DEBUG (1): conn=1:10->3:41 t=603117 RETRANSMIT state=4 sendUna=293 sendNext=357 recvNext=483
-0:9:49.568878440 DEBUG (3): conn=3:41->1:11 t=603718 ACK_RX ack=461 wnd=128 acked=160 outstanding=32 cwnd=128 ssthresh=128
-0:9:49.726104985 DEBUG (1): conn=1:10->3:41 t=603879 ACK_RX ack=304 wnd=117 acked=203 outstanding=53 cwnd=128 ssthresh=128
-0:9:49.822266044 DEBUG (3): t=603978 node=3 fd=2 READ got=11 total=203 remote=1:10
-0:9:50.310547284 DEBUG (3): conn=3:41->1:11 t=604478 RETRANSMIT state=4 sendUna=461 sendNext=493 recvNext=293
-0:9:50.310547294 DEBUG (3): conn=3:41->1:10 t=604478 DATA_TX seq=493 len=11 outstanding=21 peerWnd=117 cwnd=128 ssthresh=128
-0:9:50.310547294 DEBUG (3): t=604478 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:50.798828268 DEBUG (1): t=604978 node=1 fd=2 ECHO_READ got=11 total=171
-0:9:50.897766352 DEBUG (3): conn=3:41->1:11 t=605079 ACK_RX ack=472 wnd=117 acked=171 outstanding=21 cwnd=128 ssthresh=128
-0:9:50.992431880 DEBUG (3): conn=3:41->1:10 t=605176 ACK_RX ack=483 wnd=128 acked=182 outstanding=21 cwnd=128 ssthresh=128
-0:9:51.042969159 DEBUG (3): conn=3:41->1:10 t=605228 RETRANSMIT state=4 sendUna=483 sendNext=504 recvNext=304
-0:9:51.607391581 DEBUG (3): conn=3:41->1:10 t=605805 ACK_RX ack=493 wnd=118 acked=192 outstanding=11 cwnd=128 ssthresh=128
-0:9:51.775390768 DEBUG (1): t=605978 node=1 fd=1 ECHO_READ got=10 total=192
-0:9:52.155273580 DEBUG (1): conn=1:11->3:41 t=606367 RETRANSMIT state=4 sendUna=293 sendNext=357 recvNext=472
-0:9:52.497467262 DEBUG (1): conn=1:11->3:41 t=606717 ACK_RX ack=304 wnd=117 acked=203 outstanding=53 cwnd=128 ssthresh=128
-0:9:52.594726879 DEBUG (1): A Command has been Issued.
-0:9:52.594726879 DEBUG (1): Socket Start: 1:10
-0:9:52.594726879 DEBUG (1): node:1:10 is already sending
-0:9:52.751953534 DEBUG (3): conn=3:41->1:11 t=606978 RETRANSMIT state=4 sendUna=472 sendNext=493 recvNext=304
-0:9:52.751953544 DEBUG (3): t=606978 node=3 fd=3 READ got=11 total=203 remote=1:11
-0:9:53.131836080 DEBUG (1): conn=1:10->3:41 t=607367 RETRANSMIT state=4 sendUna=304 sendNext=357 recvNext=493
-0:9:53.240234518 DEBUG (1): t=607478 node=1 fd=2 ECHO_READ got=11 total=182
-0:9:53.240234794 DEBUG (3): conn=3:41->1:11 t=607478 DATA_TX seq=493 len=11 outstanding=32 peerWnd=117 cwnd=128 ssthresh=128
-0:9:53.240234794 DEBUG (3): t=607478 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:53.491318000 DEBUG (3): conn=3:41->1:11 t=607735 ACK_RX ack=483 wnd=117 acked=182 outstanding=21 cwnd=128 ssthresh=128
-0:9:53.763382212 DEBUG (3): conn=3:41->1:11 t=608013 ACK_RX ack=483 wnd=128 acked=182 outstanding=21 cwnd=128 ssthresh=128
-0:9:53.972656659 DEBUG (3): conn=3:41->1:10 t=608228 RETRANSMIT state=4 sendUna=493 sendNext=504 recvNext=304
-0:9:54.574066421 DEBUG (3): conn=3:41->1:10 t=608843 ACK_RX ack=504 wnd=117 acked=203 outstanding=0 cwnd=128 ssthresh=128
-0:9:54.705078268 DEBUG (1): t=608978 node=1 fd=1 ECHO_READ got=11 total=203
-0:9:56.061523580 DEBUG (1): conn=1:11->3:41 t=610367 RETRANSMIT state=4 sendUna=304 sendNext=357 recvNext=483
-0:9:56.169922284 DEBUG (3): conn=3:41->1:11 t=610478 RETRANSMIT state=4 sendUna=483 sendNext=504 recvNext=315
-0:9:56.169922294 DEBUG (3): t=610478 node=3 fd=3 READ got=11 total=214 remote=1:11
-0:9:56.414261126 DEBUG (1): conn=1:11->3:41 t=610728 ACK_RX ack=315 wnd=117 acked=214 outstanding=42 cwnd=128 ssthresh=128
-0:9:56.658203268 DEBUG (1): t=610978 node=1 fd=2 ECHO_READ got=10 total=192
-0:9:56.658203544 DEBUG (3): conn=3:41->1:11 t=610978 DATA_TX seq=504 len=11 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
-0:9:56.658203544 DEBUG (3): t=610978 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:9:56.793945455 DEBUG (1): conn=1:10->3:41 t=611117 RETRANSMIT state=4 sendUna=304 sendNext=357 recvNext=504
-0:9:56.810913330 DEBUG (3): conn=3:41->1:11 t=611134 ACK_RX ack=493 wnd=118 acked=192 outstanding=22 cwnd=128 ssthresh=128
-0:9:56.902344159 DEBUG (3): conn=3:41->1:11 t=611228 RETRANSMIT state=4 sendUna=493 sendNext=515 recvNext=315
-0:9:57.240341421 DEBUG (3): conn=3:41->1:11 t=611574 ACK_RX ack=493 wnd=128 acked=192 outstanding=22 cwnd=128 ssthresh=128
-0:9:57.480026465 DEBUG (1): conn=1:10->3:41 t=611819 ACK_RX ack=315 wnd=117 acked=214 outstanding=42 cwnd=128 ssthresh=128
-0:9:57.526367330 DEBUG (1): conn=1:10->3:41 t=611867 RETRANSMIT state=4 sendUna=315 sendNext=357 recvNext=504
-0:9:57.555679573 DEBUG (3): conn=3:41->1:11 t=611897 ACK_RX ack=504 wnd=117 acked=203 outstanding=11 cwnd=128 ssthresh=128
-0:9:57.634765768 DEBUG (1): t=611978 node=1 fd=2 ECHO_READ got=11 total=203
-0:9:57.634766044 DEBUG (3): t=611978 node=3 fd=2 READ got=11 total=214 remote=1:10
-0:9:57.936249021 DEBUG (1): conn=1:10->3:41 t=612286 ACK_RX ack=325 wnd=118 acked=224 outstanding=32 cwnd=128 ssthresh=128
-0:9:58.123047294 DEBUG (3): conn=3:41->1:10 t=612478 DATA_TX seq=504 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:9:58.123047294 DEBUG (3): t=612478 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:9:58.123047294 DEBUG (3): t=612478 node=3 fd=2 READ got=10 total=224 remote=1:10
-0:9:58.611328268 DEBUG (1): t=612978 node=1 fd=1 ECHO_READ got=11 total=214
-0:9:58.611328544 DEBUG (3): conn=3:41->1:10 t=612978 DATA_TX seq=515 len=10 outstanding=21 peerWnd=117 cwnd=128 ssthresh=128
-0:9:58.611328544 DEBUG (3): t=612978 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
-0:9:58.837799313 DEBUG (3): conn=3:41->1:10 t=613209 ACK_RX ack=515 wnd=117 acked=214 outstanding=10 cwnd=128 ssthresh=128
-0:9:59.099609518 DEBUG (1): t=613478 node=1 fd=1 ECHO_READ got=10 total=224
-0:9:59.723632955 DEBUG (1): conn=1:11->3:41 t=614117 RETRANSMIT state=4 sendUna=315 sendNext=357 recvNext=504
-0:10:0.223083746 DEBUG (1): conn=1:11->3:41 t=614628 ACK_RX ack=325 wnd=118 acked=224 outstanding=32 cwnd=128 ssthresh=128
-0:10:0.320312909 DEBUG (3): conn=3:41->1:11 t=614728 RETRANSMIT state=4 sendUna=504 sendNext=515 recvNext=325
-0:10:0.564453268 DEBUG (1): t=614978 node=1 fd=2 ECHO_READ got=11 total=214
-0:10:0.564453544 DEBUG (3): t=614978 node=3 fd=3 READ got=10 total=224 remote=1:11
-0:10:0.853424296 DEBUG (3): conn=3:41->1:11 t=615273 ACK_RX ack=515 wnd=117 acked=214 outstanding=0 cwnd=128 ssthresh=128
-0:10:1.052734794 DEBUG (3): conn=3:41->1:11 t=615478 DATA_TX seq=515 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:10:1.052734794 DEBUG (3): t=615478 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
-0:10:1.188476705 DEBUG (1): conn=1:10->3:41 t=615617 RETRANSMIT state=4 sendUna=325 sendNext=357 recvNext=525
-0:10:1.409973392 DEBUG (3): conn=3:41->1:11 t=615843 ACK_RX ack=525 wnd=118 acked=224 outstanding=0 cwnd=128 ssthresh=128
-0:10:1.541015768 DEBUG (1): t=615978 node=1 fd=2 ECHO_READ got=10 total=224
-0:10:1.829407000 DEBUG (1): conn=1:10->3:41 t=616273 ACK_RX ack=336 wnd=117 acked=235 outstanding=21 cwnd=128 ssthresh=128
-0:10:2.029297294 DEBUG (3): t=616478 node=3 fd=2 READ got=11 total=235 remote=1:10
-0:10:2.273437909 DEBUG (3): conn=3:41->1:10 t=616728 RETRANSMIT state=4 sendUna=515 sendNext=525 recvNext=336
-0:10:2.517578544 DEBUG (3): conn=3:41->1:10 t=616978 DATA_TX seq=525 len=11 outstanding=21 peerWnd=117 cwnd=128 ssthresh=128
-0:10:2.517578544 DEBUG (3): t=616978 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:10:2.999756096 DEBUG (3): conn=3:41->1:10 t=617471 ACK_RX ack=525 wnd=128 acked=224 outstanding=11 cwnd=128 ssthresh=128
-0:10:3.005859518 DEBUG (1): t=617478 node=1 fd=1 ECHO_READ got=11 total=235
-0:10:3.106628692 DEBUG (3): conn=3:41->1:10 t=617581 ACK_RX ack=536 wnd=117 acked=235 outstanding=0 cwnd=128 ssthresh=128
-0:10:3.629882955 DEBUG (1): conn=1:11->3:41 t=618117 RETRANSMIT state=4 sendUna=325 sendNext=357 recvNext=525
-0:10:5.094726705 DEBUG (1): conn=1:10->3:41 t=619617 RETRANSMIT state=4 sendUna=336 sendNext=357 recvNext=536
-0:10:5.871704321 DEBUG (1): conn=1:10->3:41 t=620412 ACK_RX ack=347 wnd=117 acked=246 outstanding=10 cwnd=128 ssthresh=128
-0:10:5.935547294 DEBUG (3): t=620478 node=3 fd=2 READ got=11 total=246 remote=1:10
-0:10:6.423828544 DEBUG (3): conn=3:41->1:10 t=620978 DATA_TX seq=536 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:10:6.423828544 DEBUG (3): t=620978 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
-0:10:6.912109518 DEBUG (1): t=621478 node=1 fd=1 ECHO_READ got=11 total=246
-0:10:6.941513296 DEBUG (3): conn=3:41->1:10 t=621508 ACK_RX ack=547 wnd=117 acked=246 outstanding=0 cwnd=128 ssthresh=128
-0:10:7.291992330 DEBUG (1): conn=1:11->3:41 t=621867 RETRANSMIT state=4 sendUna=325 sendNext=357 recvNext=525
-0:10:7.888672294 DEBUG (3): t=622478 node=3 fd=3 READ got=11 total=235 remote=1:11
-0:10:7.992981227 DEBUG (1): conn=1:11->3:41 t=622584 ACK_RX ack=336 wnd=117 acked=235 outstanding=21 cwnd=128 ssthresh=128
-0:10:8.268554830 DEBUG (1): conn=1:11->3:41 t=622867 RETRANSMIT state=4 sendUna=336 sendNext=357 recvNext=525
-0:10:8.376953544 DEBUG (3): conn=3:41->1:11 t=622978 DATA_TX seq=525 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
-0:10:8.376953544 DEBUG (3): t=622978 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:10:8.807083368 DEBUG (3): conn=3:41->1:11 t=623418 ACK_RX ack=536 wnd=117 acked=235 outstanding=0 cwnd=128 ssthresh=128
-0:10:8.865234518 DEBUG (1): t=623478 node=1 fd=2 ECHO_READ got=11 total=235
-0:10:8.865234794 DEBUG (3): t=623478 node=3 fd=3 READ got=11 total=246 remote=1:11
-0:10:9.000976705 DEBUG (1): conn=1:10->3:41 t=623617 RETRANSMIT state=4 sendUna=347 sendNext=357 recvNext=547
-0:10:9.353516044 DEBUG (3): t=623978 node=3 fd=2 READ got=10 total=256 remote=1:10
-0:10:9.353516044 DEBUG (3): t=623978 node=3 fd=2 MESSAGE_END remote=1:10
-0:10:9.353516044 DEBUG (3): conn=3:41->1:11 t=623978 DATA_TX seq=536 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
-0:10:9.353516044 DEBUG (3): t=623978 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
-0:10:9.674591318 DEBUG (1): conn=1:10->3:41 t=624306 ACK_RX ack=357 wnd=118 acked=256 outstanding=0 cwnd=128 ssthresh=128
-0:10:9.841797294 DEBUG (3): conn=3:41->1:10 t=624478 DATA_TX seq=547 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:10:9.841797294 DEBUG (3): t=624478 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
-0:10:10.269668813 DEBUG (3): conn=3:41->1:11 t=624916 ACK_RX ack=547 wnd=117 acked=246 outstanding=0 cwnd=128 ssthresh=128
-0:10:10.330078268 DEBUG (1): t=624978 node=1 fd=1 ECHO_READ got=10 total=256
-0:10:10.330078268 DEBUG (1): t=624978 node=1 fd=1 ECHO_OK bytes=256 local=10 remote=3:41
-0:10:10.330078268 DEBUG (1): t=624978 node=1 fd=2 ECHO_READ got=11 total=246
-0:10:10.748031811 DEBUG (3): conn=3:41->1:10 t=625405 ACK_RX ack=557 wnd=118 acked=256 outstanding=0 cwnd=128 ssthresh=128
-0:10:11.930664205 DEBUG (1): conn=1:11->3:41 t=626617 RETRANSMIT state=4 sendUna=336 sendNext=357 recvNext=547
-0:10:12.404449720 DEBUG (1): conn=1:11->3:41 t=627102 ACK_RX ack=347 wnd=128 acked=246 outstanding=10 cwnd=128 ssthresh=128
-0:10:15.592773580 DEBUG (1): conn=1:11->3:41 t=630367 RETRANSMIT state=4 sendUna=347 sendNext=357 recvNext=547
-0:10:16.189453544 DEBUG (3): t=630978 node=3 fd=3 READ got=10 total=256 remote=1:11
-0:10:16.189453544 DEBUG (3): t=630978 node=3 fd=3 MESSAGE_END remote=1:11
-0:10:16.677734794 DEBUG (3): conn=3:41->1:11 t=631478 DATA_TX seq=547 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
-0:10:16.677734794 DEBUG (3): t=631478 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
-0:10:17.166015768 DEBUG (1): t=631978 node=1 fd=2 ECHO_READ got=10 total=256
-0:10:17.166015768 DEBUG (1): t=631978 node=1 fd=2 ECHO_OK bytes=256 local=11 remote=3:41
-0:10:17.224838485 DEBUG (3): conn=3:41->1:11 t=632038 ACK_RX ack=557 wnd=118 acked=256 outstanding=0 cwnd=128 ssthresh=128
-0:10:19.254882955 DEBUG (1): conn=1:11->3:41 t=634117 RETRANSMIT state=4 sendUna=347 sendNext=357 recvNext=557
-0:10:19.889892812 DEBUG (1): conn=1:11->3:41 t=634767 ACK_RX ack=357 wnd=128 acked=256 outstanding=0 cwnd=128 ssthresh=128
-0:10:20.095703268 DEBUG (1): t=634978 node=1 fd=1 CLOSE local=10 remote=3:41
-0:10:20.095703268 DEBUG (1): conn=1:10->3:41 t=634978 CLOSE requested state=4 sendUna=357 sendNext=357 recvNext=557
-0:10:20.095703268 DEBUG (1): conn=1:10->3:41 t=634978 PROGRESS accepted=256 acked=256 consumed=256 mismatches=0
-0:10:20.095703268 DEBUG (1): conn=1:10->3:41 t=634978 FIN_TX state=5 sendUna=357 sendNext=358 recvNext=557
-0:10:20.426101912 DEBUG (3): conn=3:41->1:10 t=635316 FIN_RX, ACK_TX state=4 sendUna=557 sendNext=557 recvNext=358
-0:10:20.583984794 DEBUG (3): t=635478 node=3 fd=2 CLOSED_BY_PEER received=256 echoed=256 remote=1:10
-0:10:20.583984794 DEBUG (3): conn=3:41->1:10 t=635478 CLOSE requested state=4 sendUna=557 sendNext=557 recvNext=358
-0:10:20.583984794 DEBUG (3): conn=3:41->1:10 t=635478 PROGRESS accepted=256 acked=256 consumed=256 mismatches=0
-0:10:20.583984794 DEBUG (3): conn=3:41->1:10 t=635478 FIN_TX state=7 sendUna=557 sendNext=558 recvNext=358
-0:10:20.947357418 DEBUG (1): conn=1:10->3:41 t=635850 FIN_RX in FIN_WAIT_1, final ACK_TX, TIME_WAIT state=8 sendUna=358 sendNext=358 recvNext=558
-0:10:21.266632309 DEBUG (3): conn=3:41->1:10 t=636177 final ACK_RX, connection closed state=7 sendUna=557 sendNext=558 recvNext=358
-0:10:26.931640768 DEBUG (1): t=641978 node=1 fd=2 CLOSE local=11 remote=3:41
-0:10:26.931640768 DEBUG (1): conn=1:11->3:41 t=641978 CLOSE requested state=4 sendUna=357 sendNext=357 recvNext=557
-0:10:26.931640768 DEBUG (1): conn=1:11->3:41 t=641978 PROGRESS accepted=256 acked=256 consumed=256 mismatches=0
-0:10:26.931640768 DEBUG (1): conn=1:11->3:41 t=641978 FIN_TX state=5 sendUna=357 sendNext=358 recvNext=557
-0:10:27.105255380 DEBUG (3): conn=3:41->1:11 t=642155 FIN_RX, ACK_TX state=4 sendUna=557 sendNext=557 recvNext=358
-0:10:27.419922294 DEBUG (3): t=642478 node=3 fd=3 CLOSED_BY_PEER received=256 echoed=256 remote=1:11
-0:10:27.419922294 DEBUG (3): conn=3:41->1:11 t=642478 CLOSE requested state=4 sendUna=557 sendNext=557 recvNext=358
-0:10:27.419922294 DEBUG (3): conn=3:41->1:11 t=642478 PROGRESS accepted=256 acked=256 consumed=256 mismatches=0
-0:10:27.419922294 DEBUG (3): conn=3:41->1:11 t=642478 FIN_TX state=7 sendUna=557 sendNext=558 recvNext=358
-0:10:27.539490007 DEBUG (1): conn=1:11->3:41 t=642600 ACK_RX of our FIN, waiting for the peer's FIN state=6 sendUna=358 sendNext=358 recvNext=557
-0:10:27.600998186 DEBUG (1): conn=1:11->3:41 t=642663 FIN_RX, final ACK_TX, TIME_WAIT state=8 sendUna=358 sendNext=358 recvNext=558
-0:10:27.903106891 DEBUG (3): conn=3:41->1:11 t=642972 final ACK_RX, connection closed state=7 sendUna=557 sendNext=558 recvNext=358
-0:10:35.368164205 DEBUG (1): conn=1:10->3:41 t=650617 TIME_WAIT over, connection released state=8 sendUna=358 sendNext=358 recvNext=558
-0:10:42.204101705 DEBUG (1): conn=1:11->3:41 t=657617 TIME_WAIT over, connection released state=8 sendUna=358 sendNext=358 recvNext=558
+0:6:5.586914472 DEBUG (3): A Command has been Issued.
+0:6:5.586914472 DEBUG (3): Command Type: Ping
+0:6:5.586914472 DEBUG (3): PING EVENT 
+0:6:5.949112168 DEBUG (1): PING from 3: hi
+0:6:6.061966118 DEBUG (3): PING_REPLY from 1: hi
+0:6:52.820312940 DEBUG (1): A Command has been Issued.
+0:6:52.820312940 DEBUG (1): Command Type: Ping
+0:6:52.820312940 DEBUG (1): PING EVENT 
+0:6:53.175918739 DEBUG (3): PING from 1: hi
+0:6:53.441681130 DEBUG (1): PING_REPLY from 3: hi
+0:7:41.261718893 DEBUG (3): A Command has been Issued.
+0:7:41.261718893 DEBUG (3): Socket Server: 3:41
+0:7:41.261718893 DEBUG (3): node 3 LISTEN on port 41
+0:7:41.261718893 DEBUG (3): t=472331 Node:3 listening on port:41
+0:7:45.548828668 DEBUG (1): A Command has been Issued.
+0:7:45.548828668 DEBUG (1): Socket Client: 1:10 -> 3:41 with tag A
+0:7:45.548828668 DEBUG (1): conn=1:10->3:41 t=476722 SYN_TX state=2 sendUna=100 sendNext=101 recvNext=0
+0:7:45.548828668 DEBUG (1): t=476722 node=1 fd=1 CONNECT local=10 remote=3:41
+0:7:45.722915888 DEBUG (3): conn=3:41->1:10 t=476900 SYN_RX, connection allocated state=3 sendUna=300 sendNext=301 recvNext=101
+0:7:45.722915888 DEBUG (3): conn=3:41->1:10 t=476900 SYN_ACK_TX state=3 sendUna=300 sendNext=301 recvNext=101
+0:7:45.992523438 DEBUG (1): conn=1:10->3:41 t=477176 SYN_ACK_RX, ESTABLISHED state=4 sendUna=101 sendNext=101 recvNext=301
+0:7:45.992523438 DEBUG (1): conn=1:10->3:41 t=477176 ACK_TX handshake state=4 sendUna=101 sendNext=101 recvNext=301
+0:7:46.530624617 DEBUG (3): conn=3:41->1:10 t=477727 ACK_RX, ESTABLISHED state=4 sendUna=301 sendNext=301 recvNext=101
+0:7:46.631836357 DEBUG (3): t=477831 node=3 fd=2 ACCEPT local=3:41 remote=1:10
+0:7:49.494140788 DEBUG (1): A Command has been Issued.
+0:7:49.494140788 DEBUG (1): Socket Client: 1:11 -> 3:41 with tag B
+0:7:49.494140788 DEBUG (1): conn=1:11->3:41 t=480762 SYN_TX state=2 sendUna=100 sendNext=101 recvNext=0
+0:7:49.494140788 DEBUG (1): t=480762 node=1 fd=2 CONNECT local=11 remote=3:41
+0:7:49.674713387 DEBUG (3): conn=3:41->1:11 t=480946 SYN_RX, connection allocated state=3 sendUna=300 sendNext=301 recvNext=101
+0:7:49.674713387 DEBUG (3): conn=3:41->1:11 t=480946 SYN_ACK_TX state=3 sendUna=300 sendNext=301 recvNext=101
+0:7:49.960251128 DEBUG (1): conn=1:11->3:41 t=481239 SYN_ACK_RX, ESTABLISHED state=4 sendUna=101 sendNext=101 recvNext=301
+0:7:49.960251128 DEBUG (1): conn=1:11->3:41 t=481239 ACK_TX handshake state=4 sendUna=101 sendNext=101 recvNext=301
+0:7:50.329040797 DEBUG (3): conn=3:41->1:11 t=481616 ACK_RX, ESTABLISHED state=4 sendUna=301 sendNext=301 recvNext=101
+0:7:50.538086357 DEBUG (3): t=481831 node=3 fd=3 ACCEPT local=3:41 remote=1:11
+0:8:52.706054964 DEBUG (1): A Command has been Issued.
+0:8:52.706054964 DEBUG (1): Socket Start: 1:10
+0:8:52.706054964 DEBUG (1): Release on node:1:10
+0:8:53.194336080 DEBUG (1): conn=1:10->3:41 t=545991 DATA_TX seq=101 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
+0:8:53.194336080 DEBUG (1): conn=1:10->3:41 t=545991 DATA_TX seq=112 len=11 outstanding=22 peerWnd=128 cwnd=128 ssthresh=128
+0:8:53.194336080 DEBUG (1): conn=1:10->3:41 t=545991 DATA_TX seq=123 len=10 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
+0:8:53.194336080 DEBUG (1): t=545991 node=1 fd=1 WRITE asked=32 wrote=32 total=32 local=10 remote=3:41
+0:8:53.682617330 DEBUG (1): conn=1:10->3:41 t=546491 DATA_TX seq=133 len=11 outstanding=43 peerWnd=128 cwnd=128 ssthresh=128
+0:8:53.682617330 DEBUG (1): conn=1:10->3:41 t=546491 DATA_TX seq=144 len=11 outstanding=54 peerWnd=128 cwnd=128 ssthresh=128
+0:8:53.682617330 DEBUG (1): conn=1:10->3:41 t=546491 DATA_TX seq=155 len=10 outstanding=64 peerWnd=128 cwnd=128 ssthresh=128
+0:8:53.682617330 DEBUG (1): t=546491 node=1 fd=1 WRITE asked=32 wrote=32 total=64 local=10 remote=3:41
+0:8:54.014648857 DEBUG (3): t=546831 node=3 fd=2 READ got=22 total=22 remote=1:10
+0:8:54.014648857 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: (A)DEFGHIJK(1)OPQRSTUV
+0:8:54.170898580 DEBUG (1): conn=1:10->3:41 t=546991 DATA_TX seq=165 len=11 outstanding=75 peerWnd=128 cwnd=128 ssthresh=128
+0:8:54.170898580 DEBUG (1): conn=1:10->3:41 t=546991 DATA_TX seq=176 len=11 outstanding=86 peerWnd=128 cwnd=128 ssthresh=128
+0:8:54.170898580 DEBUG (1): conn=1:10->3:41 t=546991 DATA_TX seq=187 len=10 outstanding=96 peerWnd=128 cwnd=128 ssthresh=128
+0:8:54.170898580 DEBUG (1): t=546991 node=1 fd=1 WRITE asked=32 wrote=32 total=96 local=10 remote=3:41
+0:8:54.450042960 DEBUG (1): conn=1:10->3:41 t=547276 ACK_RX ack=133 wnd=118 acked=32 outstanding=64 cwnd=128 ssthresh=128
+0:8:54.502930107 DEBUG (3): conn=3:41->1:10 t=547331 DATA_TX seq=301 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
+0:8:54.502930107 DEBUG (3): conn=3:41->1:10 t=547331 DATA_TX seq=312 len=11 outstanding=22 peerWnd=128 cwnd=128 ssthresh=128
+0:8:54.502930107 DEBUG (3): t=547331 node=3 fd=2 ECHO_WRITE asked=22 wrote=22 remote=1:10
+0:8:54.502930107 DEBUG (3): t=547331 node=3 fd=2 READ got=10 total=32 remote=1:10
+0:8:54.502930107 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: (2)ZABCDEF
+0:8:54.659179830 DEBUG (1): conn=1:10->3:41 t=547491 DATA_TX seq=197 len=11 outstanding=75 peerWnd=118 cwnd=128 ssthresh=128
+0:8:54.659179830 DEBUG (1): conn=1:10->3:41 t=547491 DATA_TX seq=208 len=11 outstanding=86 peerWnd=118 cwnd=128 ssthresh=128
+0:8:54.659179830 DEBUG (1): conn=1:10->3:41 t=547491 DATA_TX seq=219 len=10 outstanding=96 peerWnd=118 cwnd=128 ssthresh=128
+0:8:54.659179830 DEBUG (1): t=547491 node=1 fd=1 WRITE asked=32 wrote=32 total=128 local=10 remote=3:41
+0:8:54.964447247 DEBUG (1): conn=1:10->3:41 t=547803 ACK_RX ack=133 wnd=118 acked=32 outstanding=96 cwnd=128 ssthresh=128
+0:8:54.991211357 DEBUG (3): conn=3:41->1:10 t=547831 DATA_TX seq=323 len=10 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
+0:8:54.991211357 DEBUG (3): t=547831 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
+0:8:55.094406399 DEBUG (1): conn=1:10->3:41 t=547936 ACK_RX ack=133 wnd=118 acked=32 outstanding=96 cwnd=128 ssthresh=128
+0:8:55.147461080 DEBUG (1): conn=1:10->3:41 t=547991 DATA_TX seq=229 len=11 outstanding=107 peerWnd=118 cwnd=128 ssthresh=128
+0:8:55.147461080 DEBUG (1): conn=1:10->3:41 t=547991 DATA_TX seq=240 len=11 outstanding=118 peerWnd=118 cwnd=128 ssthresh=128
+0:8:55.147461080 DEBUG (1): t=547991 node=1 fd=1 WRITE asked=32 wrote=32 total=160 local=10 remote=3:41
+0:8:55.461853285 DEBUG (1): conn=1:10->3:41 t=548312 ACK_RX ack=133 wnd=128 acked=32 outstanding=118 cwnd=128 ssthresh=128
+0:8:55.461853285 DEBUG (1): conn=1:10->3:41 t=548312 DATA_TX seq=251 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:8:55.617187663 DEBUG (1): A Command has been Issued.
+0:8:55.617187663 DEBUG (1): Socket Start: 1:11
+0:8:55.617187663 DEBUG (1): Release on node:1:11
+0:8:55.635742330 DEBUG (1): t=548491 node=1 fd=1 ECHO_READ got=19 total=19
+0:8:55.635742330 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: (A)DEFGHIJK(1)OPQRS
+0:8:55.635742330 DEBUG (1): conn=1:11->3:41 t=548491 DATA_TX seq=101 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
+0:8:55.635742330 DEBUG (1): conn=1:11->3:41 t=548491 DATA_TX seq=112 len=11 outstanding=22 peerWnd=128 cwnd=128 ssthresh=128
+0:8:55.635742330 DEBUG (1): conn=1:11->3:41 t=548491 DATA_TX seq=123 len=10 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
+0:8:55.635742330 DEBUG (1): t=548491 node=1 fd=2 WRITE asked=32 wrote=32 total=32 local=11 remote=3:41
+0:8:55.782943962 DEBUG (1): conn=1:10->3:41 t=548641 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
+0:8:55.794265980 DEBUG (1): conn=1:10->3:41 t=548653 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
+0:8:55.960953011 DEBUG (1): conn=1:10->3:41 t=548824 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
+0:8:56.124023580 DEBUG (1): t=548991 node=1 fd=1 ECHO_READ got=3 total=22
+0:8:56.124023580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: TUV
+0:8:56.124023580 DEBUG (1): conn=1:11->3:41 t=548991 DATA_TX seq=133 len=11 outstanding=43 peerWnd=128 cwnd=128 ssthresh=128
+0:8:56.124023580 DEBUG (1): conn=1:11->3:41 t=548991 DATA_TX seq=144 len=11 outstanding=54 peerWnd=128 cwnd=128 ssthresh=128
+0:8:56.124023580 DEBUG (1): conn=1:11->3:41 t=548991 DATA_TX seq=155 len=10 outstanding=64 peerWnd=128 cwnd=128 ssthresh=128
+0:8:56.124023580 DEBUG (1): t=548991 node=1 fd=2 WRITE asked=32 wrote=32 total=64 local=11 remote=3:41
+0:8:56.226883196 DEBUG (3): conn=3:41->1:10 t=549096 ACK_RX ack=323 wnd=106 acked=22 outstanding=10 cwnd=128 ssthresh=128
+0:8:56.456055107 DEBUG (3): t=549331 node=3 fd=3 READ got=11 total=11 remote=1:11
+0:8:56.456055107 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: (B)JMPSVYBE
+0:8:56.612304830 DEBUG (1): conn=1:11->3:41 t=549491 DATA_TX seq=165 len=11 outstanding=75 peerWnd=128 cwnd=128 ssthresh=128
+0:8:56.612304830 DEBUG (1): conn=1:11->3:41 t=549491 DATA_TX seq=176 len=11 outstanding=86 peerWnd=128 cwnd=128 ssthresh=128
+0:8:56.612304830 DEBUG (1): conn=1:11->3:41 t=549491 DATA_TX seq=187 len=10 outstanding=96 peerWnd=128 cwnd=128 ssthresh=128
+0:8:56.612304830 DEBUG (1): t=549491 node=1 fd=2 WRITE asked=32 wrote=32 total=96 local=11 remote=3:41
+0:8:56.944336357 DEBUG (3): conn=3:41->1:11 t=549831 DATA_TX seq=301 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
+0:8:56.944336357 DEBUG (3): t=549831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:8:56.944336357 DEBUG (3): t=549831 node=3 fd=3 READ got=21 total=32 remote=1:11
+0:8:56.944336357 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: (1)QTWZCFIL(2)XADGJMP
+0:8:57.100586080 DEBUG (1): conn=1:11->3:41 t=549991 DATA_TX seq=197 len=11 outstanding=107 peerWnd=128 cwnd=128 ssthresh=128
+0:8:57.100586080 DEBUG (1): conn=1:11->3:41 t=549991 DATA_TX seq=208 len=11 outstanding=118 peerWnd=128 cwnd=128 ssthresh=128
+0:8:57.100586080 DEBUG (1): conn=1:11->3:41 t=549991 DATA_TX seq=219 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:8:57.100586080 DEBUG (1): t=549991 node=1 fd=2 WRITE asked=32 wrote=32 total=128 local=11 remote=3:41
+0:8:57.267105346 DEBUG (1): conn=1:10->3:41 t=550161 ACK_RX ack=133 wnd=128 acked=32 outstanding=128 cwnd=128 ssthresh=128
+0:8:57.326172018 DEBUG (1): conn=1:10->3:41 t=550222 RETRANSMIT state=4 sendUna=133 sendNext=261 recvNext=323
+0:8:57.355819958 DEBUG (1): conn=1:11->3:41 t=550252 ACK_RX ack=112 wnd=117 acked=11 outstanding=117 cwnd=128 ssthresh=128
+0:8:57.432617607 DEBUG (3): conn=3:41->1:11 t=550331 DATA_TX seq=312 len=11 outstanding=22 peerWnd=128 cwnd=128 ssthresh=128
+0:8:57.432617607 DEBUG (3): conn=3:41->1:11 t=550331 DATA_TX seq=323 len=10 outstanding=32 peerWnd=128 cwnd=128 ssthresh=128
+0:8:57.432617607 DEBUG (3): t=550331 node=3 fd=3 ECHO_WRITE asked=21 wrote=21 remote=1:11
+0:8:57.432617607 DEBUG (3): t=550331 node=3 fd=3 READ got=22 total=54 remote=1:11
+0:8:57.432617607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: S(3)EHKNQTWZ(4)LORUXAD
+0:8:57.588867330 DEBUG (1): t=550491 node=1 fd=2 WRITE asked=32 wrote=11 total=139 local=11 remote=3:41
+0:8:57.830139400 DEBUG (1): conn=1:11->3:41 t=550738 ACK_RX ack=123 wnd=117 acked=22 outstanding=106 cwnd=128 ssthresh=128
+0:8:57.830139400 DEBUG (1): conn=1:11->3:41 t=550738 DATA_TX seq=229 len=11 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
+0:8:57.920898857 DEBUG (3): conn=3:41->1:11 t=550831 DATA_TX seq=333 len=11 outstanding=43 peerWnd=128 cwnd=128 ssthresh=128
+0:8:57.920898857 DEBUG (3): conn=3:41->1:11 t=550831 DATA_TX seq=344 len=11 outstanding=54 peerWnd=128 cwnd=128 ssthresh=128
+0:8:57.920898857 DEBUG (3): t=550831 node=3 fd=3 ECHO_WRITE asked=22 wrote=22 remote=1:11
+0:8:57.920898857 DEBUG (3): t=550831 node=3 fd=3 READ got=10 total=64 remote=1:11
+0:8:57.920898857 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: G(5)SVYBEH
+0:8:58.077148580 DEBUG (1): t=550991 node=1 fd=2 WRITE asked=32 wrote=11 total=150 local=11 remote=3:41
+0:8:58.200393939 DEBUG (1): conn=1:11->3:41 t=551117 ACK_RX ack=133 wnd=107 acked=32 outstanding=107 cwnd=128 ssthresh=128
+0:8:58.409180107 DEBUG (3): conn=3:41->1:11 t=551331 DATA_TX seq=355 len=10 outstanding=64 peerWnd=128 cwnd=128 ssthresh=128
+0:8:58.409180107 DEBUG (3): t=551331 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
+0:8:58.409180107 DEBUG (3): t=551331 node=3 fd=3 READ got=32 total=96 remote=1:11
+0:8:58.409180107 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: KN(6)ZCFILORU(7)GJMPSVYB(8)NQTWZ
+0:8:58.565429830 DEBUG (1): t=551491 node=1 fd=2 WRITE asked=32 wrote=10 total=160 local=11 remote=3:41
+0:8:58.565429830 DEBUG (1): t=551491 node=1 fd=2 ECHO_READ got=11 total=11
+0:8:58.565429830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: (B)JMPSVYBE
+0:8:58.653320722 DEBUG (3): conn=3:41->1:10 t=551581 RETRANSMIT state=4 sendUna=323 sendNext=333 recvNext=133
+0:8:58.747284163 DEBUG (1): conn=1:11->3:41 t=551677 ACK_RX ack=144 wnd=117 acked=43 outstanding=96 cwnd=128 ssthresh=128
+0:8:58.747284163 DEBUG (1): conn=1:11->3:41 t=551677 DATA_TX seq=240 len=11 outstanding=107 peerWnd=117 cwnd=128 ssthresh=128
+0:8:58.747284163 DEBUG (1): conn=1:11->3:41 t=551677 DATA_TX seq=251 len=10 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
+0:8:58.897461357 DEBUG (3): conn=3:41->1:11 t=551831 DATA_TX seq=365 len=11 outstanding=75 peerWnd=128 cwnd=128 ssthresh=128
+0:8:58.897461357 DEBUG (3): conn=3:41->1:11 t=551831 DATA_TX seq=376 len=11 outstanding=86 peerWnd=128 cwnd=128 ssthresh=128
+0:8:58.897461357 DEBUG (3): conn=3:41->1:11 t=551831 DATA_TX seq=387 len=10 outstanding=96 peerWnd=128 cwnd=128 ssthresh=128
+0:8:58.897461357 DEBUG (3): t=551831 node=3 fd=3 ECHO_WRITE asked=32 wrote=32 remote=1:11
+0:8:59.053711080 DEBUG (1): t=551991 node=1 fd=2 WRITE asked=32 wrote=11 total=171 local=11 remote=3:41
+0:8:59.253830220 DEBUG (1): conn=1:11->3:41 t=552195 ACK_RX ack=155 wnd=106 acked=54 outstanding=106 cwnd=128 ssthresh=128
+0:8:59.385742607 DEBUG (3): t=552331 node=3 fd=3 READ got=11 total=107 remote=1:11
+0:8:59.385742607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: CFI(9)UXADG
+0:8:59.541992330 DEBUG (1): t=552491 node=1 fd=2 WRITE asked=32 wrote=11 total=182 local=11 remote=3:41
+0:8:59.541992330 DEBUG (1): t=552491 node=1 fd=2 ECHO_READ got=11 total=22
+0:8:59.541992330 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: (1)QTWZCFIL
+0:8:59.767578268 DEBUG (1): conn=1:11->3:41 t=552722 RETRANSMIT state=4 sendUna=155 sendNext=261 recvNext=333
+0:8:59.874023857 DEBUG (3): t=552831 node=3 fd=2 READ got=11 total=43 remote=1:10
+0:8:59.874023857 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: G(3)KLMNOPQ
+0:8:59.874023857 DEBUG (3): conn=3:41->1:11 t=552831 DATA_TX seq=397 len=11 outstanding=107 peerWnd=128 cwnd=128 ssthresh=128
+0:8:59.874023857 DEBUG (3): t=552831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:0.030273580 DEBUG (1): t=552991 node=1 fd=2 ECHO_READ got=10 total=32
+0:9:0.030273580 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: (2)XADGJMP
+0:9:0.070282246 DEBUG (1): conn=1:11->3:41 t=553031 ACK_RX ack=165 wnd=118 acked=64 outstanding=96 cwnd=128 ssthresh=128
+0:9:0.070282246 DEBUG (1): conn=1:11->3:41 t=553031 DATA_TX seq=261 len=11 outstanding=107 peerWnd=118 cwnd=128 ssthresh=128
+0:9:0.070282246 DEBUG (1): conn=1:11->3:41 t=553031 DATA_TX seq=272 len=11 outstanding=118 peerWnd=118 cwnd=128 ssthresh=128
+0:9:0.255859518 DEBUG (1): conn=1:11->3:41 t=553222 RETRANSMIT state=4 sendUna=165 sendNext=283 recvNext=344
+0:9:0.362305107 DEBUG (3): conn=3:41->1:10 t=553331 DATA_TX seq=333 len=11 outstanding=21 peerWnd=106 cwnd=128 ssthresh=128
+0:9:0.362305107 DEBUG (3): t=553331 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:0.429184181 DEBUG (1): conn=1:11->3:41 t=553399 ACK_RX ack=176 wnd=117 acked=75 outstanding=107 cwnd=128 ssthresh=128
+0:9:0.518554830 DEBUG (1): conn=1:11->3:41 t=553491 DATA_TX seq=283 len=10 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
+0:9:0.518554830 DEBUG (1): t=553491 node=1 fd=2 WRITE asked=32 wrote=21 total=203 local=11 remote=3:41
+0:9:0.518554830 DEBUG (1): t=553491 node=1 fd=2 ECHO_READ got=19 total=51
+0:9:0.518554830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: S(3)EHKNQTWZ(4)LORU
+0:9:0.606445722 DEBUG (3): conn=3:41->1:11 t=553581 RETRANSMIT state=4 sendUna=301 sendNext=408 recvNext=208
+0:9:0.667526505 DEBUG (1): conn=1:11->3:41 t=553643 ACK_RX ack=187 wnd=106 acked=86 outstanding=106 cwnd=128 ssthresh=128
+0:9:0.920990242 DEBUG (1): conn=1:11->3:41 t=553903 ACK_RX ack=197 wnd=96 acked=96 outstanding=96 cwnd=128 ssthresh=128
+0:9:0.988281393 DEBUG (1): conn=1:10->3:41 t=553972 RETRANSMIT state=4 sendUna=133 sendNext=261 recvNext=323
+0:9:1.006836080 DEBUG (1): t=553991 node=1 fd=2 WRITE asked=32 wrote=21 total=224 local=11 remote=3:41
+0:9:1.006836080 DEBUG (1): t=553991 node=1 fd=2 ECHO_READ got=3 total=54
+0:9:1.006836080 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: XAD
+0:9:1.495117330 DEBUG (1): t=554491 node=1 fd=1 ECHO_READ got=10 total=32
+0:9:1.495117330 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: (2)ZABCDEF
+0:9:1.495117330 DEBUG (1): t=554491 node=1 fd=2 ECHO_READ got=10 total=64
+0:9:1.495117330 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: G(5)SVYBEH
+0:9:1.582474004 DEBUG (3): conn=3:41->1:11 t=554580 ACK_RX ack=312 wnd=117 acked=11 outstanding=96 cwnd=128 ssthresh=128
+0:9:1.983398580 DEBUG (1): t=554991 node=1 fd=2 ECHO_READ got=11 total=75
+0:9:1.983398580 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: KN(6)ZCFILO
+0:9:2.315430097 DEBUG (3): conn=3:41->1:10 t=555331 RETRANSMIT state=4 sendUna=323 sendNext=344 recvNext=144
+0:9:2.471679830 DEBUG (1): t=555491 node=1 fd=2 ECHO_READ got=19 total=94
+0:9:2.471679830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: RU(7)GJMPSVYB(8)NQT
+0:9:2.498810068 DEBUG (3): conn=3:41->1:11 t=555518 ACK_RX ack=323 wnd=117 acked=22 outstanding=85 cwnd=128 ssthresh=128
+0:9:2.787628417 DEBUG (1): conn=1:11->3:41 t=555814 ACK_RX ack=208 wnd=117 acked=107 outstanding=85 cwnd=128 ssthresh=128
+0:9:2.787628417 DEBUG (1): conn=1:11->3:41 t=555814 DATA_TX seq=293 len=11 outstanding=96 peerWnd=117 cwnd=128 ssthresh=128
+0:9:2.787628417 DEBUG (1): conn=1:11->3:41 t=555814 DATA_TX seq=304 len=11 outstanding=107 peerWnd=117 cwnd=128 ssthresh=128
+0:9:2.787628417 DEBUG (1): conn=1:11->3:41 t=555814 DATA_TX seq=315 len=10 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
+0:9:2.959961080 DEBUG (1): t=555991 node=1 fd=2 WRITE asked=32 wrote=11 total=235 local=11 remote=3:41
+0:9:2.959961080 DEBUG (1): t=555991 node=1 fd=2 ECHO_READ got=2 total=96
+0:9:2.959961080 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: WZ
+0:9:3.026581061 DEBUG (1): conn=1:11->3:41 t=556059 ACK_RX ack=208 wnd=117 acked=107 outstanding=117 cwnd=128 ssthresh=128
+0:9:3.071899674 DEBUG (1): conn=1:10->3:41 t=556105 ACK_RX ack=144 wnd=117 acked=43 outstanding=117 cwnd=128 ssthresh=128
+0:9:3.255478125 DEBUG (3): conn=3:41->1:11 t=556293 ACK_RX ack=333 wnd=118 acked=32 outstanding=75 cwnd=128 ssthresh=128
+0:9:3.385803480 DEBUG (1): conn=1:11->3:41 t=556427 ACK_RX ack=208 wnd=128 acked=107 outstanding=117 cwnd=128 ssthresh=128
+0:9:3.385803480 DEBUG (1): conn=1:11->3:41 t=556427 DATA_TX seq=325 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:9:3.448242330 DEBUG (1): t=556491 node=1 fd=1 WRITE asked=32 wrote=11 total=171 local=10 remote=3:41
+0:9:3.874939189 DEBUG (3): conn=3:41->1:11 t=556927 ACK_RX ack=344 wnd=117 acked=43 outstanding=64 cwnd=128 ssthresh=128
+0:9:3.936523580 DEBUG (1): t=556991 node=1 fd=1 ECHO_READ got=11 total=43
+0:9:3.936523580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: G(3)KLMNOPQ
+0:9:4.113037374 DEBUG (3): conn=3:41->1:11 t=557171 ACK_RX ack=355 wnd=106 acked=54 outstanding=53 cwnd=128 ssthresh=128
+0:9:4.355224880 DEBUG (3): conn=3:41->1:11 t=557419 ACK_RX ack=365 wnd=118 acked=64 outstanding=43 cwnd=128 ssthresh=128
+0:9:4.406250143 DEBUG (1): conn=1:11->3:41 t=557472 RETRANSMIT state=4 sendUna=208 sendNext=336 recvNext=397
+0:9:4.436645736 DEBUG (1): conn=1:11->3:41 t=557503 ACK_RX ack=208 wnd=128 acked=107 outstanding=128 cwnd=128 ssthresh=128
+0:9:4.486419901 DEBUG (3): conn=3:41->1:10 t=557554 ACK_RX ack=333 wnd=118 acked=32 outstanding=11 cwnd=128 ssthresh=128
+0:9:4.651367330 DEBUG (1): conn=1:10->3:41 t=557723 RETRANSMIT state=4 sendUna=144 sendNext=261 recvNext=344
+0:9:4.738876597 DEBUG (3): conn=3:41->1:11 t=557812 ACK_RX ack=376 wnd=117 acked=75 outstanding=32 cwnd=128 ssthresh=128
+0:9:4.981903343 DEBUG (1): conn=1:11->3:41 t=558061 ACK_RX ack=208 wnd=128 acked=107 outstanding=128 cwnd=128 ssthresh=128
+0:9:5.269790883 DEBUG (3): conn=3:41->1:11 t=558356 ACK_RX ack=387 wnd=117 acked=86 outstanding=21 cwnd=128 ssthresh=128
+0:9:5.700973735 DEBUG (3): conn=3:41->1:11 t=558797 ACK_RX ack=397 wnd=107 acked=96 outstanding=11 cwnd=128 ssthresh=128
+0:9:6.368667834 DEBUG (1): conn=1:11->3:41 t=559481 ACK_RX ack=208 wnd=128 acked=107 outstanding=128 cwnd=128 ssthresh=128
+0:9:6.449768338 DEBUG (1): conn=1:11->3:41 t=559564 ACK_RX ack=208 wnd=128 acked=107 outstanding=128 cwnd=128 ssthresh=128
+0:9:6.531936882 DEBUG (3): conn=3:41->1:10 t=559648 ACK_RX ack=344 wnd=117 acked=43 outstanding=0 cwnd=128 ssthresh=128
+0:9:6.669693229 DEBUG (1): conn=1:10->3:41 t=559789 ACK_RX ack=144 wnd=128 acked=43 outstanding=117 cwnd=128 ssthresh=128
+0:9:6.669693229 DEBUG (1): conn=1:10->3:41 t=559789 DATA_TX seq=261 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:9:7.031830105 DEBUG (3): conn=3:41->1:10 t=560160 ACK_RX ack=344 wnd=128 acked=43 outstanding=0 cwnd=128 ssthresh=128
+0:9:7.056946051 DEBUG (1): conn=1:11->3:41 t=560186 ACK_RX ack=208 wnd=128 acked=107 outstanding=128 cwnd=128 ssthresh=128
+0:9:7.198242597 DEBUG (3): conn=3:41->1:11 t=560331 RETRANSMIT state=4 sendUna=397 sendNext=408 recvNext=219
+0:9:7.198242607 DEBUG (3): t=560331 node=3 fd=2 READ got=11 total=54 remote=1:10
+0:9:7.198242607 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: R(4)VWXYZAB
+0:9:7.198242607 DEBUG (3): t=560331 node=3 fd=3 READ got=11 total=118 remote=1:11
+0:9:7.198242607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: JMP(0)BEHKN
+0:9:7.259216535 DEBUG (1): conn=1:11->3:41 t=560393 ACK_RX ack=208 wnd=128 acked=107 outstanding=128 cwnd=128 ssthresh=128
+0:9:7.461670181 DEBUG (1): conn=1:11->3:41 t=560600 ACK_RX ack=208 wnd=128 acked=107 outstanding=128 cwnd=128 ssthresh=128
+0:9:7.686523857 DEBUG (3): conn=3:41->1:10 t=560831 DATA_TX seq=344 len=11 outstanding=11 peerWnd=128 cwnd=128 ssthresh=128
+0:9:7.686523857 DEBUG (3): t=560831 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:7.686523857 DEBUG (3): conn=3:41->1:11 t=560831 DATA_TX seq=408 len=11 outstanding=22 peerWnd=107 cwnd=128 ssthresh=128
+0:9:7.686523857 DEBUG (3): t=560831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:7.883117915 DEBUG (1): conn=1:10->3:41 t=561032 ACK_RX ack=155 wnd=117 acked=54 outstanding=117 cwnd=128 ssthresh=128
+0:9:8.068359518 DEBUG (1): conn=1:11->3:41 t=561222 RETRANSMIT state=4 sendUna=208 sendNext=336 recvNext=408
+0:9:8.083923581 DEBUG (1): conn=1:10->3:41 t=561237 ACK_RX ack=155 wnd=128 acked=54 outstanding=117 cwnd=128 ssthresh=128
+0:9:8.312500143 DEBUG (1): conn=1:10->3:41 t=561472 RETRANSMIT state=4 sendUna=155 sendNext=272 recvNext=344
+0:9:8.331054830 DEBUG (1): conn=1:10->3:41 t=561491 DATA_TX seq=272 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:9:8.331054830 DEBUG (1): t=561491 node=1 fd=1 WRITE asked=32 wrote=11 total=182 local=10 remote=3:41
+0:9:8.331054830 DEBUG (1): t=561491 node=1 fd=2 ECHO_READ got=11 total=107
+0:9:8.331054830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: CFI(9)UXADG
+0:9:8.359009037 DEBUG (3): conn=3:41->1:11 t=561519 ACK_RX ack=408 wnd=117 acked=107 outstanding=11 cwnd=128 ssthresh=128
+0:9:8.819336080 DEBUG (1): t=561991 node=1 fd=1 ECHO_READ got=11 total=54
+0:9:8.819336080 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: R(4)VWXYZAB
+0:9:9.307617330 DEBUG (1): t=562491 node=1 fd=2 ECHO_READ got=11 total=118
+0:9:9.307617330 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: JMP(0)BEHKN
+0:9:9.436935680 DEBUG (1): conn=1:11->3:41 t=562623 ACK_RX ack=219 wnd=128 acked=118 outstanding=117 cwnd=128 ssthresh=128
+0:9:9.639648857 DEBUG (3): t=562831 node=3 fd=2 READ got=10 total=64 remote=1:10
+0:9:9.639648857 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: C(5)GHIJKL
+0:9:9.690674050 DEBUG (3): conn=3:41->1:11 t=562883 ACK_RX ack=419 wnd=117 acked=118 outstanding=0 cwnd=128 ssthresh=128
+0:9:9.795898580 DEBUG (1): conn=1:11->3:41 t=562991 DATA_TX seq=336 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:9:9.795898580 DEBUG (1): t=562991 node=1 fd=2 WRITE asked=21 wrote=11 total=246 local=11 remote=3:41
+0:9:9.860779035 DEBUG (1): conn=1:10->3:41 t=563057 ACK_RX ack=165 wnd=118 acked=64 outstanding=118 cwnd=128 ssthresh=128
+0:9:10.127930107 DEBUG (3): conn=3:41->1:10 t=563331 DATA_TX seq=355 len=10 outstanding=21 peerWnd=128 cwnd=128 ssthresh=128
+0:9:10.127930107 DEBUG (3): t=563331 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
+0:9:10.284179830 DEBUG (1): t=563491 node=1 fd=1 WRITE asked=32 wrote=10 total=192 local=10 remote=3:41
+0:9:10.430908454 DEBUG (1): conn=1:11->3:41 t=563641 ACK_RX ack=219 wnd=128 acked=118 outstanding=128 cwnd=128 ssthresh=128
+0:9:10.772461080 DEBUG (1): t=563991 node=1 fd=1 ECHO_READ got=10 total=64
+0:9:10.772461080 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: C(5)GHIJKL
+0:9:11.050567857 DEBUG (3): conn=3:41->1:10 t=564275 ACK_RX ack=365 wnd=118 acked=64 outstanding=0 cwnd=128 ssthresh=128
+0:9:11.730468893 DEBUG (1): conn=1:11->3:41 t=564972 RETRANSMIT state=4 sendUna=219 sendNext=347 recvNext=419
+0:9:11.965439097 DEBUG (1): conn=1:11->3:41 t=565212 ACK_RX ack=229 wnd=118 acked=128 outstanding=118 cwnd=128 ssthresh=128
+0:9:12.081055107 DEBUG (3): t=565331 node=3 fd=3 READ got=10 total=128 remote=1:11
+0:9:12.081055107 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: QTW(1)ILOR
+0:9:12.237304830 DEBUG (1): t=565491 node=1 fd=2 WRITE asked=10 wrote=10 total=256 local=11 remote=3:41
+0:9:12.462890768 DEBUG (1): conn=1:10->3:41 t=565722 RETRANSMIT state=4 sendUna=165 sendNext=283 recvNext=365
+0:9:12.462890768 DEBUG (1): conn=1:11->3:41 t=565722 RETRANSMIT state=4 sendUna=229 sendNext=347 recvNext=419
+0:9:12.569336357 DEBUG (3): conn=3:41->1:11 t=565831 DATA_TX seq=419 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:12.569336357 DEBUG (3): t=565831 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
+0:9:12.774475355 DEBUG (1): conn=1:10->3:41 t=566041 ACK_RX ack=176 wnd=117 acked=75 outstanding=107 cwnd=128 ssthresh=128
+0:9:12.774475355 DEBUG (1): conn=1:10->3:41 t=566041 DATA_TX seq=283 len=10 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
+0:9:13.057617607 DEBUG (3): t=566331 node=3 fd=2 READ got=11 total=75 remote=1:10
+0:9:13.057617607 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: MN(6)RSTUVW
+0:9:13.057617607 DEBUG (3): t=566331 node=3 fd=3 READ got=11 total=139 remote=1:11
+0:9:13.057617607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: UXAD(2)PSVY
+0:9:13.069931302 DEBUG (3): conn=3:41->1:11 t=566343 ACK_RX ack=429 wnd=118 acked=128 outstanding=0 cwnd=128 ssthresh=128
+0:9:13.149429562 DEBUG (1): conn=1:11->3:41 t=566425 ACK_RX ack=240 wnd=117 acked=139 outstanding=107 cwnd=128 ssthresh=128
+0:9:13.149429562 DEBUG (1): conn=1:11->3:41 t=566425 DATA_TX seq=347 len=10 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
+0:9:13.195312643 DEBUG (1): conn=1:11->3:41 t=566472 RETRANSMIT state=4 sendUna=240 sendNext=357 recvNext=429
+0:9:13.213867350 DEBUG (1): t=566491 node=1 fd=1 WRITE asked=32 wrote=11 total=203 local=10 remote=3:41
+0:9:13.213867350 DEBUG (1): t=566491 node=1 fd=2 ECHO_READ got=10 total=128
+0:9:13.213867350 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: QTW(1)ILOR
+0:9:13.545898857 DEBUG (3): conn=3:41->1:10 t=566831 DATA_TX seq=365 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:13.545898857 DEBUG (3): t=566831 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:13.545898857 DEBUG (3): conn=3:41->1:11 t=566831 DATA_TX seq=429 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:13.545898857 DEBUG (3): t=566831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:13.718261945 DEBUG (1): conn=1:11->3:41 t=567007 ACK_RX ack=240 wnd=128 acked=139 outstanding=117 cwnd=128 ssthresh=128
+0:9:14.034180107 DEBUG (3): t=567331 node=3 fd=3 READ got=11 total=150 remote=1:11
+0:9:14.034180107 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: BEHK(3)WZCF
+0:9:14.062957996 DEBUG (1): conn=1:11->3:41 t=567360 ACK_RX ack=251 wnd=117 acked=150 outstanding=106 cwnd=128 ssthresh=128
+0:9:14.190429830 DEBUG (1): t=567491 node=1 fd=1 ECHO_READ got=11 total=75
+0:9:14.190429830 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: MN(6)RSTUVW
+0:9:14.190429830 DEBUG (1): t=567491 node=1 fd=2 ECHO_READ got=11 total=139
+0:9:14.190429830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: UXAD(2)PSVY
+0:9:14.216415665 DEBUG (3): conn=3:41->1:10 t=567517 ACK_RX ack=376 wnd=117 acked=75 outstanding=0 cwnd=128 ssthresh=128
+0:9:14.384689601 DEBUG (3): conn=3:41->1:11 t=567689 ACK_RX ack=440 wnd=117 acked=139 outstanding=0 cwnd=128 ssthresh=128
+0:9:14.522461357 DEBUG (3): conn=3:41->1:11 t=567831 DATA_TX seq=440 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:9:14.522461357 DEBUG (3): t=567831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:14.678711080 DEBUG (1): t=567991 node=1 fd=2 ECHO_READ got=11 total=150
+0:9:14.678711080 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: BEHK(3)WZCF
+0:9:14.983139269 DEBUG (3): conn=3:41->1:11 t=568302 ACK_RX ack=451 wnd=117 acked=150 outstanding=0 cwnd=128 ssthresh=128
+0:9:16.125000143 DEBUG (1): conn=1:10->3:41 t=569472 RETRANSMIT state=4 sendUna=176 sendNext=293 recvNext=376
+0:9:16.759750635 DEBUG (1): conn=1:10->3:41 t=570121 ACK_RX ack=187 wnd=117 acked=86 outstanding=106 cwnd=128 ssthresh=128
+0:9:16.759750635 DEBUG (1): conn=1:10->3:41 t=570121 DATA_TX seq=293 len=11 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
+0:9:16.857422018 DEBUG (1): conn=1:11->3:41 t=570222 RETRANSMIT state=4 sendUna=251 sendNext=357 recvNext=451
+0:9:16.963867607 DEBUG (3): t=570331 node=3 fd=2 READ got=11 total=86 remote=1:10
+0:9:16.963867607 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: XY(7)CDEFGH
+0:9:17.120117330 DEBUG (1): t=570491 node=1 fd=1 WRITE asked=32 wrote=11 total=214 local=10 remote=3:41
+0:9:17.414673071 DEBUG (1): conn=1:10->3:41 t=570792 ACK_RX ack=187 wnd=117 acked=86 outstanding=117 cwnd=128 ssthresh=128
+0:9:17.452148857 DEBUG (3): conn=3:41->1:10 t=570831 DATA_TX seq=376 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:9:17.452148857 DEBUG (3): t=570831 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:17.452148857 DEBUG (3): t=570831 node=3 fd=3 READ got=10 total=160 remote=1:11
+0:9:17.452148857 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: ILOR(4)DGJ
+0:9:17.510879785 DEBUG (1): conn=1:11->3:41 t=570891 ACK_RX ack=261 wnd=118 acked=160 outstanding=96 cwnd=128 ssthresh=128
+0:9:17.940430107 DEBUG (3): conn=3:41->1:11 t=571331 DATA_TX seq=451 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:17.940430107 DEBUG (3): t=571331 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
+0:9:18.096679830 DEBUG (1): t=571491 node=1 fd=1 ECHO_READ got=11 total=86
+0:9:18.096679830 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: XY(7)CDEFGH
+0:9:18.194977032 DEBUG (3): conn=3:41->1:10 t=571591 ACK_RX ack=387 wnd=117 acked=86 outstanding=0 cwnd=128 ssthresh=128
+0:9:18.322265768 DEBUG (1): conn=1:11->3:41 t=571722 RETRANSMIT state=4 sendUna=261 sendNext=357 recvNext=461
+0:9:18.362686413 DEBUG (3): conn=3:41->1:11 t=571763 ACK_RX ack=461 wnd=118 acked=160 outstanding=0 cwnd=128 ssthresh=128
+0:9:18.585937643 DEBUG (1): t=571992 node=1 fd=2 ECHO_READ got=10 total=160
+0:9:18.585937643 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: ILOR(4)DGJ
+0:9:18.916992607 DEBUG (3): t=572331 node=3 fd=3 READ got=11 total=171 remote=1:11
+0:9:18.916992607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: MPSVY(5)KNQ
+0:9:19.109833019 DEBUG (1): conn=1:11->3:41 t=572528 ACK_RX ack=272 wnd=117 acked=171 outstanding=85 cwnd=128 ssthresh=128
+0:9:19.405273857 DEBUG (3): conn=3:41->1:11 t=572831 DATA_TX seq=461 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:19.405273857 DEBUG (3): t=572831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:19.787109518 DEBUG (1): conn=1:10->3:41 t=573222 RETRANSMIT state=4 sendUna=187 sendNext=304 recvNext=387
+0:9:19.825012437 DEBUG (3): conn=3:41->1:11 t=573260 ACK_RX ack=472 wnd=117 acked=171 outstanding=0 cwnd=128 ssthresh=128
+0:9:20.049804830 DEBUG (1): t=573491 node=1 fd=2 ECHO_READ got=11 total=171
+0:9:20.049804830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: MPSVY(5)KNQ
+0:9:20.371902719 DEBUG (1): conn=1:10->3:41 t=573820 ACK_RX ack=197 wnd=118 acked=96 outstanding=107 cwnd=128 ssthresh=128
+0:9:20.371902719 DEBUG (1): conn=1:10->3:41 t=573820 DATA_TX seq=304 len=11 outstanding=118 peerWnd=118 cwnd=128 ssthresh=128
+0:9:20.381836357 DEBUG (3): t=573831 node=3 fd=2 READ got=10 total=96 remote=1:10
+0:9:20.381836357 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: IJ(8)NOPQR
+0:9:20.538086080 DEBUG (1): t=573991 node=1 fd=1 WRITE asked=32 wrote=10 total=224 local=10 remote=3:41
+0:9:20.728653194 DEBUG (1): conn=1:10->3:41 t=574186 ACK_RX ack=197 wnd=128 acked=96 outstanding=118 cwnd=128 ssthresh=128
+0:9:20.728653194 DEBUG (1): conn=1:10->3:41 t=574186 DATA_TX seq=315 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:9:20.870117607 DEBUG (3): conn=3:41->1:10 t=574331 DATA_TX seq=387 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:20.870117607 DEBUG (3): t=574331 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
+0:9:21.341369872 DEBUG (1): conn=1:10->3:41 t=574813 ACK_RX ack=197 wnd=128 acked=96 outstanding=128 cwnd=128 ssthresh=128
+0:9:21.407242062 DEBUG (3): conn=3:41->1:10 t=574881 ACK_RX ack=397 wnd=118 acked=96 outstanding=0 cwnd=128 ssthresh=128
+0:9:21.514648580 DEBUG (1): t=574991 node=1 fd=1 ECHO_READ got=10 total=96
+0:9:21.514648580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: IJ(8)NOPQR
+0:9:21.984375143 DEBUG (1): conn=1:11->3:41 t=575472 RETRANSMIT state=4 sendUna=272 sendNext=357 recvNext=472
+0:9:22.601639063 DEBUG (1): conn=1:11->3:41 t=576104 ACK_RX ack=283 wnd=117 acked=182 outstanding=74 cwnd=128 ssthresh=128
+0:9:22.824219169 DEBUG (3): t=576332 node=3 fd=3 READ got=11 total=182 remote=1:11
+0:9:22.824219169 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: TWZCF(6)RUX
+0:9:23.311523857 DEBUG (3): conn=3:41->1:11 t=576831 DATA_TX seq=472 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:9:23.311523857 DEBUG (3): t=576831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:23.684555277 DEBUG (3): conn=3:41->1:11 t=577212 ACK_RX ack=483 wnd=117 acked=182 outstanding=0 cwnd=128 ssthresh=128
+0:9:23.937500143 DEBUG (1): conn=1:10->3:41 t=577472 RETRANSMIT state=4 sendUna=197 sendNext=325 recvNext=397
+0:9:23.956054830 DEBUG (1): t=577491 node=1 fd=2 ECHO_READ got=11 total=182
+0:9:23.956054830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: TWZCF(6)RUX
+0:9:24.480331691 DEBUG (1): conn=1:10->3:41 t=578027 ACK_RX ack=208 wnd=117 acked=107 outstanding=117 cwnd=128 ssthresh=128
+0:9:24.776367607 DEBUG (3): t=578331 node=3 fd=2 READ got=11 total=107 remote=1:10
+0:9:24.776367607 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: STU(9)YZABC
+0:9:24.932617330 DEBUG (1): t=578491 node=1 fd=1 WRITE asked=32 wrote=11 total=235 local=10 remote=3:41
+0:9:25.264648857 DEBUG (3): conn=3:41->1:10 t=578831 DATA_TX seq=397 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:25.264648857 DEBUG (3): t=578831 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:25.901520009 DEBUG (3): conn=3:41->1:10 t=579483 ACK_RX ack=408 wnd=117 acked=107 outstanding=0 cwnd=128 ssthresh=128
+0:9:25.909179830 DEBUG (1): t=579491 node=1 fd=1 ECHO_READ got=11 total=107
+0:9:25.909179830 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: STU(9)YZABC
+0:9:26.134765768 DEBUG (1): conn=1:11->3:41 t=579722 RETRANSMIT state=4 sendUna=283 sendNext=357 recvNext=483
+0:9:26.729492607 DEBUG (3): t=580331 node=3 fd=3 READ got=10 total=192 remote=1:11
+0:9:26.729492607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: ADGJM(7)YB
+0:9:26.786010966 DEBUG (1): conn=1:11->3:41 t=580388 ACK_RX ack=293 wnd=118 acked=192 outstanding=64 cwnd=128 ssthresh=128
+0:9:27.217773857 DEBUG (3): conn=3:41->1:11 t=580831 DATA_TX seq=483 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:27.217773857 DEBUG (3): t=580831 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
+0:9:27.599609518 DEBUG (1): conn=1:10->3:41 t=581222 RETRANSMIT state=4 sendUna=208 sendNext=325 recvNext=408
+0:9:27.862304830 DEBUG (1): t=581491 node=1 fd=2 ECHO_READ got=10 total=192
+0:9:27.862304830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: ADGJM(7)YB
+0:9:28.115875498 DEBUG (3): conn=3:41->1:11 t=581750 ACK_RX ack=493 wnd=118 acked=192 outstanding=0 cwnd=128 ssthresh=128
+0:9:28.194336357 DEBUG (3): t=581831 node=3 fd=2 READ got=11 total=118 remote=1:10
+0:9:28.194336357 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: DEF(0)JKLMN
+0:9:28.207809713 DEBUG (1): conn=1:10->3:41 t=581844 ACK_RX ack=219 wnd=117 acked=118 outstanding=106 cwnd=128 ssthresh=128
+0:9:28.207809713 DEBUG (1): conn=1:10->3:41 t=581844 DATA_TX seq=325 len=11 outstanding=117 peerWnd=117 cwnd=128 ssthresh=128
+0:9:28.332031393 DEBUG (1): conn=1:11->3:41 t=581972 RETRANSMIT state=4 sendUna=293 sendNext=357 recvNext=493
+0:9:28.350586080 DEBUG (1): t=581991 node=1 fd=1 WRITE asked=21 wrote=11 total=246 local=10 remote=3:41
+0:9:28.682617607 DEBUG (3): conn=3:41->1:10 t=582331 DATA_TX seq=408 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:9:28.682617607 DEBUG (3): t=582331 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:28.973633070 DEBUG (1): conn=1:10->3:41 t=582629 ACK_RX ack=219 wnd=128 acked=118 outstanding=117 cwnd=128 ssthresh=128
+0:9:28.973633070 DEBUG (1): conn=1:10->3:41 t=582629 DATA_TX seq=336 len=11 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:9:29.170898857 DEBUG (3): t=582831 node=3 fd=3 READ got=11 total=203 remote=1:11
+0:9:29.170898857 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: EHKNQT(8)FI
+0:9:29.327148580 DEBUG (1): t=582991 node=1 fd=1 ECHO_READ got=11 total=118
+0:9:29.327148580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: DEF(0)JKLMN
+0:9:29.659180107 DEBUG (3): conn=3:41->1:11 t=583331 DATA_TX seq=493 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:29.659180107 DEBUG (3): t=583331 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:29.696975933 DEBUG (1): conn=1:11->3:41 t=583369 ACK_RX ack=304 wnd=117 acked=203 outstanding=53 cwnd=128 ssthresh=128
+0:9:29.929809816 DEBUG (3): conn=3:41->1:10 t=583608 ACK_RX ack=419 wnd=117 acked=118 outstanding=0 cwnd=128 ssthresh=128
+0:9:30.106521829 DEBUG (1): conn=1:10->3:41 t=583789 ACK_RX ack=219 wnd=128 acked=118 outstanding=128 cwnd=128 ssthresh=128
+0:9:30.303711080 DEBUG (1): t=583991 node=1 fd=2 ECHO_READ got=11 total=203
+0:9:30.303711080 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: EHKNQT(8)FI
+0:9:30.532074233 DEBUG (3): conn=3:41->1:11 t=584224 ACK_RX ack=504 wnd=117 acked=203 outstanding=0 cwnd=128 ssthresh=128
+0:9:31.261718893 DEBUG (1): conn=1:10->3:41 t=584972 RETRANSMIT state=4 sendUna=219 sendNext=347 recvNext=419
+0:9:31.994140768 DEBUG (1): conn=1:11->3:41 t=585722 RETRANSMIT state=4 sendUna=304 sendNext=357 recvNext=504
+0:9:32.100586357 DEBUG (3): t=585831 node=3 fd=2 READ got=10 total=128 remote=1:10
+0:9:32.100586357 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: OPQ(1)UVWX
+0:9:32.172790763 DEBUG (1): conn=1:10->3:41 t=585904 ACK_RX ack=229 wnd=118 acked=128 outstanding=118 cwnd=128 ssthresh=128
+0:9:32.256836080 DEBUG (1): t=585991 node=1 fd=1 WRITE asked=10 wrote=10 total=256 local=10 remote=3:41
+0:9:32.588562277 DEBUG (1): conn=1:11->3:41 t=586330 ACK_RX ack=315 wnd=117 acked=214 outstanding=42 cwnd=128 ssthresh=128
+0:9:32.588867607 DEBUG (3): conn=3:41->1:10 t=586331 DATA_TX seq=419 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:32.588867607 DEBUG (3): t=586331 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
+0:9:32.588867607 DEBUG (3): t=586331 node=3 fd=3 READ got=11 total=214 remote=1:11
+0:9:32.588867607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: LORUXA(9)MP
+0:9:33.077148857 DEBUG (3): conn=3:41->1:11 t=586831 DATA_TX seq=504 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:9:33.077148857 DEBUG (3): t=586831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:33.213180775 DEBUG (3): conn=3:41->1:10 t=586970 ACK_RX ack=429 wnd=118 acked=128 outstanding=0 cwnd=128 ssthresh=128
+0:9:33.233398580 DEBUG (1): t=586991 node=1 fd=1 ECHO_READ got=10 total=128
+0:9:33.233398580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: OPQ(1)UVWX
+0:9:33.689071881 DEBUG (3): conn=3:41->1:11 t=587457 ACK_RX ack=515 wnd=117 acked=214 outstanding=0 cwnd=128 ssthresh=128
+0:9:33.721679830 DEBUG (1): t=587491 node=1 fd=2 ECHO_READ got=11 total=214
+0:9:33.721679830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: LORUXA(9)MP
+0:9:35.000000277 DEBUG (3): A Command has been Issued.
+0:9:35.000000277 DEBUG (3): conn=3:41<-1:10 consumer RESUMED
+0:9:35.000000277 DEBUG (3): conn=3:41->1:10 t=588799 WINDOW reopened, update sent state=4 sendUna=429 sendNext=429 recvNext=229
+0:9:35.000000277 DEBUG (3): t=588799 node=3 fd=2 RESUME remote=1:10
+0:9:35.179077410 DEBUG (1): conn=1:10->3:41 t=588983 ACK_RX ack=229 wnd=128 acked=128 outstanding=118 cwnd=128 ssthresh=128
+0:9:35.179077410 DEBUG (1): conn=1:10->3:41 t=588983 DATA_TX seq=347 len=10 outstanding=128 peerWnd=128 cwnd=128 ssthresh=128
+0:9:35.412109518 DEBUG (1): conn=1:10->3:41 t=589222 RETRANSMIT state=4 sendUna=229 sendNext=357 recvNext=429
+0:9:35.656250143 DEBUG (1): conn=1:11->3:41 t=589472 RETRANSMIT state=4 sendUna=315 sendNext=357 recvNext=515
+0:9:35.992294557 DEBUG (1): conn=1:10->3:41 t=589816 ACK_RX ack=229 wnd=128 acked=128 outstanding=128 cwnd=128 ssthresh=128
+0:9:36.006836357 DEBUG (3): t=589831 node=3 fd=2 READ got=11 total=139 remote=1:10
+0:9:36.006836357 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: YZAB(2)FGHI
+0:9:36.105346915 DEBUG (1): conn=1:10->3:41 t=589931 ACK_RX ack=240 wnd=117 acked=139 outstanding=117 cwnd=128 ssthresh=128
+0:9:36.414505237 DEBUG (1): conn=1:11->3:41 t=590248 ACK_RX ack=325 wnd=118 acked=224 outstanding=32 cwnd=128 ssthresh=128
+0:9:36.495117607 DEBUG (3): conn=3:41->1:10 t=590331 DATA_TX seq=429 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:36.495117607 DEBUG (3): t=590331 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:36.495117607 DEBUG (3): t=590331 node=3 fd=3 READ got=10 total=224 remote=1:11
+0:9:36.495117607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: SVYBEH(0)T
+0:9:36.974350235 DEBUG (3): conn=3:41->1:10 t=590821 ACK_RX ack=440 wnd=117 acked=139 outstanding=0 cwnd=128 ssthresh=128
+0:9:36.983398857 DEBUG (3): conn=3:41->1:11 t=590831 DATA_TX seq=515 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:36.983398857 DEBUG (3): t=590831 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
+0:9:37.139648580 DEBUG (1): t=590991 node=1 fd=1 ECHO_READ got=11 total=139
+0:9:37.139648580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: YZAB(2)FGHI
+0:9:37.390014870 DEBUG (3): conn=3:41->1:11 t=591247 ACK_RX ack=525 wnd=118 acked=224 outstanding=0 cwnd=128 ssthresh=128
+0:9:37.627929830 DEBUG (1): t=591491 node=1 fd=2 ECHO_READ got=10 total=224
+0:9:37.627929830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: SVYBEH(0)T
+0:9:39.074218893 DEBUG (1): conn=1:10->3:41 t=592972 RETRANSMIT state=4 sendUna=240 sendNext=357 recvNext=440
+0:9:39.492218264 DEBUG (1): conn=1:10->3:41 t=593400 ACK_RX ack=251 wnd=117 acked=150 outstanding=106 cwnd=128 ssthresh=128
+0:9:39.806640768 DEBUG (1): conn=1:11->3:41 t=593722 RETRANSMIT state=4 sendUna=325 sendNext=357 recvNext=525
+0:9:39.913086357 DEBUG (3): t=593831 node=3 fd=2 READ got=11 total=150 remote=1:10
+0:9:39.913086357 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: JKLM(3)QRST
+0:9:40.330063101 DEBUG (1): conn=1:11->3:41 t=594257 ACK_RX ack=336 wnd=117 acked=235 outstanding=21 cwnd=128 ssthresh=128
+0:9:40.401367607 DEBUG (3): conn=3:41->1:10 t=594331 DATA_TX seq=440 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:9:40.401367607 DEBUG (3): t=594331 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:40.401367607 DEBUG (3): t=594331 node=3 fd=3 READ got=11 total=235 remote=1:11
+0:9:40.401367607 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: WZCFILO(1)A
+0:9:40.889648857 DEBUG (3): conn=3:41->1:11 t=594831 DATA_TX seq=525 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:40.889648857 DEBUG (3): t=594831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:41.045898580 DEBUG (1): t=594991 node=1 fd=1 ECHO_READ got=11 total=150
+0:9:41.045898580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: JKLM(3)QRST
+0:9:41.335998787 DEBUG (3): conn=3:41->1:10 t=595288 ACK_RX ack=451 wnd=117 acked=150 outstanding=0 cwnd=128 ssthresh=128
+0:9:41.479278795 DEBUG (3): conn=3:41->1:11 t=595434 ACK_RX ack=536 wnd=117 acked=235 outstanding=0 cwnd=128 ssthresh=128
+0:9:41.534179830 DEBUG (1): t=595491 node=1 fd=2 ECHO_READ got=11 total=235
+0:9:41.534179830 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: WZCFILO(1)A
+0:9:42.736328268 DEBUG (1): conn=1:11->3:41 t=596722 RETRANSMIT state=4 sendUna=336 sendNext=357 recvNext=536
+0:9:42.980468893 DEBUG (1): conn=1:10->3:41 t=596972 RETRANSMIT state=4 sendUna=251 sendNext=357 recvNext=451
+0:9:43.167480701 DEBUG (1): conn=1:11->3:41 t=597163 ACK_RX ack=347 wnd=117 acked=246 outstanding=10 cwnd=128 ssthresh=128
+0:9:43.331055107 DEBUG (3): t=597331 node=3 fd=2 READ got=10 total=160 remote=1:10
+0:9:43.331055107 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: UVWX(4)BCD
+0:9:43.331055107 DEBUG (3): t=597331 node=3 fd=3 READ got=11 total=246 remote=1:11
+0:9:43.331055107 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: DGJMPSV(2)H
+0:9:43.411697636 DEBUG (1): conn=1:10->3:41 t=597413 ACK_RX ack=261 wnd=118 acked=160 outstanding=96 cwnd=128 ssthresh=128
+0:9:43.819336357 DEBUG (3): conn=3:41->1:10 t=597831 DATA_TX seq=451 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:43.819336357 DEBUG (3): t=597831 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
+0:9:43.819336357 DEBUG (3): conn=3:41->1:11 t=597831 DATA_TX seq=536 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:9:43.819336357 DEBUG (3): t=597831 node=3 fd=3 ECHO_WRITE asked=11 wrote=11 remote=1:11
+0:9:44.136978371 DEBUG (3): conn=3:41->1:10 t=598156 ACK_RX ack=461 wnd=118 acked=160 outstanding=0 cwnd=128 ssthresh=128
+0:9:44.191772734 DEBUG (3): conn=3:41->1:11 t=598212 ACK_RX ack=547 wnd=117 acked=246 outstanding=0 cwnd=128 ssthresh=128
+0:9:44.463867330 DEBUG (1): t=598491 node=1 fd=1 ECHO_READ got=10 total=160
+0:9:44.463867330 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: UVWX(4)BCD
+0:9:44.463867330 DEBUG (1): t=598491 node=1 fd=2 ECHO_READ got=11 total=246
+0:9:44.463867330 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: DGJMPSV(2)H
+0:9:45.910156393 DEBUG (1): conn=1:11->3:41 t=599972 RETRANSMIT state=4 sendUna=347 sendNext=357 recvNext=547
+0:9:46.749023857 DEBUG (3): t=600831 node=3 fd=3 READ got=10 total=256 remote=1:11
+0:9:46.749023857 DEBUG (3): node=3 fd=3 RECEIVED_TEXT remote=1:11: KNQTWZC(3\n
+0:9:46.749023857 DEBUG (3): t=600831 node=3 fd=3 MESSAGE_END remote=1:11
+0:9:46.841003692 DEBUG (1): conn=1:11->3:41 t=600925 ACK_RX ack=357 wnd=118 acked=256 outstanding=0 cwnd=128 ssthresh=128
+0:9:46.886718893 DEBUG (1): conn=1:10->3:41 t=600972 RETRANSMIT state=4 sendUna=261 sendNext=357 recvNext=461
+0:9:47.237305107 DEBUG (3): t=601331 node=3 fd=2 READ got=11 total=171 remote=1:10
+0:9:47.237305107 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: EFGHI(5)MNO
+0:9:47.237305107 DEBUG (3): conn=3:41->1:11 t=601331 DATA_TX seq=547 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:47.237305107 DEBUG (3): t=601331 node=3 fd=3 ECHO_WRITE asked=10 wrote=10 remote=1:11
+0:9:47.276840482 DEBUG (1): conn=1:10->3:41 t=601371 ACK_RX ack=272 wnd=117 acked=171 outstanding=85 cwnd=128 ssthresh=128
+0:9:47.725586357 DEBUG (3): conn=3:41->1:10 t=601831 DATA_TX seq=461 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:47.725586357 DEBUG (3): t=601831 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:47.752014389 DEBUG (3): conn=3:41->1:11 t=601858 ACK_RX ack=557 wnd=118 acked=256 outstanding=0 cwnd=128 ssthresh=128
+0:9:47.881836080 DEBUG (1): t=601991 node=1 fd=2 ECHO_READ got=10 total=256
+0:9:47.881836080 DEBUG (1): node=1 fd=2 ECHO_TEXT local=11: KNQTWZC(3\n
+0:9:47.881836080 DEBUG (1): node=1 fd=2 FULL_MESSAGE local=11: (B)JMPSVYBE(1)QTWZCFIL(2)XADGJMPS(3)EHKNQTWZ(4)LORUXADG(5)SVYBEHKN(6)ZCFILORU(7)GJMPSVYB(8)NQTWZCFI(9)UXADGJMP(0)BEHKNQTW(1)ILORUXAD(2)PSVYBEHK(3)WZCFILOR(4)DGJMPSVY(5)KNQTWZCF(6)RUXADGJM(7)YBEHKNQT(8)FILORUXA(9)MPSVYBEH(0)TWZCFILO(1)ADGJMPSV(2)HKNQTWZC(3\n
+0:9:47.881836080 DEBUG (1): t=601991 node=1 fd=2 ECHO_OK bytes=256 local=11 remote=3:41
+0:9:48.253036767 DEBUG (3): conn=3:41->1:10 t=602371 ACK_RX ack=472 wnd=117 acked=171 outstanding=0 cwnd=128 ssthresh=128
+0:9:48.370117330 DEBUG (1): t=602491 node=1 fd=1 ECHO_READ got=11 total=171
+0:9:48.370117330 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: EFGHI(5)MNO
+0:9:48.595703268 DEBUG (1): conn=1:10->3:41 t=602722 RETRANSMIT state=4 sendUna=272 sendNext=357 recvNext=472
+0:9:49.190430107 DEBUG (3): t=603331 node=3 fd=2 READ got=11 total=182 remote=1:10
+0:9:49.190430107 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: PQRST(6)XYZ
+0:9:49.240173609 DEBUG (1): conn=1:10->3:41 t=603381 ACK_RX ack=283 wnd=117 acked=182 outstanding=74 cwnd=128 ssthresh=128
+0:9:49.328125143 DEBUG (1): conn=1:10->3:41 t=603472 RETRANSMIT state=4 sendUna=283 sendNext=357 recvNext=472
+0:9:49.678711357 DEBUG (3): conn=3:41->1:10 t=603831 DATA_TX seq=472 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:9:49.678711357 DEBUG (3): t=603831 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:50.134598008 DEBUG (1): conn=1:10->3:41 t=604297 ACK_RX ack=293 wnd=118 acked=192 outstanding=64 cwnd=128 ssthresh=128
+0:9:50.166992607 DEBUG (3): t=604331 node=3 fd=2 READ got=10 total=192 remote=1:10
+0:9:50.166992607 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: ABCDE(7)IJ
+0:9:50.323242330 DEBUG (1): t=604491 node=1 fd=1 ECHO_READ got=11 total=182
+0:9:50.323242330 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: PQRST(6)XYZ
+0:9:50.407257320 DEBUG (3): conn=3:41->1:10 t=604577 ACK_RX ack=483 wnd=117 acked=182 outstanding=0 cwnd=128 ssthresh=128
+0:9:50.655273857 DEBUG (3): conn=3:41->1:10 t=604831 DATA_TX seq=483 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:9:50.655273857 DEBUG (3): t=604831 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
+0:9:51.299804830 DEBUG (1): t=605491 node=1 fd=1 ECHO_READ got=10 total=192
+0:9:51.299804830 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: ABCDE(7)IJ
+0:9:51.327224972 DEBUG (3): conn=3:41->1:10 t=605519 ACK_RX ack=493 wnd=118 acked=192 outstanding=0 cwnd=128 ssthresh=128
+0:9:53.234375143 DEBUG (1): conn=1:10->3:41 t=607472 RETRANSMIT state=4 sendUna=293 sendNext=357 recvNext=493
+0:9:53.584961377 DEBUG (3): t=607831 node=3 fd=2 READ got=11 total=203 remote=1:10
+0:9:53.584961377 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: KLMNOP(8)TU
+0:9:53.711731193 DEBUG (1): conn=1:10->3:41 t=607960 ACK_RX ack=304 wnd=117 acked=203 outstanding=53 cwnd=128 ssthresh=128
+0:9:54.073242607 DEBUG (3): conn=3:41->1:10 t=608331 DATA_TX seq=493 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:9:54.073242607 DEBUG (3): t=608331 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:9:54.717773580 DEBUG (1): t=608991 node=1 fd=1 ECHO_READ got=11 total=203
+0:9:54.717773580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: KLMNOP(8)TU
+0:9:54.820404327 DEBUG (3): conn=3:41->1:10 t=609096 ACK_RX ack=504 wnd=117 acked=203 outstanding=0 cwnd=128 ssthresh=128
+0:9:55.096680097 DEBUG (1): A Command has been Issued.
+0:9:55.096680097 DEBUG (1): Socket Start: 1:10
+0:9:55.096680097 DEBUG (1): node:1:10 is already sending
+0:9:56.896484538 DEBUG (1): conn=1:10->3:41 t=611222 RETRANSMIT state=4 sendUna=304 sendNext=357 recvNext=504
+0:9:57.647461080 DEBUG (1): t=611991 node=1 fd=2 CLOSE local=11 remote=3:41
+0:9:57.647461080 DEBUG (1): conn=1:11->3:41 t=611991 CLOSE requested state=4 sendUna=357 sendNext=357 recvNext=557
+0:9:57.647461080 DEBUG (1): conn=1:11->3:41 t=611991 PROGRESS accepted=256 acked=256 consumed=256 mismatches=0
+0:9:57.647461080 DEBUG (1): conn=1:11->3:41 t=611991 FIN_TX state=5 sendUna=357 sendNext=358 recvNext=557
+0:9:58.072647362 DEBUG (3): conn=3:41->1:11 t=612426 FIN_RX, ACK_TX state=4 sendUna=557 sendNext=557 recvNext=358
+0:9:58.343078858 DEBUG (1): conn=1:11->3:41 t=612703 ACK_RX of our FIN, waiting for the peer's FIN state=6 sendUna=358 sendNext=358 recvNext=557
+0:9:58.467773857 DEBUG (3): t=612831 node=3 fd=3 CLOSED_BY_PEER received=256 echoed=256 remote=1:11
+0:9:58.467773857 DEBUG (3): conn=3:41->1:11 t=612831 CLOSE requested state=4 sendUna=557 sendNext=557 recvNext=358
+0:9:58.467773857 DEBUG (3): conn=3:41->1:11 t=612831 PROGRESS accepted=256 acked=256 consumed=256 mismatches=0
+0:9:58.467773857 DEBUG (3): conn=3:41->1:11 t=612831 FIN_TX state=7 sendUna=557 sendNext=558 recvNext=358
+0:9:58.768280271 DEBUG (1): conn=1:11->3:41 t=613138 FIN_RX, final ACK_TX, TIME_WAIT state=8 sendUna=358 sendNext=358 recvNext=558
+0:9:59.029541243 DEBUG (3): conn=3:41->1:11 t=613406 final ACK_RX, connection closed state=7 sendUna=557 sendNext=558 recvNext=358
+0:10:0.558593893 DEBUG (1): conn=1:10->3:41 t=614972 RETRANSMIT state=4 sendUna=304 sendNext=357 recvNext=504
+0:10:0.909180107 DEBUG (3): t=615331 node=3 fd=2 READ got=11 total=214 remote=1:10
+0:10:0.909180107 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: VWXYZA(9)EF
+0:10:1.397461357 DEBUG (3): conn=3:41->1:10 t=615831 DATA_TX seq=504 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:10:1.397461357 DEBUG (3): t=615831 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:10:2.041992330 DEBUG (1): t=616491 node=1 fd=1 ECHO_READ got=11 total=214
+0:10:2.041992330 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: VWXYZA(9)EF
+0:10:4.220703268 DEBUG (1): conn=1:10->3:41 t=618722 RETRANSMIT state=4 sendUna=304 sendNext=357 recvNext=515
+0:10:4.908264383 DEBUG (1): conn=1:10->3:41 t=619426 ACK_RX ack=315 wnd=128 acked=214 outstanding=42 cwnd=128 ssthresh=128
+0:10:5.059570722 DEBUG (3): conn=3:41->1:10 t=619581 RETRANSMIT state=4 sendUna=504 sendNext=515 recvNext=315
+0:10:5.534622419 DEBUG (3): conn=3:41->1:10 t=620067 ACK_RX ack=515 wnd=128 acked=214 outstanding=0 cwnd=128 ssthresh=128
+0:10:8.126953268 DEBUG (1): conn=1:10->3:41 t=622722 RETRANSMIT state=4 sendUna=315 sendNext=357 recvNext=515
+0:10:8.627258562 DEBUG (1): conn=1:10->3:41 t=623234 ACK_RX ack=325 wnd=118 acked=224 outstanding=32 cwnd=128 ssthresh=128
+0:10:8.721680127 DEBUG (3): t=623331 node=3 fd=2 READ got=10 total=224 remote=1:10
+0:10:8.721680127 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: GHIJKL(0)P
+0:10:9.209961357 DEBUG (3): conn=3:41->1:10 t=623831 DATA_TX seq=515 len=10 outstanding=10 peerWnd=128 cwnd=128 ssthresh=128
+0:10:9.209961357 DEBUG (3): t=623831 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
+0:10:9.854492330 DEBUG (1): t=624491 node=1 fd=1 ECHO_READ got=10 total=224
+0:10:9.854492330 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: GHIJKL(0)P
+0:10:9.874939229 DEBUG (3): conn=3:41->1:10 t=624511 ACK_RX ack=525 wnd=118 acked=224 outstanding=0 cwnd=128 ssthresh=128
+0:10:12.034179830 DEBUG (1): conn=1:10->3:41 t=626723 RETRANSMIT state=4 sendUna=325 sendNext=357 recvNext=525
+0:10:12.627930107 DEBUG (3): t=627331 node=3 fd=2 READ got=11 total=235 remote=1:10
+0:10:12.627930107 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: QRSTUVW(1)A
+0:10:13.116211357 DEBUG (3): conn=3:41->1:10 t=627831 DATA_TX seq=525 len=11 outstanding=11 peerWnd=118 cwnd=128 ssthresh=128
+0:10:13.116211357 DEBUG (3): t=627831 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:10:13.253906393 DEBUG (1): conn=1:11->3:41 t=627972 TIME_WAIT over, connection released state=8 sendUna=358 sendNext=358 recvNext=558
+0:10:13.467117560 DEBUG (3): conn=3:41->1:10 t=628190 ACK_RX ack=536 wnd=117 acked=235 outstanding=0 cwnd=128 ssthresh=128
+0:10:13.760742330 DEBUG (1): t=628491 node=1 fd=1 ECHO_READ got=11 total=235
+0:10:13.760742330 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: QRSTUVW(1)A
+0:10:15.695312643 DEBUG (1): conn=1:10->3:41 t=630472 RETRANSMIT state=4 sendUna=325 sendNext=357 recvNext=536
+0:10:16.104095679 DEBUG (1): conn=1:10->3:41 t=630890 ACK_RX ack=336 wnd=128 acked=235 outstanding=21 cwnd=128 ssthresh=128
+0:10:16.427734518 DEBUG (1): conn=1:10->3:41 t=631222 RETRANSMIT state=4 sendUna=336 sendNext=357 recvNext=536
+0:10:17.022461357 DEBUG (3): t=631831 node=3 fd=2 READ got=11 total=246 remote=1:10
+0:10:17.022461357 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: BCDEFGH(2)L
+0:10:17.030823025 DEBUG (1): conn=1:10->3:41 t=631839 ACK_RX ack=347 wnd=117 acked=246 outstanding=10 cwnd=128 ssthresh=128
+0:10:17.510742607 DEBUG (3): conn=3:41->1:10 t=632331 DATA_TX seq=536 len=11 outstanding=11 peerWnd=117 cwnd=128 ssthresh=128
+0:10:17.510742607 DEBUG (3): t=632331 node=3 fd=2 ECHO_WRITE asked=11 wrote=11 remote=1:10
+0:10:18.155273580 DEBUG (1): t=632991 node=1 fd=1 ECHO_READ got=11 total=246
+0:10:18.155273580 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: BCDEFGH(2)L
+0:10:18.236816661 DEBUG (3): conn=3:41->1:10 t=633074 ACK_RX ack=547 wnd=117 acked=246 outstanding=0 cwnd=128 ssthresh=128
+0:10:19.113281393 DEBUG (1): conn=1:10->3:41 t=633972 RETRANSMIT state=4 sendUna=347 sendNext=357 recvNext=547
+0:10:19.463867607 DEBUG (3): t=634331 node=3 fd=2 READ got=10 total=256 remote=1:10
+0:10:19.463867607 DEBUG (3): node=3 fd=2 RECEIVED_TEXT remote=1:10: MNOPQRS(3\n
+0:10:19.463867607 DEBUG (3): t=634331 node=3 fd=2 MESSAGE_END remote=1:10
+0:10:19.948364509 DEBUG (1): conn=1:10->3:41 t=634827 ACK_RX ack=357 wnd=118 acked=256 outstanding=0 cwnd=128 ssthresh=128
+0:10:19.952148857 DEBUG (3): conn=3:41->1:10 t=634831 DATA_TX seq=547 len=10 outstanding=10 peerWnd=117 cwnd=128 ssthresh=128
+0:10:19.952148857 DEBUG (3): t=634831 node=3 fd=2 ECHO_WRITE asked=10 wrote=10 remote=1:10
+0:10:20.596679840 DEBUG (1): t=635491 node=1 fd=1 ECHO_READ got=10 total=256
+0:10:20.596679840 DEBUG (1): node=1 fd=1 ECHO_TEXT local=10: MNOPQRS(3\n
+0:10:20.596679840 DEBUG (1): node=1 fd=1 FULL_MESSAGE local=10: (A)DEFGHIJK(1)OPQRSTUV(2)ZABCDEFG(3)KLMNOPQR(4)VWXYZABC(5)GHIJKLMN(6)RSTUVWXY(7)CDEFGHIJ(8)NOPQRSTU(9)YZABCDEF(0)JKLMNOPQ(1)UVWXYZAB(2)FGHIJKLM(3)QRSTUVWX(4)BCDEFGHI(5)MNOPQRST(6)XYZABCDE(7)IJKLMNOP(8)TUVWXYZA(9)EFGHIJKL(0)PQRSTUVW(1)ABCDEFGH(2)LMNOPQRS(3\n
+0:10:20.596679840 DEBUG (1): t=635491 node=1 fd=1 ECHO_OK bytes=256 local=10 remote=3:41
+0:10:20.623306542 DEBUG (3): conn=3:41->1:10 t=635518 ACK_RX ack=557 wnd=118 acked=256 outstanding=0 cwnd=128 ssthresh=128
+0:10:30.362304830 DEBUG (1): t=645491 node=1 fd=1 CLOSE local=10 remote=3:41
+0:10:30.362304830 DEBUG (1): conn=1:10->3:41 t=645491 CLOSE requested state=4 sendUna=357 sendNext=357 recvNext=557
+0:10:30.362304830 DEBUG (1): conn=1:10->3:41 t=645491 PROGRESS accepted=256 acked=256 consumed=256 mismatches=0
+0:10:30.362304830 DEBUG (1): conn=1:10->3:41 t=645491 FIN_TX state=5 sendUna=357 sendNext=358 recvNext=557
+0:10:30.707809718 DEBUG (3): conn=3:41->1:10 t=645844 FIN_RX, ACK_TX state=4 sendUna=557 sendNext=557 recvNext=358
+0:10:30.877563708 DEBUG (1): conn=1:10->3:41 t=646018 ACK_RX of our FIN, waiting for the peer's FIN state=6 sendUna=358 sendNext=358 recvNext=557
+0:10:31.182617607 DEBUG (3): t=646331 node=3 fd=2 CLOSED_BY_PEER received=256 echoed=256 remote=1:10
+0:10:31.182617607 DEBUG (3): conn=3:41->1:10 t=646331 CLOSE requested state=4 sendUna=557 sendNext=557 recvNext=358
+0:10:31.182617607 DEBUG (3): conn=3:41->1:10 t=646331 PROGRESS accepted=256 acked=256 consumed=256 mismatches=0
+0:10:31.182617607 DEBUG (3): conn=3:41->1:10 t=646331 FIN_TX state=7 sendUna=557 sendNext=558 recvNext=358
+0:10:31.474167136 DEBUG (1): conn=1:10->3:41 t=646629 FIN_RX, final ACK_TX, TIME_WAIT state=8 sendUna=358 sendNext=358 recvNext=558
+0:10:31.760620370 DEBUG (3): conn=3:41->1:10 t=646922 final ACK_RX, connection closed state=7 sendUna=557 sendNext=558 recvNext=358
+0:10:45.968750143 DEBUG (1): conn=1:10->3:41 t=661472 TIME_WAIT over, connection released state=8 sendUna=358 sendNext=358 recvNext=558
