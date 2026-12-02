@@ -31,6 +31,8 @@ module Node{
    uses interface IP;
 
    uses interface TCP;
+
+   uses interface Application;
 }
 
 implementation{
@@ -187,6 +189,17 @@ implementation{
 
    event void CommandHandler.consumerControl(uint8_t localPort, uint16_t remote, uint8_t remotePort, uint8_t pause){
       call TCP.consumerControl(localPort, remote, remotePort, pause);
+   }
+
+   event void CommandHandler.socketServer(uint8_t port){
+
+   }
+
+   event void CommandHandler.socketClient(uint8_t localPort, uint8_t serverNode, uint8_t serverPort, uint8_t *tag){
+
+   }
+   event void CommandHandler.socketStart(uint8_t localPort){
+
    }
 
    event void CommandHandler.setAppServer(){}

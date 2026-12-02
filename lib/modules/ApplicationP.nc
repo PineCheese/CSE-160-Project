@@ -66,6 +66,8 @@ implementation {
         }
         len = (remainingBytes > MAX_SEND) ? MAX_SEND : (uint8_t) remainingBytes;
 
+        //Need to send bytes
+
 
     }
 
@@ -76,6 +78,7 @@ implementation {
             return;
         }
         index = call Socket.socket(); // Get the index number being used for this
+        // 0 means no connection allocated due to space issues
         if(index == 0){
             return;
         }

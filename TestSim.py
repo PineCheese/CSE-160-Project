@@ -18,6 +18,9 @@ class TestSim:
     CMD_CLIENT_CLOSE = 7
     CMD_CONSUMER_PAUSE = 8
     CMD_CONSUMER_RESUME = 10
+    CMD_SOCKET_SERVER = 11
+    CMD_SOCKET_CLIENT = 12
+    CMD_SOCKET_START = 13
 
     # CHANNELS - see includes/channels.h
     COMMAND_CHANNEL="command";
@@ -145,6 +148,21 @@ class TestSim:
 
     def resumeConsumer(self, node, remote, remotePort = 10, localPort = 20):
         self.sendCMD(self.CMD_CONSUMER_RESUME, node, chr(localPort) + chr(remote) + chr(remotePort))
+
+    #for socket communication/project 4
+    def socketServer(self, node, port):
+        self.serverNode = node
+        self.serverPort = port
+        self.sendCMD(self.CMD_SOCKET_SERVER, node, chr(port))
+
+    def socketClient(self, node, localPort, serverNode, serverPort, tag):
+        self.sendCMD(self.CMD_SOCKET_CLIENT, node, chr(localPort) + chr(serverNode) +  chr(serverPort) +  str(tag))
+
+    def socketStart(self, node, localPort):
+        self.sendCMD(self.CMD_SOCKET_START, node, chr(localPort))
+
+
+
     
     # Generic Command
     def sendCMD(self, ID, dest, payloadStr):
