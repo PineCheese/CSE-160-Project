@@ -189,6 +189,8 @@ implementation{
 
    event void CommandHandler.consumerControl(uint8_t localPort, uint16_t remote, uint8_t remotePort, uint8_t pause){
       call TCP.consumerControl(localPort, remote, remotePort, pause);
+      call Application.pauseRead(remote, remotePort, pause);   // stream sockets: stop or restart the server's reads
+   }
    }
 
    event void CommandHandler.socketServer(uint8_t port){
