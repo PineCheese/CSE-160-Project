@@ -17,6 +17,7 @@ implementation {
     #define SERVER_CHUNK 32    // server read/echo buffer size
     #define BYTES 256
     #define APP_TICK 500       // ms between service passes
+    #define LINGER_TICKS 20    // after a validated echo the socket stays open this many ticks (10 s), a new socketStart reuses it
 
     // same values as SocketP/TCPP
     #define SOCK_WOULD_BLOCK -6
@@ -41,6 +42,7 @@ implementation {
         uint8_t indexLocally; // This is the value obtained from the socket module
         uint8_t released;
         uint8_t finished;     // done or failed, socket closed
+        uint8_t lingerLeft;   // ticks left before the socket closes after a validated message
 
     } applicationData;
 
@@ -241,7 +243,8 @@ implementation {
                 dbg(SOCKET_CHANNEL, "t=%u node=%hu fd=%hhu ECHO_OK bytes=%hu local=%hhu remote=%hu:%hhu\n",
                     currentTime, TOS_NODE_ID, data[indexLocal].indexLocally, data[indexLocal].echoedBytes,
                     data[indexLocal].srcPort, data[indexLocal].dest, data[indexLocal].destPort);
-                finishClient(indexLocal);
+                data[indexLocal].released = 0;      // message done, keep the socket open for a while
+                data[indexLocal].lingerLeft = LINGER_TICKS;
             }
         } else if(got != SOCK_WOULD_BLOCK){
             dbg(SOCKET_CHANNEL, "t=%u node=%hu fd=%hhu read error %d (echoed %hu)\n",
@@ -263,6 +266,13 @@ implementation {
         for(i = 0; i < used; i++){
             if(data[i].released == 1 && data[i].finished == 0){
                 call Application.socketSend(i);
+            } else if(data[i].lingerLeft > 0 && data[i].finished == 0){
+                data[i].lingerLeft--;
+                if(data[i].lingerLeft == 0){
+                    dbg(SOCKET_CHANNEL, "t=%u node=%hu fd=%hhu CLOSE local=%hhu remote=%hu:%hhu\n", call appTimer.getNow(), TOS_NODE_ID,
+                        data[i].indexLocally, data[i].srcPort, data[i].dest, data[i].destPort);
+                    finishClient(i);
+                }
             }
         }
     }
@@ -297,7 +307,14 @@ implementation {
     command void Application.startSend(uint8_t srcPort){
         uint8_t i = 0;
         for(i = 0; i < used; i++){
-            if(data[i].srcPort == srcPort){
+            if(data[i].srcPort == srcPort && data[i].finished == 0){
+                if(data[i].released == 1){
+                    dbg(SOCKET_CHANNEL, "node:%hu:%hu is already sending\n", TOS_NODE_ID, srcPort);
+                    return;
+                }
+                data[i].sentBytes = 0;        // a second start sends the message again on the same open socket
+                data[i].echoedBytes = 0;
+                data[i].lingerLeft = 0;
                 data[i].released = 1;
                 dbg(SOCKET_CHANNEL, "Release on node:%hu:%hu\n", TOS_NODE_ID, srcPort);
                 startTimerOnce();
@@ -324,9 +341,16 @@ implementation {
 
     command void Application.startingSend(uint16_t dest, uint8_t srcPort, uint8_t destPort, uint8_t tag){
         uint8_t slot = 0;
+        uint8_t row = 0;
         uint16_t i = 0;
         uint32_t currentTime = call appTimer.getNow();
-        if(used >= MAXCONNECTIONS){
+        // reuse the row of a client that already closed, otherwise take the next free one
+        for(row = 0; row < used; row++){
+            if(data[row].finished == 1){
+                break;
+            }
+        }
+        if(row == MAXCONNECTIONS){
             return;
         }
         if(tag == 0x0A){
@@ -351,21 +375,24 @@ implementation {
         
         generateText();
         for(i = 0; i < LENGTHTEXT; i++){
-            printText[used][i] = text[i];
+            printText[row][i] = text[i];
         }
-        printText[used][1] = tag; // the message starts, so the server log shows which client it is
-        data[used].dest = dest;
-        data[used].srcPort = srcPort;
-        data[used].destPort = destPort;
-        data[used].bytesToSend = BYTES;
-        data[used].sentBytes = 0;
-        data[used].echoedBytes = 0;
-        data[used].indexLocally = slot;
-        data[used].tag = tag;
-        data[used].released = 0;
-        data[used].finished = 0;
+        printText[row][1] = tag; // the message starts (tag)... so the server log shows which client it is
+        data[row].dest = dest;
+        data[row].srcPort = srcPort;
+        data[row].destPort = destPort;
+        data[row].bytesToSend = BYTES;
+        data[row].sentBytes = 0;
+        data[row].echoedBytes = 0;
+        data[row].indexLocally = slot;
+        data[row].tag = tag;
+        data[row].released = 0;
+        data[row].finished = 0;
+        data[row].lingerLeft = 0;
         dbg(SOCKET_CHANNEL, "t=%u node=%hu fd=%hhu CONNECT local=%hhu remote=%hu:%hhu\n", currentTime, TOS_NODE_ID, slot, srcPort, dest, destPort);
-        used++;
+        if(row == used){
+            used++;
+        }
 
 
     }

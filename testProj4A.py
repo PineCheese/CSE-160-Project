@@ -35,10 +35,20 @@ def main():
     s.runTime(2);
     s.socketClient(1, 11, 3, 41, "B");
     s.runTime(30);
+    # pause: node 3 stops reading from 1:10, so its receive buffer fills
+    s.pauseConsumer(3, 1, 10, 41);
     s.socketStart(1, 10);
     s.runTime(2);
     s.socketStart(1, 11);
-    s.runTime(200);
+    s.runTime(25); # 11 finishes and closes while 10 waits
+
+    # resume: 10 finishes its first message
+    s.resumeConsumer(3, 1, 10, 41);
+    s.runTime(11);
+
+    # second message on 1:10, which is still open while 11 is already closed
+    s.socketStart(1, 10);
+    s.runTime(60);
 
 
 

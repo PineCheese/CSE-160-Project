@@ -191,7 +191,6 @@ implementation{
       call TCP.consumerControl(localPort, remote, remotePort, pause);
       call Application.pauseRead(remote, remotePort, pause);   // stream sockets: stop or restart the server's reads
    }
-   }
 
    event void CommandHandler.socketServer(uint8_t port){
       dbg(SOCKET_CHANNEL, "Socket Server: %hu:%hu\n", TOS_NODE_ID, port);
