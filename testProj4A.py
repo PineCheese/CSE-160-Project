@@ -25,6 +25,10 @@ def main():
     # After sending a ping, simulate a little to prevent collision.
 
     s.runTime(150);
+    s.ping(3, 1, "hi"); 
+    s.runTime(20)
+    s.ping(1, 3, "hi"); 
+    s.runTime(20)
     s.socketServer(3, 41);
     s.runTime(2);
     s.socketClient(1, 10, 3, 41, "A");
