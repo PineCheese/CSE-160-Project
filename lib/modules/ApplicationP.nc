@@ -1,9 +1,10 @@
-
+#include "../../includes/channels.h"
 
 module ApplicationP {
     provides interface Application;
 
     uses interface Socket;
+    uses interface Timer<TMilli> as appTimer;
 
 }
 
@@ -11,6 +12,8 @@ implementation {
     #define LENGTHTEXT 256
     #define MAXCONNECTIONS 2
     #define MAX_SEND 32
+    #define BYTES 256
+
     uint8_t used = 0;
     char text[LENGTHTEXT];
     char printText[MAXCONNECTIONS][LENGTHTEXT];
@@ -21,6 +24,7 @@ implementation {
         uint8_t destPort;
         uint16_t bytesToSend;
         uint16_t sentBytes;
+        uint8_t tag;
 
         uint8_t indexLocally; // This is the value obtained from the socket module
 
@@ -71,22 +75,37 @@ implementation {
 
     }
 
-    command void Application.startingSend(uint16_t dest, uint8_t srcPort, uint8_t destPort, uint16_t bytes){
-        uint8_t index = 0;
+    event void appTimer.fired(){
+
+    }
+
+    command void Application.startingServer(uint8_t port){
+
+    }                                                 
+
+    command void Application.startSend(uint8_t srcPort){
+
+    }                                                  
+    command void Application.pauseRead(uint16_t remote, uint8_t remotePort, uint8_t pause){
+
+    } 
+
+    command void Application.startingSend(uint16_t dest, uint8_t srcPort, uint8_t destPort, uint8_t tag){
+        uint8_t slot = 0;
         uint8_t i = 0;
         if(used >= MAXCONNECTIONS){
             return;
         }
-        index = call Socket.socket(); // Get the index number being used for this
+        slot = call Socket.socket(); // Get the index number being used for this
         // 0 means no connection allocated due to space issues
-        if(index == 0){
+        if(slot == 0){
             return;
         }
         
-        call Socket.bind(index, TOS_NODE_ID, srcPort);
+        call Socket.bind(slot, TOS_NODE_ID, srcPort);
 
-        if(call Socket.connect(index, dest, destPort) != SUCCESS){
-            call Socket.close(index);
+        if(call Socket.connect(slot, dest, destPort) != SUCCESS){
+            call Socket.close(slot);
             return;
         }
 
@@ -97,9 +116,10 @@ implementation {
         data[used].dest = dest;
         data[used].srcPort = srcPort;
         data[used].destPort = destPort;
-        data[used].bytesToSend = bytes;
+        data[used].bytesToSend = BYTES;
         data[used].sentBytes = 0;
-        data[used].indexLocally = index;
+        data[used].indexLocally = slot;
+        data[used].tag = tag;
         used++;
 
 
